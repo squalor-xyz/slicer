@@ -29,3 +29,5 @@ venv/
 
 # Slice worktrees
 /.worktrees/
+# Claude Code settings (local, never commit)
+**/.claude/settings*.json
