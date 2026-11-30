@@ -1,0 +1,39 @@
+{
+  "id": "s473",
+  "title": "warn at spec time when a slice has a title and notes but empty Files, Failing tests, Implement and Check sections",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The spec-check reported this as tool feedback (friction) on slicer in spec check of S499, project ork, item S499:\n\nwarn at spec time when a slice has a title and notes but empty Files, Failing tests, Implement and Check sections\n\nEvidence: S499 `slicer show` returns `ready:false` with five section headings and no bodies, so all test and file detail sits in dated notes"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

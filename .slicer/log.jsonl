@@ -3002,3 +3002,51 @@
 {"when": "2026-11-18T22:40:23Z", "item": "s470", "action": "add", "from": "", "to": "open", "note": "have the merge of main into a slice branch check that every item marked as having a slice still has its slice file, so a missing scaffold is caught before a land round and needs no model repair"}
 {"when": "2026-11-18T22:40:23Z", "item": "s470", "action": "promote", "from": "", "to": "", "note": ""}
 {"when": "2026-11-19T13:02:23Z", "item": "s460", "action": "status", "from": "review", "to": "done", "note": "", "by": "Jon Robbins"}
+{"when": "2026-11-20T15:24:28Z", "item": "s471", "action": "add", "from": "", "to": "open", "note": "have `slicer show --lean` list the manifest path or the open Q-ids a spec cites, so a checker can read them"}
+{"when": "2026-11-20T15:24:28Z", "item": "s471", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-20T15:25:12Z", "item": "s472", "action": "add", "from": "", "to": "open", "note": "warn in `slicer check` when a spec's Files and Failing tests line anchors point at lines that no longer hold the cited symbol"}
+{"when": "2026-11-20T15:25:12Z", "item": "s472", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-25T07:46:29Z", "item": "s473", "action": "add", "from": "", "to": "open", "note": "warn at spec time when a slice has a title and notes but empty Files, Failing tests, Implement and Check sections"}
+{"when": "2026-11-25T07:46:29Z", "item": "s473", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-25T15:36:24Z", "item": "s474", "action": "add", "from": "", "to": "open", "note": "warn when an owner note says to fill empty sections but the sections are still empty"}
+{"when": "2026-11-25T15:36:24Z", "item": "s474", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-25T16:33:59Z", "item": "s475", "action": "add", "from": "", "to": "open", "note": "have `slicer show` warn or fail `ready` when Files, Failing tests, Implement and Check are all empty on a tool-feedback slice, so the spec-check can name the gap without a manual read"}
+{"when": "2026-11-25T16:33:59Z", "item": "s475", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-25T19:01:12Z", "item": "s476", "action": "add", "from": "", "to": "open", "note": "let `slicer add` take a body or spec text so a follow-up filed from a finding keeps the evidence"}
+{"when": "2026-11-25T19:01:12Z", "item": "s476", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-25T19:53:40Z", "item": "s477", "action": "add", "from": "", "to": "open", "note": "have `slicer add` or `slicer check` flag a slice whose Why, Files, Failing tests, Implement and Check bodies are all empty, so an empty stub is not queued into a wave"}
+{"when": "2026-11-25T19:53:40Z", "item": "s477", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-25T23:07:46Z", "item": "s478", "action": "add", "from": "", "to": "open", "note": "have `slicer show` or `slicer check` flag a slice whose Files, Failing tests, Implement and Check sections are all empty, so a filed tool-feedback stub is visibly unspecced before a wave"}
+{"when": "2026-11-25T23:07:47Z", "item": "s478", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-25T23:07:47Z", "item": "s478", "action": "note", "from": "", "to": "", "note": "possible duplicate of s477", "by": "Jon Robbins"}
+{"when": "2026-11-26T00:05:06Z", "item": "s479", "action": "add", "from": "", "to": "open", "note": "flag Check lines whose path argument does not exist in the tree"}
+{"when": "2026-11-26T00:05:06Z", "item": "s479", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-26T00:05:28Z", "item": "s480", "action": "add", "from": "", "to": "open", "note": "check that each adj id a slice cites has a title matching the decision it is cited for"}
+{"when": "2026-11-26T00:05:29Z", "item": "s480", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-26T03:20:35Z", "item": "s481", "action": "add", "from": "", "to": "open", "note": "flag Check lines whose path argument does not exist in the worktree"}
+{"when": "2026-11-26T03:20:35Z", "item": "s481", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-26T03:20:35Z", "item": "s481", "action": "note", "from": "", "to": "", "note": "possible duplicate of s479", "by": "Jon Robbins"}
+{"when": "2026-11-26T04:45:14Z", "item": "s482", "action": "add", "from": "", "to": "open", "note": "flag Check lines whose path arguments do not exist in the worktree before round 1 (see S615)"}
+{"when": "2026-11-26T04:45:14Z", "item": "s482", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-27T13:30:42Z", "item": "s483", "action": "add", "from": "", "to": "open", "note": "flag a slice whose Not in this slice boundary names scope that an owner note on the same slice merged in"}
+{"when": "2026-11-27T13:30:42Z", "item": "s483", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-27T13:43:46Z", "item": "s484", "action": "add", "from": "", "to": "open", "note": "when slices are merged (here S624 and S625 into S611), carry the merged slice's Files, Failing tests, Implement and Check sections over, or flag that they are empty"}
+{"when": "2026-11-27T13:43:46Z", "item": "s484", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-27T15:09:46Z", "item": "s485", "action": "add", "from": "", "to": "open", "note": "A follow-up slice filed from a reviewer finding (such as S638) should carry Files, Failing tests, Implement and Check sections, or `slicer show` should say they are unwritten."}
+{"when": "2026-11-27T15:09:46Z", "item": "s485", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-28T03:12:16Z", "item": "s486", "action": "add", "from": "", "to": "open", "note": "`slicer show` on a slice filed from tool feedback prints only Why and empty section headings; warn at filing or at show time that Files, Failing tests, Implement and Check are empty"}
+{"when": "2026-11-28T03:12:16Z", "item": "s486", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-29T18:06:11Z", "item": "s487", "action": "add", "from": "", "to": "open", "note": "state in `slicer list --help` that the readiness tier sorts before the release target and wave"}
+{"when": "2026-11-29T18:06:11Z", "item": "s487", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-29T19:35:26Z", "item": "s488", "action": "add", "from": "", "to": "open", "note": "check that each `go test -run NAME` Check line names a test that exists, because a missing name exits 0 with \"no tests to run\""}
+{"when": "2026-11-29T19:35:26Z", "item": "s488", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-29T19:55:26Z", "item": "s489", "action": "add", "from": "", "to": "open", "note": "a Files-section edit should accept a list through a file or stdin; the body with 40 paths had to go through one long --text argument"}
+{"when": "2026-11-29T19:55:26Z", "item": "s489", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-30T00:11:20Z", "item": "s490", "action": "add", "from": "", "to": "open", "note": "flag a spec Implement step whose stated reason contradicts the code path, e.g. a claim about which ipc code changes CLI output"}
+{"when": "2026-11-30T00:11:20Z", "item": "s490", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-30T01:51:04Z", "item": "s491", "action": "add", "from": "", "to": "open", "note": "the spec's helper signature for filesScopeHarnessWith could not compile as written; a spec check for signatures that name test-local paths would catch it"}
+{"when": "2026-11-30T01:51:05Z", "item": "s491", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-30T03:45:34Z", "item": "s492", "action": "add", "from": "", "to": "open", "note": "Fix the S707 test case `wrapText(\"5 more words here\", 8)` before the implementer starts. It cannot break between `5` and `more`; the implementer should use a narrower width such as 4 or 5, which keeps the intent that a count without `+` is not held together"}
+{"when": "2026-11-30T03:45:34Z", "item": "s492", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-30T04:02:53Z", "item": "s493", "action": "add", "from": "", "to": "open", "note": "Accept the shared feedback entry in slicer feedback and dedupe by its key"}
+{"when": "2026-11-30T04:02:53Z", "item": "s493", "action": "note", "from": "", "to": "", "note": "slicer feedback today takes --kind friction|bug|feature, --i", "by": "Jon Robbins"}

@@ -1,0 +1,39 @@
+{
+  "id": "s487",
+  "title": "state in `slicer list --help` that the readiness tier sorts before the release target and wave",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The reviewer reported this as tool feedback (friction) on slicer in ork run ork-20261129-172232-31c0b332, project ork, item S286:\n\nstate in `slicer list --help` that the readiness tier sorts before the release target and wave\n\nEvidence: list help says \"list by readiness, release target, wave and score\", and the S286 spec read it as target-then-wave order (graph.py:245-249 shows readiness tiers first)"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

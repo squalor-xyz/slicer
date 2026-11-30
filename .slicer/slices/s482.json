@@ -1,0 +1,39 @@
+{
+  "id": "s482",
+  "title": "flag Check lines whose path arguments do not exist in the worktree before round 1 (see S615)",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The reviewer reported this as tool feedback (deterministic-check) on slicer in ork run ork-20261126-022729-321a, project ork, item S619:\n\nflag Check lines whose path arguments do not exist in the worktree before round 1 (see S615)\n\nEvidence: S619 Check says `gofmt -l ./engine`; the worktree has no engine directory, only internal/engine"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}
