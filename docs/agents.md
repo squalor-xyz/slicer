@@ -336,15 +336,16 @@ refuses (`schema_too_new`). The example matrix from `relay-roles init` has a Cla
 row (`r10`, the default) and a Codex one (`r11`), so `recommend` resolves the orchestrator on a fresh
 project. Its architect row (`r7`) matches size L only, so a smaller slice has no architect row.
 
-Companion launch tooling (agents repo, not this repository). `relay v11` only selects rows; it
+Companion launch tooling (ork, `squalor-xyz/ork`, not this repository; the agents repo's
+launch scripts were deleted on 2026-11-30). `relay v11` only selects rows; it
 launches nothing, inspects no installed harness or credential, and has not been verified to
 launch in either direction between harnesses. Either Codex or Claude Code may be the outer
-entry point, so the agents repo's tooling must, in both directions, keep the shared briefs and
+entry point, so the launcher must, in both directions, keep the shared briefs and
 run reports, set the model and reasoning effort explicitly from the selected row, carry the
 worktree and sandbox limits into a headless session, handle completion and cancellation, and
-record the run and its steps with `relay-run`. Doing that means inspecting that repository in an
-authorized workspace and trying each direction; this repository's selection layer makes no
-claim about it. A consumer of `relay-roles recommend --json` should read `roles` by `role`
+record the run and its steps with `relay-run`. Doing that means inspecting the launcher's
+repository in an authorized workspace and trying each direction; this repository's selection
+layer makes no claim about it. A consumer of `relay-roles recommend --json` should read `roles` by `role`
 name, not by position past the fourth entry, and should treat an unknown `selected_by` as
 `matrix_order`.
 
