@@ -13,6 +13,7 @@ import argparse
 import sys
 from pathlib import Path
 
+from slicer import check as check_mod
 from slicer import cli_common, feedback, github, ids, jsonio, land, migrator, model, ops, outline
 from slicer import queries, render, store, vcs
 from slicer.cli_common import (
@@ -35,7 +36,9 @@ SKELETON_HEAD = """\
               (`trees:` is the same key)
     findings: a reference back to whatever raised this
     status:   {statuses}
-    pass:     a group key, if the project uses passes
+    release_target: the release this item is aimed at, if the project uses them
+              (`pass:` is the deprecated name for the same key)
+    wave:     the owner's planned wave inside the release target, an integer >= 1
     group:    a phase label rendered above the item
     discovered_from: the ID of the existing item whose work raised this one
     parent:   the ID of an existing item, or the title of another entry here, that
@@ -52,6 +55,10 @@ SKELETON_HEAD = """\
   the scope boundary, not lead prose; put that paragraph in the lead or in
   one section, not both. Each `### ` heading is a section of the slice; an
   item with no sections is a roadmap row only.
+
+  Write each Check line as a backticked command with its expected result (or put the
+  commands in a fenced code block), or as a `[HUMAN CHECK]` that says what to look at
+  and what to see, and name each Failing test in backticks. `slicer check` and `slicer promote` warn when a section has none.
 
   This project's configured sections are:
     {sections}
@@ -111,6 +118,7 @@ def cmd_import(args: argparse.Namespace) -> int:
   parsed = outline.parse(cli_common._read_user_file(path), path=str(path))
   specs = parsed.items
   preamble = parsed.preamble or None
+  alias_used = any(spec.used_pass_key for spec in specs)
 
   if args.dry_run:
     report = ops.outline_report(
@@ -148,12 +156,16 @@ def cmd_import(args: argparse.Namespace) -> int:
   if args.dry_run:
     lines.append("nothing written; drop --dry-run to apply")
     _emit(args, report.to_dict(), "\n".join(lines))
+    if alias_used:
+      _write_err(args, cli_common.PASS_KEY_ALIAS_NOTE)
     return OK
 
   if _render_hint(args):
     lines.append(f"now {_render_hint(args)}")
   _emit(args, report.to_dict(), "\n".join(lines))
   filed = [state.index.require(entry["id"]) for entry in report.entries if not entry["existing"]]
+  if alias_used:
+    _write_err(args, cli_common.PASS_KEY_ALIAS_NOTE)
   for pass_key in state.index.undeclared_pass_keys(filed):
     _write_err(args, _undeclared_pass_line(pass_key))
   return OK
@@ -265,14 +277,14 @@ def cmd_add(args: argparse.Namespace) -> int:
   item = ops.add(
     state, args.title, item_id=args.id, size=args.size or "",
     trees=args.tree or [], findings=args.findings or "", status=args.status,
-    pass_key=args.pass_key, importance=args.importance, urgency=args.urgency,
+    pass_key=args.pass_key, wave=args.wave, importance=args.importance, urgency=args.urgency,
     effort=args.effort, depends_on=args.depends_on, short_title=args.short_title, key=args.key,
     id_floor=_id_floor(state), discovered_from=args.discovered_from,
     parent=args.parent,
   )
   text = item.id if args.print_id else f"added {item.id}  {item.display_title()}"
   if item.pass_key and not args.print_id:
-    text += f" (pass: {item.pass_key})"
+    text += f" (release target: {item.pass_key})"
   _emit(args, item.to_dict() | {"existing": False}, text)
   if item.unscored and item.status in (state.config.open_status, state.config.started_status):
     _write_err(args, (
@@ -295,7 +307,10 @@ def cmd_promote(args: argparse.Namespace) -> int:
     source = sys.stdin.read()
     source_path = "<stdin>"
   sl = ops.promote(state, args.id, force=args.force, source=source, source_path=source_path, boundary=args.boundary)
-  _emit(args, sl.to_dict(), f"promoted {sl.id} -> {state.slice_path(sl.id)}")
+  text = f"promoted {sl.id} -> {state.slice_path(sl.id)}"
+  # Advisory, and only in the text: the JSON stays the slice object.
+  vague = [f"warn: {line}" for line in check_mod.vague_acceptance(state, sl.id)]
+  _emit(args, sl.to_dict(), "\n".join([text, *vague]))
   return OK
 
 
@@ -328,7 +343,7 @@ def cmd_set(args: argparse.Namespace) -> int:
   fields = dict(
     title=args.title, short_title=args.short_title, status=args.status,
     size=args.size, trees=args.tree, findings=args.findings, depends_on=args.depends_on,
-    pass_key=args.pass_key, flags=flags, group=args.group, parent=args.parent,
+    pass_key=args.pass_key, wave=args.wave, flags=flags, group=args.group, parent=args.parent,
     discovered_from=args.discovered_from,
     importance=args.importance, urgency=args.urgency,
     effort=args.effort, attempts=args.attempts,
@@ -354,7 +369,13 @@ def cmd_decide(args: argparse.Namespace) -> int:
   body = _body_from(args, "")
   item = ops.decide(state, args.id, body)
   hint = _render_hint(args)
-  _emit(args, item.to_dict(), f"recorded decision for {item.id}" + (f"; {hint}" if hint else ""))
+  lines = [f"recorded decision for {item.id}" + (f"; {hint}" if hint else "")]
+  # Advisory, and only in the text: the JSON stays the item.
+  empty, placeholders = queries.spec_gaps(state, item)
+  if empty or placeholders:
+    what, edits = cli_common._spec_gap_words(item.id, empty + placeholders, placeholders)
+    lines.append(f"{item.id} is still unspecified: {what}; fill with {edits}")
+  _emit(args, item.to_dict(), "\n".join(lines))
   return OK
 
 
@@ -640,6 +661,7 @@ def _status_cmd(status_attr: str):
 
 
 cmd_park = _status_cmd("parked_status")
+cmd_unpark = _status_cmd("open_status")
 
 
 def cmd_start(args: argparse.Namespace) -> int:
@@ -680,6 +702,8 @@ def cmd_handoff(args: argparse.Namespace) -> int:
   items = ops.handoff_many(state, item_ids, note=args.note or "", owner=args.owner)
   _emit_items(args, items, batch,
               [f"{item.id} -> {state.config.status_label(item.status)}, unclaimed" for item in items])
+  for line in ops.changelog_missing_entries(state, item_ids):
+    _write_err(args, line)
   return OK
 
 
@@ -731,6 +755,8 @@ def cmd_land(args: argparse.Namespace) -> int:
     *landing.commands,
   ]
   _emit(args, landing.to_dict(), "\n".join(lines))
+  for line in ops.changelog_missing_entries(state, [args.id]):
+    _write_err(args, line)
   return _post_check(args, "land")
 
 

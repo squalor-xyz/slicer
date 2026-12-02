@@ -1,0 +1,39 @@
+{
+  "id": "s490",
+  "title": "flag a spec Implement step whose stated reason contradicts the code path, e.g. a claim about which ipc code changes CLI output",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The reviewer reported this as tool feedback (deterministic-check) on slicer in ork run ork-20261129-235135-59d4f893, project ork, item S681:\n\nflag a spec Implement step whose stated reason contradicts the code path, e.g. a claim about which ipc code changes CLI output\n\nEvidence: S681 Implement step 3 says CodeRefused drops the command prefix; internal/cli/prompt.go:119 is the only CLI check and projects set does not use it"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

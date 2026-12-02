@@ -1,0 +1,39 @@
+{
+  "id": "s484",
+  "title": "when slices are merged (here S624 and S625 into S611), carry the merged slice's Files, Failing tests, Implement and Check sections over, or flag that they are empty",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The spec-check reported this as tool feedback (friction) on slicer in spec check of S611, project ork, item S611:\n\nwhen slices are merged (here S624 and S625 into S611), carry the merged slice's Files, Failing tests, Implement and Check sections over, or flag that they are empty\n\nEvidence: S611 shows empty Files, Failing tests, Implement, Check and Git sections. Its Why still asks for the UI-brief check that S607 (done) already landed as TestUIPassBriefListsEveryRenderFixture at internal/cli/render_test.go:430. Only the guide.md and design.md check remains, and that comes from a note."
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

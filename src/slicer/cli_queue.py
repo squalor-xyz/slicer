@@ -11,31 +11,26 @@ from __future__ import annotations
 
 import argparse
 import json
-import shlex
 import sys
 from contextlib import nullcontext
 from datetime import datetime, timezone
 from pathlib import Path
 
-from slicer import cli_common, graph, model, note_pack, ops, queries, render, store
+from slicer import cli_common, graph, model, note_pack, queries, store
 from slicer.cli_common import OK, USAGE, _census, _emit, _item_lookup, _mutating, _state, _status_tally
 from slicer.config import Config
 from slicer.errors import StateError
 
 
 def _unspecified_payload(result: queries.NextResult | queries.BatchResult | queries.ParallelPlan) -> list[dict[str, object]]:
-  return [{"id": item_id, "missing": missing} for item_id, missing in result.unspecified]
+  return [{"id": item_id, "missing": missing} for item_id, missing, _ in result.unspecified]
 
 
 def _unspecified_lines(result: queries.NextResult | queries.BatchResult | queries.ParallelPlan) -> list[str]:
   lines: list[str] = []
-  for item_id, missing in result.unspecified:
-    names = " and ".join(missing)
-    edits = " and ".join(
-      f"`slicer edit {item_id} --section {shlex.quote(name)}`" for name in missing
-    )
-    verb = "is" if len(missing) == 1 else "are"
-    lines.append(f"skipped {item_id}: {names} {verb} empty. Fill them with {edits}.")
+  for item_id, missing, placeholders in result.unspecified:
+    what, edits = cli_common._spec_gap_words(item_id, missing, placeholders)
+    lines.append(f"skipped {item_id}: {what}. Fill them with {edits}.")
   return lines
 
 
@@ -363,6 +358,8 @@ def _select_next(args: argparse.Namespace, *, locked: bool) -> int:
   item = result.item
   _reject_unknown_sections(args, state, [item])
   if args.start:
+    from slicer import ops
+
     before = _claim_marks([item])
     with (nullcontext() if locked else store.project_lock(state.root)):
       if not locked:
@@ -386,6 +383,8 @@ def _select_next(args: argparse.Namespace, *, locked: bool) -> int:
     else:
       payload = payload | {"slice": sl.to_dict()}
       # The banner names the source file, which is the path this text keeps out.
+      from slicer import render
+
       lines.append(render.slice_body(
         sl, state.config, state.template("slice.md"), item.rendered_notes))
   _emit(args, payload, "\n".join(lines))
@@ -426,6 +425,8 @@ def _cmd_next_batch(
   _reject_unknown_sections(args, state, result.items)
   items = result.items
   if args.start:
+    from slicer import ops
+
     # Empty batches never start. Capped and rendered selection already hold
     # the lock; otherwise take it here. One staged start_many ensures that a
     # failure keeps every id unclaimed: no status, move, or log line.
@@ -460,7 +461,7 @@ def _cmd_next_batch(
 
 
 def cmd_plan_parallel(args: argparse.Namespace) -> int:
-  """The waves of work that can run side by side. Read-only, like `next`."""
+  """The parallel sets of work that can run side by side. Read-only, like `next`."""
   state = _state(args)
   elsewhere = store.in_work_elsewhere(state.root, state.index)
   plan = queries.plan_parallel(
@@ -490,6 +491,11 @@ def cmd_plan_parallel(args: argparse.Namespace) -> int:
   blocked = _blocked_payload(plan.blocked)
   if blocked:
     _append_blocked(lines, blocked)
+  for row in plan.wave_conflicts:
+    lines.append(
+      f"wave conflict: {row['id']} (wave {row['wave']}) depends on "
+      f"{row['depends_on']} (wave {row['depends_wave']})"
+    )
   _note_skips(payload, lines, plan)
   _emit(args, payload, "\n".join(lines) or "nothing to plan",
         keep_empty=("waves", "in_flight", "unplaced", "blocked"))
@@ -518,12 +524,20 @@ def _status_width(
 
 
 def _pass_width(index: model.Index, items: list[model.Item]) -> int | None:
-  """The PASS column's width, or None when the roadmap uses no passes at all
-  (none declared and none named by an item), so such a project keeps the
+  """The TARGET column's width, or None when the roadmap uses no release targets
+  at all (none declared and none named by an item), so such a project keeps the
   table without the column."""
   if not any(index.pass_keys()):
     return None
-  return max([len("PASS"), *(len(i.pass_key or "-") for i in items)])
+  return max([len("TARGET"), *(len(i.pass_key or "-") for i in items)])
+
+
+def _wave_width(index: model.Index, items: list[model.Item]) -> int | None:
+  """The WAVE column's width, or None until some item has a planned wave, so a
+  roadmap that plans none keeps the table it always had."""
+  if not any(i.wave is not None for i in index.items):
+    return None
+  return max([len("WAVE"), *(len(str(i.wave)) if i.wave is not None else 1 for i in items)])
 
 
 def _item_rows(
@@ -532,6 +546,7 @@ def _item_rows(
   pass_w: int | None = None,
   status_w: int | None = None,
   elsewhere: dict[str, list[dict[str, str]]] | None = None,
+  wave_w: int | None = None,
 ) -> list[str]:
   """The shared queue-listing row format used by `list`, `find` and `deps`.
 
@@ -540,7 +555,8 @@ def _item_rows(
   number marks an item that waits on an unfinished dependency, as the TUI queue
   does; it takes the space the row leaves there, so the columns do not move. The
   claim column names the owner, or `*` when the item is in progress and unclaimed.
-  The pass column appears only when the roadmap uses passes.
+  The target column appears only when the roadmap uses release targets, and the
+  wave column only when some item has a planned wave.
   """
   cfg = state.config
   eff = graph.effective_scores(state.index)
@@ -551,11 +567,15 @@ def _item_rows(
     pass_w = _pass_width(state.index, items)
   if status_w is None:
     status_w = _status_width(cfg, items, elsewhere)
+  if wave_w is None:
+    wave_w = _wave_width(state.index, items)
   rows = []
   for n, item in enumerate(items, 1):
     score = str(eff[item.id]) + ("^" if eff[item.id] > item.score else "")
     effort = "-" if item.effort is None else str(item.effort)
     pass_cell = "" if pass_w is None else f"{item.pass_key or '-':<{pass_w}} "
+    if wave_w is not None:
+      pass_cell += f"{'-' if item.wave is None else item.wave!s:<{wave_w}} "
     label = cfg.status_label(store.displayed_status(cfg, item, elsewhere.get(item.id, [])))
     mark = "!" if graph.pending(state.index, item, cfg) else " "
     rows.append(
@@ -564,6 +584,22 @@ def _item_rows(
       f"{effort:<6} {score:<5} {item.quadrant:<9} {item.display_title()}"
     )
   return rows
+
+
+def _blocked_legend(state: store.State, items: list[model.Item]) -> list[str]:
+  """The line that says what `!` means, or nothing when no printed row carries it.
+
+  It names each marked item with the dependencies it still waits on, in row order,
+  so a reader need not run `show` on every marked row.
+  """
+  waits = [
+    f"{item.id} ({', '.join(pending)})"
+    for item in items
+    if (pending := graph.pending(state.index, item, state.config))
+  ]
+  if not waits:
+    return []
+  return [f"! waits on a dependency not yet met: {', '.join(waits)}"]
 
 
 def _list_in_priority_order(state: store.State, items: list[model.Item]) -> list[model.Item]:
@@ -628,6 +664,14 @@ def cmd_list(args: argparse.Namespace) -> int:
     items = [i for i in items if set(args.tree) & set(i.trees)]
   if args.pass_key:
     items = [i for i in items if i.pass_key == args.pass_key]
+  if args.wave is not None:
+    # Validation only: `valid_wave` is pure and writes nothing.
+    from slicer import ops
+
+    wave = ops.valid_wave(args.wave)
+    if wave is None:
+      raise StateError("--wave needs an integer >= 1 to filter by", code="usage")
+    items = [i for i in items if i.wave == wave]
   if args.flag:
     items = [i for i in items if set(args.flag) & set(i.flags)]
   if args.held:
@@ -661,16 +705,21 @@ def cmd_list(args: argparse.Namespace) -> int:
   claim_w = _claim_width(state.config, items, elsewhere)
   pass_w = _pass_width(state.index, items)
   status_w = _status_width(state.config, items, elsewhere)
-  pass_head = "" if pass_w is None else f"{'PASS':<{pass_w}} "
+  wave_w = _wave_width(state.index, items)
+  pass_head = "" if pass_w is None else f"{'TARGET':<{pass_w}} "
+  if wave_w is not None:
+    pass_head += f"{'WAVE':<{wave_w}} "
   header = (
     f"{'#':>3}  {'ID':<5} {'STATUS':<{status_w}} {'CLAIM':<{claim_w}} {pass_head}{'SIZE':<4} "
     f"{'EFFORT':<6} {'SCORE':<5} {'QUADRANT':<9} TITLE"
   )
   lines = [header, *_item_rows(
     state, items, claim_w=claim_w, pass_w=pass_w, status_w=status_w, elsewhere=elsewhere,
+    wave_w=wave_w,
   )]
   if not items:
     lines = ["no matching items"]
+  lines.extend(_blocked_legend(state, items))
   if hidden_count:
     noun = "item" if hidden_count == 1 else "items"
     lines.append(f"{hidden_count} {noun} hidden (done or retired); use --all to show them")
@@ -787,9 +836,10 @@ def _emit_find(
     payload = [i.to_dict() | {"match": {"field": f, "snippet": s}} for i, f, s in hits]
   elsewhere = store.in_work_elsewhere(state.root, state.index) if not args.json else {}
   rows = _item_rows(state, [i for i, _, _ in hits], elsewhere=elsewhere)
-  text = "\n".join(
-    f"{row}\n      matched in {f}: {s}" for row, (_, f, s) in zip(rows, hits)
-  ) or "no matching items"
+  text = "\n".join([
+    *(f"{row}\n      matched in {f}: {s}" for row, (_, f, s) in zip(rows, hits)),
+    *_blocked_legend(state, [i for i, _, _ in hits]),
+  ]) or "no matching items"
   _emit(args, payload, text)
 
 
@@ -911,6 +961,8 @@ def cmd_show(args: argparse.Namespace) -> int:
       "--section Implement. `slicer sections` lists the names",
       code="usage",
     )
+  from slicer import render
+
   resolved = render.citations(state.index, item)
   header = render.header_lines(state.index, item)
   kids = queries.slivers_of(state, item.id)

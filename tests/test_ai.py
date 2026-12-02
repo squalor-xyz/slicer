@@ -1003,6 +1003,11 @@ class AiSkillWriteTests(unittest.TestCase):
       self.assertIn(flag, text)
 
 
+# The run report's tool feedback line names ork as a tool (s453, an owner decision), so the
+# "names no project" checks on the contract text leave this one string out.
+TOOL_FEEDBACK_TOOLS = "tool: slicer|ork|NAME"
+
+
 class AiRelayTests(unittest.TestCase):
   """`ai relay` prints the slice relay and writes nothing."""
 
@@ -1044,6 +1049,16 @@ class AiRelayTests(unittest.TestCase):
     bullet = next((b for b in rules.split("\n- ") if b.lstrip("- ").startswith(name)), "")
     self.assertTrue(bullet, f"no rule starting {name!r}")
     return " ".join(bullet.split())
+
+  def test_OrchestratorText_OrderStep2_PointsToOnePassFixRound(self) -> None:
+    for finish in ("done", "handoff"):
+      with self.subTest(finish=finish):
+        text = ai.orchestrator_text(finish)
+        order = text.split("## Order\n\n", 1)[1].split("\n## ", 1)[0]
+        step2 = order.split("\n2. ", 1)[1].split("\n3. ", 1)[0]
+        self.assertIn(
+          "(a small fix round is checked and gated in one pass; see Rules)", " ".join(step2.split()))
+        self.rule(finish, "A small fix round")  # the rule the step points to exists
 
   def test_OrchestratorText_SmallFixRound_ReviewAndGateInOnePass(self) -> None:
     for finish in ("done", "handoff"):
@@ -1254,7 +1269,10 @@ class AiRelayTests(unittest.TestCase):
     for label, flat in self.contract_texts():
       with self.subTest(label=label):
         for token in ("tui-design", "frontend-design", "u10", "ork", "adj 165", "roles.ui-pass"):
-          self.assertNotRegex(flat.casefold(), r"(?<![a-z0-9])" + re.escape(token) + r"(?![a-z0-9])")
+          self.assertNotRegex(
+            flat.replace(TOOL_FEEDBACK_TOOLS, "").casefold(),
+            r"(?<![a-z0-9])" + re.escape(token) + r"(?![a-z0-9])",
+          )
 
   def test_OrchestratorText_OwnerFinding_BlocksOnlyWhenBlocker(self) -> None:
     for finish in ("done", "handoff"):
@@ -1313,6 +1331,56 @@ class AiRelayTests(unittest.TestCase):
           "`:` ends the label.",
           "With no question, the line is `owner needed: none`.",
           "`reasoning` is the last field and takes the rest of the line.",
+        ):
+          self.assertIn(phrase, flat)
+
+  def test_RunReport_ToolFeedback_LineCarriesToolKindProposalEvidence(self) -> None:
+    lines = ai.relay_contract()["report"]["lines"]
+    keys = [line["key"] for line in lines]
+    self.assertIn("tool_feedback", keys)
+    template = lines[keys.index("tool_feedback")]["template"]
+    for field in (
+      "tool feedback: N. ROLE",
+      "tool: slicer|ork|NAME",
+      "kind: friction|feature|deterministic-check",
+      "proposal: TEXT",
+    ):
+      with self.subTest(field=field):
+        self.assertIn(field, template)
+    # Free text can hold `|`, so the free-text field is last and the template is format only.
+    self.assertTrue(template.endswith(" | evidence: TEXT"), template)
+    self.assertNotIn("OR none", template)
+    self.assertEqual(ai.RELAY_TOOL_FEEDBACK_KINDS, ("friction", "feature", "deterministic-check"))
+    self.assertIn("kind: " + "|".join(ai.RELAY_TOOL_FEEDBACK_KINDS), template)
+    for finish in ("done", "handoff"):
+      with self.subTest(finish=finish):
+        self.assertIn(template, ai.orchestrator_text(finish).split("## Run report", 1)[1])
+
+  def test_RunReport_ToolFeedback_NoneWhenEmptyAtMostThreeCounted(self) -> None:
+    for finish in ("done", "handoff"):
+      with self.subTest(finish=finish):
+        flat = " ".join(ai.orchestrator_text(finish).split("## Run report", 1)[1].split())
+        for phrase in (
+          "Each tool feedback entry is one line and counts toward the line limit.",
+          "Number the entries from 1, start each with the role it came from, and carry at most "
+          "3 in all: drop the rest.",
+          "`evidence` is the last field and takes the rest of the line.",
+          "With no entry, the line is `tool feedback: none`.",
+        ):
+          self.assertIn(phrase, flat)
+
+  def test_RelayEveryBrief_EveryRole_MayAddToolFeedbackAndNeverActsOnIt(self) -> None:
+    for label, flat in self.contract_texts():
+      with self.subTest(label=label):
+        for phrase in (
+          "Every role, the read-only ones included, may end its report with up to 3 tool "
+          "feedback lines in the run report's shape, about slicer or another tool: "
+          "`friction`, `feature` or `deterministic-check`.",
+          "The orchestrator carries them into its run report, each prefixed with the role, at "
+          "most 3 in all.",
+          "Tool feedback is advisory: it is not a finding, the gate never decides on it, and no "
+          "role changes code, files an item or runs `slicer feedback` in the slice because of it.",
+          "Put no secret in `evidence`.",
         ):
           self.assertIn(phrase, flat)
 
@@ -1495,12 +1563,15 @@ class AiRelayTests(unittest.TestCase):
         self.assertEqual(flat.lower().count("re-anchor"), expected)
 
   def test_RelaySpecCheck_Text_NamesNoProject(self) -> None:
-    self.assertEqual(ai.RELAY_CONTRACT, 11)
-    self.assertEqual([version for version, _ in ai.RELAY_CHANGES][-1], 11)
+    self.assertEqual(ai.RELAY_CONTRACT, 13)
+    self.assertEqual([version for version, _ in ai.RELAY_CHANGES][-1], 13)
     for label, flat in self.contract_texts():
       with self.subTest(label=label):
         for token in ("ork", "adj", "s116", "s115", "roles.spec-check"):
-          self.assertNotRegex(flat.casefold(), r"(?<![a-z0-9])" + re.escape(token) + r"(?![a-z0-9])")
+          self.assertNotRegex(
+            flat.replace(TOOL_FEEDBACK_TOOLS, "").casefold(),
+            r"(?<![a-z0-9])" + re.escape(token) + r"(?![a-z0-9])",
+          )
 
   def test_AiRelayOrchestrator_Text_NamesParentDisputesGateResume(self) -> None:
     with support.TempRepo() as repo, support.isolated_discovery(repo.root):
@@ -1554,7 +1625,7 @@ class AiRelayTests(unittest.TestCase):
       self.assertEqual(code, 0)
       self.assertIn("printing the generic guide", err)
       self.assertEqual({key: json.loads(out)[key] for key in ("contract", "relay")},
-                       {"contract": "relay v11", "relay": text})
+                       {"contract": "relay v13", "relay": text})
       self.assertEqual(text, ai.relay_text())
       before = repo.run("ai", "--json", "relay")
       after = repo.run("ai", "relay", "--json")
@@ -1576,7 +1647,8 @@ class AiRelayTests(unittest.TestCase):
         text, ai.relay_text("handoff", "implementation report", in_project=True),
       )
       self.assertIn("slicer handoff ID --render --check", text)
-      self.assertIn(ai.handoff_policy_text("implementation report").strip(), text)
+      # The relay wraps the sentence at 88 columns (s427): the words stay, the breaks move.
+      self.assertIn(" ".join(ai.handoff_policy_text("implementation report").split()), " ".join(text.split()))
       # `--phase done` is a relay-run phase, not the finish command.
       self.assertNotIn("slicer done", text)
       self.assertNotIn("run done", text)
@@ -2078,6 +2150,35 @@ class AiRelayTests(unittest.TestCase):
                 long.append(f"{number} ({len(line)}): {line}")
             self.assertEqual(long, [])
 
+  def test_RelayTexts_NoteKindSet_ProseLinesFitIn88Columns(self):
+    """s427: with `handoff_requires_note_kind` set, the policy sentence wraps like the rest
+    of both relay texts. The exemptions are those of the test above."""
+    for finish in ("done", "handoff"):
+      for command in (("relay",), ("relay-orchestrator",), ("relay-orchestrator", "--session")):
+        with self.subTest(command=" ".join(command), finish=finish), support.TempRepo() as repo:
+          for argv in (
+            ("init",),
+            ("config", "implement_finish", finish),
+            ("config", "handoff_requires_note_kind", "implementation report"),
+          ):
+            code, out, err = repo.run(*argv)
+            self.assertEqual((code, err), (0, ""), out)
+          code, out, err = repo.run("ai", *command)
+          self.assertEqual((code, err), (0, ""), out)
+          self.assertIn("handoff_requires_note_kind", out)
+          long, fenced, in_matrix = [], False, False
+          for number, line in enumerate(out.splitlines(), 1):
+            if line.startswith("## "):
+              in_matrix = line == "## Roles matrix"
+            if line.startswith("```"):
+              fenced = not fenced
+              continue
+            if fenced or in_matrix or re.fullmatch(r"\s*`slicer [^`]+`[,.;:]?", line):
+              continue
+            if len(line) > 88:
+              long.append(f"{number} ({len(line)}): {line}")
+          self.assertEqual(long, [])
+
   def test_RunReport_QuestionValueRule_IsTheSentenceAskEnforces(self):
     for finish in ("done", "handoff"):
       with self.subTest(finish=finish):
@@ -2145,7 +2246,7 @@ class AiRelayOrchestratorSessionTests(unittest.TestCase):
   def test_AiRelayOrchestratorSession_Json_CarriesSessionFlag(self) -> None:
     keys = [
       "contract", "pinned", "orchestrator", "order", "report", "outcomes", "stop", "changes",
-      "gate", "finding_kinds", "conformance",
+      "gate", "finding_kinds", "conformance", "tool_feedback",
     ]
     with support.TempRepo() as repo, support.isolated_discovery(repo.root):
       self.assertEqual(repo.run("init")[0], 0)
@@ -2239,12 +2340,12 @@ class AiRelayRolesTests(unittest.TestCase):
     data = json.loads(repo.read(self.ROLES))
     self.assertEqual(
       [(row["role"], row["agent"]) for row in data["rows"]],
-      [("implementer", "Claude Code")] * 5
-      + [("implementer", "Codex"), ("reviewer", "Claude Code"), ("gate", "Claude Code"),
-         ("architect", "Claude Code"), ("orchestrator", "Claude Code"),
-         ("orchestrator", "Codex")],
+      [("implementer", "Codex")] * 7 + [("implementer", "Claude Code")] * 5
+      + [("reviewer", "Grok"), ("reviewer", "Claude Code"), ("gate", "Grok"),
+         ("gate", "Claude Code"), ("architect", "Grok"), ("architect", "Claude Code"),
+         ("orchestrator", "Claude Code"), ("orchestrator", "Codex")],
     )
-    self.assertEqual(len(data["rules"]), 8)
+    self.assertEqual(len(data["rules"]), 9)
     self.assertEqual(repo.run("check")[0], 0)
 
   def test_RelayInitRoles_FileExists_RefusesWithoutForce(self) -> None:
@@ -2261,7 +2362,7 @@ class AiRelayRolesTests(unittest.TestCase):
     self.assertEqual(repo.run("relay-roles", "remove", "r1")[0], 0)
     code, out, err = repo.run("ai", "relay", "--init-roles", "--force")
     self.assertEqual((code, err), (0, ""))
-    self.assertEqual(len(json.loads(repo.read(self.ROLES))["rows"]), 11)
+    self.assertEqual(len(json.loads(repo.read(self.ROLES))["rows"]), 20)
 
   def test_RelayInitRoles_ForceWithoutInitRoles_IsUsageError(self) -> None:
     repo = self.project()
@@ -2501,11 +2602,11 @@ class AiRelayBriefTests(unittest.TestCase):
 
   def test_AiRelayBrief_MatrixChange_UsesRecommendRows(self):
     repo = self.project()
-    repo.run("relay-roles", "set", "r3", "--model", "changed-model")
+    repo.run("relay-roles", "set", "r9", "--model", "changed-model")
     payload = self.payload(repo)
     recommended = json.loads(repo.run("relay-roles", "recommend", "S01", "--well-specified", "yes", "--split", "no", "--json")[1])
     self.assertEqual(payload["roles"], recommended["roles"])
-    for expected in ("changed-model", "no architect", "orchestrator: r10", "reviewer: r5", "gate: r6", "Claude Code", "Claude", "high"):
+    for expected in ("changed-model", "no architect", "orchestrator: r10", "reviewer: r18", "gate: r19", "Claude Code", "Claude", "high"):
       self.assertIn(expected, payload["brief"])
 
   def test_AiRelayBrief_PreferredAgent_UsesAcceptedRows(self):
@@ -2562,6 +2663,15 @@ class AiRelayBriefTests(unittest.TestCase):
     self.assertEqual(code, 2, out + err)
     self.assertEqual(json.loads(out)["error"]["code"], "unspecified", err)
 
+  def test_AiRelayBrief_PlaceholderFailingTests_Unspecified(self):
+    repo = self.project()
+    repo.run("edit", "S01", "--section", "Failing tests", "--text", "Written after Q1 and Q2.")
+    code, out, err = self.brief(repo, "--json")
+    self.assertEqual(code, 2, out + err)
+    error = json.loads(out)["error"]
+    self.assertEqual(error["code"], "unspecified", err)
+    self.assertIn("Failing tests", error["message"])
+
   def test_AiRelayBrief_UnknownId_NoSuchItem(self):
     repo = self.project()
     code, out, err = self.brief(repo, "--json", item="S99")
@@ -2586,6 +2696,20 @@ class AiRelayBriefTests(unittest.TestCase):
       "A `blocker` owner question is not a stop: ask it and wait as the Owner questions rule says.",
       stop,
     )
+
+  def test_AiRelayBrief_Rules_NameToolFeedback(self):
+    repo = self.project()
+    template = " ".join(templates.default("relay-brief.md").split())
+    rules = template.split("## Rules", 1)[1]
+    brief = " ".join(self.payload(repo)["brief"].split()).split("## Rules", 1)[1]
+    for text in (rules, brief):
+      self.assertIn(
+        "Carry any tool feedback the roles add to their reports into your run report's "
+        "`tool feedback` lines, each prefixed with the role, at most 3 in all, as "
+        "`slicer ai relay-orchestrator` says. It is advisory: do not gate on it or act on it "
+        "in the slice.",
+        text,
+      )
 
   def test_AiRelayBrief_Rules_ForbidBackgroundShell(self):
     repo = self.project()
@@ -2627,7 +2751,7 @@ class RelayGoldenTests(unittest.TestCase):
 
   def check_golden(self, command, *flags):
     key = "-".join((command, *(flag.lstrip("-") for flag in flags)))
-    golden = json.loads((Path(__file__).parent / "fixtures/relay-contract-v11.json").read_text())
+    golden = json.loads((Path(__file__).parent / "fixtures/relay-contract-v13.json").read_text())
     for finish in ("done", "handoff"):
       for matrix in (False, True):
         with self.subTest(finish=finish, matrix=matrix), support.TempRepo() as repo:
@@ -2949,7 +3073,7 @@ class RelayApproveLandTests(unittest.TestCase):
       self.assertEqual(
         list(payload),
         ["contract", "pinned", "check_command", "relay", "setup", "order", "land", "report", "outcomes", "stop", "changes",
-      "roles", "gate", "finding_kinds", "conformance"],
+      "roles", "gate", "finding_kinds", "conformance", "tool_feedback"],
       )
       self.assertEqual(payload["land"], self.land_steps())
       self.assertEqual(list(payload["land"][0]), ["step", "text"])
@@ -2971,11 +3095,11 @@ class RelayApproveLandTests(unittest.TestCase):
         parser.parse_args(shlex.split(command.strip("`"))[1:])
 
   def test_RelayContract_ApproveAndLand_NameNoProject(self) -> None:
-    self.assertEqual(ai.RELAY_CONTRACT, 11)
+    self.assertEqual(ai.RELAY_CONTRACT, 13)
     for finish in ("done", "handoff"):
       with self.subTest(finish=finish):
         flat = " ".join(ai.relay_text(finish).split())
-        self.assertTrue(flat.startswith("Contract: relay v11"))
+        self.assertTrue(flat.startswith("Contract: relay v13"))
         for token in ("ork", "adj", "s118", "s119", "landing.in-ork"):
           self.assertNotRegex(flat.casefold(), r"(?<![a-z0-9])" + re.escape(token) + r"(?![a-z0-9])")
         if finish == "handoff":
@@ -3219,14 +3343,14 @@ class RelayOwnerQuestionContractTests(unittest.TestCase):
           parser.parse_args(argv)
           self.assertEqual(cli_common._unknown_flags(parser, argv), [])
 
-  def test_RelayContract_Bundle_IsV11WithItsChangeEntry(self) -> None:
-    self.assertEqual(ai.RELAY_CONTRACT, 11)
-    self.assertEqual([version for version, _ in ai.RELAY_CHANGES], [5, 6, 7, 8, 9, 10, 11])
-    self.assertEqual(ai.contract_line(), "relay v11")
+  def test_RelayContract_Bundle_IsV13WithItsChangeEntry(self) -> None:
+    self.assertEqual(ai.RELAY_CONTRACT, 13)
+    self.assertEqual([version for version, _ in ai.RELAY_CHANGES], [5, 6, 7, 8, 9, 10, 11, 12, 13])
+    self.assertEqual(ai.contract_line(), "relay v13")
 
   def test_RelayContract_OwnerQuestion_NamesNoProject(self) -> None:
     for text in (ai.relay_text(), ai.orchestrator_text()):
-      flat = " ".join(text.split()).casefold()
+      flat = " ".join(text.split()).replace(TOOL_FEEDBACK_TOOLS, "").casefold()
       for token in ("ork", "adj 165"):
         self.assertNotRegex(flat, r"(?<![a-z0-9])" + re.escape(token) + r"(?![a-z0-9])")
 
@@ -3305,6 +3429,10 @@ class RelayV11Tests(unittest.TestCase):
         self.assertNotIn("Send the final run report once", flat)
         # Reviewer independence is stated once; the matrix rule is the other statement.
         self.assertEqual(flat.count("wrote code"), 1, "reviewer independence")
+        # What a FAIL does is stated in Gate only; the gate's role text points there.
+        self.assertEqual(
+          len(re.findall(r"FAIL (?:goes )?back to the implementer", flat)), 1, "FAIL routing",
+        )
 
   def test_AiRelay_Text_WaitingRuleIsAShortList(self) -> None:
     for finish in ("done", "handoff"):
@@ -3378,17 +3506,16 @@ class RelayV11Tests(unittest.TestCase):
     self.assertNotIn("Expects:", source)
     self.assertNotIn("agents repo", source)
 
-  def test_AiRelay_Contract_IsV11WithChangeEntry(self) -> None:
-    self.assertEqual(ai.RELAY_CONTRACT, 11)
+  def test_AiRelay_Contract_HasV11ChangeEntry(self) -> None:
+    self.assertEqual(ai.RELAY_CONTRACT, 13)
     for label, text in (
       ("relay", ai.relay_text()), ("orchestrator", ai.orchestrator_text()),
       ("session", ai.orchestrator_text(session=True)),
     ):
       with self.subTest(label=label):
-        self.assertTrue(text.startswith("Contract: relay v11\n"))
-    version, entry = ai.RELAY_CHANGES[-1]
-    self.assertEqual(version, 11)
-    self.assertEqual([v for v, _ in ai.RELAY_CHANGES], [5, 6, 7, 8, 9, 10, 11])
+        self.assertTrue(text.startswith("Contract: relay v13\n"))
+    entry = dict(ai.RELAY_CHANGES)[11]
+    self.assertEqual([v for v, _ in ai.RELAY_CHANGES], [5, 6, 7, 8, 9, 10, 11, 12, 13])
     self.assertNotIn("\n", entry)
     for phrase in (
       "the read-only ones included, uses absolute paths and `git -C` and never `cd`",
@@ -3414,8 +3541,47 @@ class RelayV11Tests(unittest.TestCase):
       with self.subTest(phrase=phrase):
         self.assertIn(phrase, entry)
     payload = self.payload("relay")
-    self.assertEqual(payload["contract"], "relay v11")
-    self.assertEqual(payload["changes"][-1], {"version": 11, "text": entry})
+    self.assertEqual(payload["contract"], "relay v13")
+    self.assertIn({"version": 11, "text": entry}, payload["changes"])
+
+  def test_RelayContract_Version_Is13AndChangeIsRecorded(self) -> None:
+    self.assertEqual(ai.RELAY_CONTRACT, 13)
+    self.assertEqual(ai.contract_line(), "relay v13")
+    for label, text in (
+      ("relay", ai.relay_text()), ("orchestrator", ai.orchestrator_text()),
+      ("session", ai.orchestrator_text(session=True)),
+    ):
+      with self.subTest(label=label):
+        self.assertTrue(text.startswith("Contract: relay v13\n"))
+    version, entry = ai.RELAY_CHANGES[-1]
+    self.assertEqual(version, 13)
+    self.assertNotIn("\n", entry)
+    for phrase in (
+      "closing note and the finish step",
+      "an orchestrator that is a program may run them itself",
+      "`Outcome:` line of the implementer's report",
+      "the implementer still runs them when the orchestrator is an agent",
+      "`finish_runner`",
+    ):
+      with self.subTest(phrase=phrase):
+        self.assertIn(phrase, entry)
+    self.assertEqual(self.payload("relay")["changes"][-1], {"version": 13, "text": entry})
+
+  def test_AiRelay_Contract_HasV12ChangeEntryForToolFeedback(self) -> None:
+    entry = dict(ai.RELAY_CHANGES)[12]
+    self.assertNotIn("\n", entry)
+    for phrase in (
+      "`tool feedback` line",
+      "before `role_steps`",
+      "friction",
+      "deterministic-check",
+      "at most 3",
+      "advisory",
+      "`tool_feedback` key",
+    ):
+      with self.subTest(phrase=phrase):
+        self.assertIn(phrase, entry)
+    self.assertIn({"version": 12, "text": entry}, self.payload("relay")["changes"])
 
   def test_AiRelayOrchestratorSession_NonBlockerQuestion_AskedInTheLedgerAndReadBeforeFinish(self) -> None:
     for finish in ("done", "handoff"):

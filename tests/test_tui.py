@@ -45,7 +45,32 @@ def item_ids(view: tui.View) -> list[str]:
   return [r.target for r in view.listing if r.kind == tui.ITEM]
 
 
-class TuiSortTests(unittest.TestCase):
+class InMemoryTuiTests(unittest.TestCase):
+  """Base for tests on an in-memory state, which have no sibling worktrees to show.
+
+  Every `View.refresh` asks `store.sibling_work`, which starts git to list worktrees; the
+  suite spent a large share of its time there. Tests of sibling cells or claims patch
+  `store.sibling_work` themselves, or use a real repo, and do not derive from this class.
+  """
+
+  def setUp(self) -> None:
+    patcher = patch.object(store, "sibling_work", return_value=({}, []))
+    patcher.start()
+    self.addCleanup(patcher.stop)
+
+
+class TuiSortTests(InMemoryTuiTests):
+  def test_TuiView_InMemoryRefresh_StartsNoGitProcess(self) -> None:
+    # Every refresh asks store.sibling_work, which lists worktrees through git; an
+    # in-memory fixture has no siblings to show, so it must not start a process.
+    with support.TempRepo() as repo, support.isolated_discovery(repo.root):
+      state = example()
+      state.root = repo.root
+      with support.count_git_calls() as calls:
+        view = tui.View.initial(state)
+        view.refresh(state)
+      self.assertEqual(calls, [])
+
   def test_InitialOrder_MatchesListRank(self) -> None:
     state = example()
     state.index.items[1].status = "started"
@@ -166,7 +191,7 @@ def type_keys(view: tui.View, state: State, text: str) -> None:
     view.handle(state, key)
 
 
-class TuiFilteringTests(unittest.TestCase):
+class TuiFilteringTests(InMemoryTuiTests):
   def test_InitialView_Defaults_HidesDoneAndRetired(self) -> None:
     state = example()
     state.index.items.append(Item('S05', 'Old idea', 'retired', importance=3, urgency=3))
@@ -198,7 +223,7 @@ class TuiFilteringTests(unittest.TestCase):
                                importance={'1', '3'}, urgency={'2', '3'})
     view.refresh(state)
     self.assertEqual(item_ids(view), ['S02', 'S03'])
-    view.filters.values['pass'] = {'one'}
+    view.filters.values['release target'] = {'one'}
     view.refresh(state)
     self.assertEqual(item_ids(view), ['S02'])
     self.assertTrue(view.listing[0].text.lstrip().startswith('1'))
@@ -230,6 +255,50 @@ class TuiFilteringTests(unittest.TestCase):
     view.handle(state, "\n")
     self.assertEqual(item_ids(view), ["S02"])
 
+  def test_TuiFilter_WaveGroup_FiltersItems(self) -> None:
+    state = example()
+    state.index.require("S02").wave = 2
+    state.index.require("S03").wave = 10
+    state.index.require("S04").wave = 2
+    waves = [value for group, value in tui.filter_choices(state) if group == "wave"]
+    self.assertEqual(waves, [None, "", "2", "10"])
+    view = tui.View(tui.Filters())
+    view.filters.values["wave"] = {"2"}
+    view.refresh(state)
+    self.assertEqual(sorted(item_ids(view)), ["S02", "S04"])
+    view.filters.values["wave"] = {""}
+    view.refresh(state)
+    self.assertEqual(item_ids(view), ["S01"])
+    view.filters.values.update(wave={"2", "10"}, status={"open", "parked"})
+    view.refresh(state)
+    self.assertEqual(item_ids(view), ["S02", "S03"])
+    self.assertIn("wave=10,2", view.filters.summary())
+
+  def test_Panel_Wave_ShowsTheFieldAndTheReleaseTarget(self) -> None:
+    state = sliced_example()
+    state.index.require("S02").wave = 2
+    texts = [l.text for l in tui.panel(state, "S02")]
+    self.assertIn("wave".ljust(16) + "2", texts)
+    self.assertIn("release target".ljust(16) + "one", texts)
+    self.assertIn("wave".ljust(16) + "-", [l.text for l in tui.panel(state, "S04")])
+    entry = next(e for e in tui.entries(state, "S02") if e.name == "wave")
+    self.assertEqual(entry.body, "2")
+
+  def test_Panel_WaveEdit_SetsRejectsAndEmptyClears(self) -> None:
+    with support.TempRepo() as repo:
+      repo.run("init")
+      repo.run("add", "One", "--wave", "2")
+      state = repo.state()
+      request = tui.EditRequest(kind="field", target="S01", name="wave", body="2")
+      self.assertEqual(tui.apply_edit_result(state, request, "3").severity, "success")
+      self.assertEqual(repo.state().index.require("S01").wave, 3)
+      result = tui.apply_edit_result(repo.state(), request, "0")
+      self.assertEqual(result.severity, "error")
+      self.assertIn("wave", result.message)
+      self.assertEqual(repo.state().index.require("S01").wave, 3)
+      tui.apply_edit_result(repo.state(), request, "")
+      self.assertIsNone(repo.state().index.require("S01").wave)
+
   def test_Filters_MissingTreeAndPass_AreSelectable(self) -> None:
     state = example()
     view = tui.View(tui.Filters())
@@ -237,11 +306,11 @@ class TuiFilteringTests(unittest.TestCase):
     view.refresh(state)
     self.assertEqual(item_ids(view), ['S04'])
     view.filters.values['tree'].clear()
-    view.filters.values['pass'] = {''}
+    view.filters.values['release target'] = {''}
     view.refresh(state)
     self.assertEqual(item_ids(view), ['S01', 'S03'])
     self.assertIn(('tree', ''), tui.filter_choices(state))
-    self.assertIn(('pass', ''), tui.filter_choices(state))
+    self.assertIn(('release target', ''), tui.filter_choices(state))
 
   def test_Filters_Priority_UsesAssignedAxesNotInheritedScore(self) -> None:
     state = example()
@@ -311,7 +380,7 @@ class TuiFilteringTests(unittest.TestCase):
     self.assertEqual(item_ids(view), ['S04', 'S02', 'S01', 'S03'])
 
 
-class TuiNavigationTests(unittest.TestCase):
+class TuiNavigationTests(InMemoryTuiTests):
   def test_Jump_VisibleAndHiddenIds_SelectAndReveal(self) -> None:
     state = example()
     view = tui.View.initial(state)
@@ -538,7 +607,7 @@ class Screen:
     self.writes.append((y, text[:count]))
 
 
-class TuiDrawingTests(unittest.TestCase):
+class TuiDrawingTests(InMemoryTuiTests):
   def test_Draw_NormalView_CommonShortcutsPersistWithFeedback(self) -> None:
     hints = ['Tab panes', 'e edit', 'a add', 's start', 'd done', 'h handoff',
              '/ search', 'f filters', 'c show all', 'g jump', 'j/k move', '? help', 'q quit', 'v view', 'b board']
@@ -654,7 +723,7 @@ class TuiDrawingTests(unittest.TestCase):
     self.assertIn('Search (Enter accepts, Esc cancels): no match', output)
 
 
-class NotesPanelTests(unittest.TestCase):
+class NotesPanelTests(InMemoryTuiTests):
   def test_Entries_IncludeANotePerNotePlusATrailingAddEntry(self) -> None:
     state = example()
     item = state.index.require("S02")
@@ -749,7 +818,7 @@ class SiblingReviewDisplayTests(unittest.TestCase):
     self.assertEqual(store.displayed_status(state.config, item, [{"status": "review"}]), "open")
 
 
-class ClaimDisplayTests(unittest.TestCase):
+class ClaimDisplayTests(InMemoryTuiTests):
   def test_Panel_ClaimOwnerOrDash_IsNotAnEntry(self) -> None:
     state = example()
     state.index.require("S02").claim_owner = "Ada Lovelace"
@@ -952,7 +1021,7 @@ class SiblingClaimQueueTests(unittest.TestCase):
     self.assertIn("S09", text.split())
 
 
-class QueueViewTests(unittest.TestCase):
+class QueueViewTests(InMemoryTuiTests):
   def test_View_CyclesInWorkAndReview_AndReturnsToTheInitialSet(self) -> None:
     state = example()
     view = tui.View.initial(state)
@@ -1040,7 +1109,7 @@ class QueueViewTests(unittest.TestCase):
     self.assertTrue(any(line.startswith("v ") and "Cycle" in line for line in tui.help_lines()))
 
 
-class TuiStatusLineTests(unittest.TestCase):
+class TuiStatusLineTests(InMemoryTuiTests):
   def rendered_repo(self, repo: support.TempRepo) -> None:
     repo.run('init')
     repo.run('add', 'First')
@@ -1183,7 +1252,7 @@ class TuiStatusLineTests(unittest.TestCase):
         self.assertEqual(compare.call_count, 1)
 
 
-class ReviewKeyTests(unittest.TestCase):
+class ReviewKeyTests(InMemoryTuiTests):
   def repo_with_started(self, repo: support.TempRepo, *titles: str) -> None:
     repo.run('init')
     for title in titles:
@@ -1380,7 +1449,7 @@ def sliced_example() -> State:
   return state
 
 
-class DetailFieldsTests(unittest.TestCase):
+class DetailFieldsTests(InMemoryTuiTests):
   def test_Panel_SliceWithLead_ShowsLeadBeforeBoundary(self) -> None:
     state = sliced_example()
     panel = tui.panel(state, "S02")
@@ -1427,19 +1496,19 @@ class DetailFieldsTests(unittest.TestCase):
     item.attempts = 3
     item.discovered_from = "S01"
     texts = [l.text for l in tui.panel(state, "S02")]
-    for expected in ("%sone" % pad("pass"), "%srisky, ui" % pad("flags"), "%salpha" % pad("group"),
+    for expected in ("%sone" % pad("release target"), "%srisky, ui" % pad("flags"), "%salpha" % pad("group"),
                      "%s3" % pad("attempts"), "%sS01" % pad("discovered from"),
                      "%sFind things" % pad("short title")):
       self.assertIn(expected, texts)
     # Every value starts in the same column, whatever the label's length.
     texts = [l.text for l in tui.panel(state, "S02")]
-    values = {"pass": "one", "discovered from": "S01", "short title": "Find things"}
+    values = {"release target": "one", "discovered from": "S01", "short title": "Find things"}
 
     def column(label: str) -> int:
       return next(t for t in texts if t.startswith(label)).index(values[label])
 
-    self.assertEqual(column("discovered from"), column("pass"))
-    self.assertEqual(column("short title"), column("pass"))
+    self.assertEqual(column("discovered from"), column("release target"))
+    self.assertEqual(column("short title"), column("release target"))
     plain = [l.text for l in tui.panel(state, "S04")]
     for expected in ("%s-" % pad("flags"), "%s-" % pad("group"), "%s-" % pad("short title"),
                      "%s-" % pad("cites"), "%s0" % pad("attempts"), "%s-" % pad("discovered from")):
@@ -1523,7 +1592,7 @@ class DetailFieldsTests(unittest.TestCase):
     with support.TempRepo() as repo:
       repo.run("init")
       repo.run("add", "Item")
-      request = tui.EditRequest(kind="field", target="S01", name="pass", body="")
+      request = tui.EditRequest(kind="field", target="S01", name="release target", body="")
       result = tui.apply_edit_result(repo.state(), request, " v2 ")
       self.assertEqual(result.severity, "success")
       self.assertEqual(repo.state().index.require("S01").pass_key, "v2")
@@ -1608,7 +1677,7 @@ class CellAttrScreen(Screen):
       cell += tui_style.cell_width(char)
 
 
-class RelayBoardLinesTests(unittest.TestCase):
+class RelayBoardLinesTests(InMemoryTuiTests):
   def test_BoardLines_OneRun_ShowsPipelineWithActiveRoleSpinner(self) -> None:
     lines = tui.board_lines([pipeline_run()], 0, NOW, 100)
     text = board_text(lines)
@@ -2036,7 +2105,7 @@ class RelayBoardLinesTests(unittest.TestCase):
     self.assertEqual(narrow.spans, ())
 
 
-class PlaceCellsTests(unittest.TestCase):
+class PlaceCellsTests(InMemoryTuiTests):
   def test_Place_DefaultDropsACellThatDoesNotFit_KeepsALaterOneThatFits(self) -> None:
     # The default keeps a later cell that fits after one that does not. Board lines pass
     # `ordered`, so this rule is no longer theirs.
@@ -2046,7 +2115,7 @@ class PlaceCellsTests(unittest.TestCase):
     self.assertEqual(tui._place(["a", "bbbb", "cc"], 5, ordered=True), ("a", {0: 0}))
 
 
-class RelayBoardElapsedTests(unittest.TestCase):
+class RelayBoardElapsedTests(InMemoryTuiTests):
   def test_ElapsedText_Spans_UseTheShortestUnitPair(self) -> None:
     start = "2026-10-14T12:00:00Z"
     for seconds, text in ((0, "0s"), (59, "59s"), (60, "1m00s"), (3599, "59m59s"),
@@ -2056,7 +2125,7 @@ class RelayBoardElapsedTests(unittest.TestCase):
       self.assertEqual(tui.elapsed_text(start, at), text, seconds)
 
 
-class RelayBoardViewTests(unittest.TestCase):
+class RelayBoardViewTests(InMemoryTuiTests):
   def board(self, *results) -> tuple[tui.View, State, list]:
     state = example()
     view = tui.View.initial(state)
@@ -2338,7 +2407,7 @@ class RelayBoardViewTests(unittest.TestCase):
                       (2, 0, "second line", palette.attr("dim"))])
 
 
-class RelayBoardLoopTests(unittest.TestCase):
+class RelayBoardLoopTests(InMemoryTuiTests):
   def test_Run_BoardOpen_WakesOnATimerAndOtherViewsBlock(self) -> None:
     script = iter(["b", curses.error, curses.error, "b", curses.error, "q"])
     timeouts: list[int] = []
@@ -2386,7 +2455,7 @@ def texts(lines: list[tui.PanelLine]) -> list[str]:
   return [line.text for line in lines]
 
 
-class DetailPaneTests(unittest.TestCase):
+class DetailPaneTests(InMemoryTuiTests):
   def history_repo(self, repo: support.TempRepo) -> None:
     repo.run("init")
     repo.run("add", "First")
@@ -2684,7 +2753,7 @@ class DetailPaneTests(unittest.TestCase):
     self.assertIn("i detail", "  ".join(tui.shortcut_lines(160)))
 
 
-class RolesTests(unittest.TestCase):
+class RolesTests(InMemoryTuiTests):
   def setup_roles(self, repo, *, matrix=True):
     repo.run("init")
     repo.run("add", "Role selection", "--size", "S", "--effort", "1")
@@ -2784,7 +2853,7 @@ class RolesTests(unittest.TestCase):
         self.assertEqual((view.mode, view.quit, snapshot()), ("normal", False, before))
 
 
-class RelayRequestTests(unittest.TestCase):
+class RelayRequestTests(InMemoryTuiTests):
   def setup_request(self, repo):
     repo.run("init")
     for title in ("First", "Second", "Third"):
@@ -3057,6 +3126,42 @@ class RelayRequestTests(unittest.TestCase):
         columns = {row.text.index(row.target) for row in rows}
         self.assertEqual(columns, {rows[0].text.index(rows[0].target)})
 
+  def test_ItemRows_Over999_ProseRowAligned(self):
+    only = [{"id": "S9999", "title": "Sibling only", "worktree": "other", "status": "open"}]
+    for count in (999, 1000):
+      state = example()
+      state.index = Index(items=[Item(f"S{n:04d}", f"Item {n}", "open") for n in range(1, count + 1)],
+                          preamble="Project context")
+      with self.subTest(count=count):
+        item_row = tui.item_rows(state, state.index.items)[0]
+        column = item_row.text.index(item_row.target)
+        listed = tui.filtered_rows(state, tui.Filters(), only_sibling=only)
+        prose_row = next(row for row in listed if row.kind == tui.PROSE)
+        sibling_row = next(row for row in listed if row.kind == tui.SIBLING)
+        self.assertEqual(prose_row.text.index("preamble"), column)
+        self.assertEqual(sibling_row.text.index("S9999"), column)
+        ranked = next(row for row in tui.rows(state) if row.kind == tui.PROSE)
+        self.assertEqual(ranked.text.index("preamble"), column)
+
+  def test_RelayRequest_ManyDropped_NoticeCapped(self):
+    with support.TempRepo() as repo:
+      state, view = self.setup_request(repo)
+      for n in range(4, 11):
+        repo.run("add", f"Item {n}", "--size", "S", "--effort", "1")
+      repo.run("promote", "S10")
+      state = repo.state()
+      view.refresh(state)
+      for n in range(1, 10):
+        view.select((tui.ITEM, f"S{n:02d}"))
+        view.handle(state, "m")
+        state.index.get(f"S{n:02d}").status = "done"
+      view.refresh(state)
+      view.select((tui.ITEM, "S10"))
+      view.handle(state, "Q")
+      named = ", ".join(f"S{n:02d} (done)" for n in range(1, 4))
+      self.assertEqual(view.message, f"left out: {named}, and 6 more")
+      view.handle(state, "\x1b")
+
   def test_RelayRequest_HeadingMatchesPromptState(self):
     with support.TempRepo() as repo:
       state, view = self.setup_request(repo)
@@ -3099,7 +3204,7 @@ class RelayRequestTests(unittest.TestCase):
       self.assertEqual(snapshot(), before)
 
 
-class QueueColumnsConfigTests(unittest.TestCase):
+class QueueColumnsConfigTests(InMemoryTuiTests):
   """`tui.columns` picks which of claim, size and score the queue row shows, and their order."""
 
   def sized(self, columns: list[str] | None = None) -> tuple[State, Item]:
@@ -3157,7 +3262,7 @@ class QueueColumnsConfigTests(unittest.TestCase):
     self.assertEqual(row.text, "  1  S02   —       Find things")
 
 
-class CatalogTests(unittest.TestCase):
+class CatalogTests(InMemoryTuiTests):
   def setup_catalog(self, repo):
     repo.run("init")
     repo.run("add", "Catalog consumer", "--effort", "1")

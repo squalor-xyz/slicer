@@ -2645,3 +2645,408 @@
 {"when": "2026-11-04T14:51:50Z", "item": "s449", "action": "add", "from": "", "to": "open", "note": "Release target (was pass) and an owner-set wave inside it"}
 {"when": "2026-11-04T15:25:46Z", "item": "s450", "action": "add", "from": "", "to": "open", "note": "Keyed lookup for Index.get and CatalogRecord.get"}
 {"when": "2026-11-04T16:03:53Z", "item": "s370", "action": "status", "from": "review", "to": "done", "note": "Landed s370", "by": "Jon Robbins"}
+{"when": "2026-11-05T15:51:04Z", "item": "s451", "action": "add", "from": "", "to": "open", "note": "Merge driver for slice JSON: merge notes by id and sections by heading (so a landing merge-in of .slicer/slices/ID.json needs no hand resolution)"}
+{"when": "2026-11-06T04:17:00Z", "item": "s452", "action": "add", "from": "", "to": "open", "note": "check: a backtick slicer command ends at the first shell operator"}
+{"when": "2026-11-06T04:30:09Z", "item": "s446", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-07T14:21:41Z", "item": "s445", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-07T14:21:42Z", "item": "s447", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-07T14:21:42Z", "item": "s448", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-07T14:21:42Z", "item": "s449", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-07T14:21:42Z", "item": "s450", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-07T14:21:42Z", "item": "s451", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-07T14:21:42Z", "item": "s452", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-07T14:21:55Z", "item": "s448", "action": "set", "from": "", "to": "", "note": "depends_on -→s447"}
+{"when": "2026-11-07T14:21:56Z", "item": "s445", "action": "set", "from": "", "to": "", "note": "size S→M; effort 1→2"}
+{"when": "2026-11-07T14:21:56Z", "item": "s445", "action": "set", "from": "", "to": "", "note": "flags -→needs-owner"}
+{"when": "2026-11-07T14:21:56Z", "item": "s449", "action": "set", "from": "", "to": "", "note": "flags -→needs-owner"}
+{"when": "2026-11-07T14:21:56Z", "item": "s450", "action": "set", "from": "", "to": "", "note": "flags -→needs-owner"}
+{"when": "2026-11-07T14:21:56Z", "item": "s451", "action": "set", "from": "", "to": "", "note": "flags -→needs-owner"}
+{"when": "2026-11-07T14:22:16Z", "item": "s452", "action": "edit", "from": "", "to": "", "note": "Why"}
+{"when": "2026-11-07T14:41:06Z", "item": "s446", "action": "edit", "from": "", "to": "", "note": "Files"}
+{"when": "2026-11-07T14:41:06Z", "item": "s446", "action": "set", "from": "", "to": "", "note": "trees -→slicer"}
+{"when": "2026-11-07T14:41:06Z", "item": "s444", "action": "edit", "from": "", "to": "", "note": "Files"}
+{"when": "2026-11-07T14:41:06Z", "item": "s444", "action": "edit", "from": "", "to": "", "note": "Why"}
+{"when": "2026-11-07T14:41:06Z", "item": "s444", "action": "edit", "from": "", "to": "", "note": "Check"}
+{"when": "2026-11-07T14:41:06Z", "item": "s445", "action": "decide", "from": "", "to": "", "note": "Owner decisions, 2026-11-07: a missing agent is handled by o", "by": "Jon Robbins"}
+{"when": "2026-11-07T14:41:06Z", "item": "s449", "action": "decide", "from": "", "to": "", "note": "Owner decisions, 2026-11-07: all the recommended options are", "by": "Jon Robbins"}
+{"when": "2026-11-07T14:41:14Z", "item": "s433", "action": "edit", "from": "", "to": "", "note": "Why"}
+{"when": "2026-11-07T14:41:20Z", "item": "s446", "action": "ready", "from": "", "to": "", "note": "", "by": "claude spec check, owner-confirmed 2026-11-07"}
+{"when": "2026-11-07T14:41:20Z", "item": "s447", "action": "ready", "from": "", "to": "", "note": "", "by": "claude spec check, owner-confirmed 2026-11-07"}
+{"when": "2026-11-07T14:41:20Z", "item": "s448", "action": "ready", "from": "", "to": "", "note": "", "by": "claude spec check, owner-confirmed 2026-11-07"}
+{"when": "2026-11-07T14:41:21Z", "item": "s444", "action": "ready", "from": "", "to": "", "note": "", "by": "claude spec check, owner-confirmed 2026-11-07"}
+{"when": "2026-11-07T14:41:21Z", "item": "s445", "action": "ready", "from": "", "to": "", "note": "", "by": "claude spec check, owner-confirmed 2026-11-07"}
+{"when": "2026-11-07T14:41:21Z", "item": "s452", "action": "ready", "from": "", "to": "", "note": "", "by": "claude spec check, owner-confirmed 2026-11-07"}
+{"when": "2026-11-07T14:41:21Z", "item": "s449", "action": "ready", "from": "", "to": "", "note": "", "by": "claude spec check, owner-confirmed 2026-11-07"}
+{"when": "2026-11-07T14:58:50Z", "item": "s445", "action": "edit", "from": "", "to": "", "note": "Why"}
+{"when": "2026-11-07T14:58:50Z", "item": "s445", "action": "ready", "from": "", "to": "", "note": "", "by": "claude spec check, owner-confirmed 2026-11-07"}
+{"when": "2026-11-07T15:12:59Z", "item": "relay-roles.r3", "action": "relay-roles", "from": "7", "to": "4", "note": "move"}
+{"when": "2026-11-07T15:12:59Z", "item": "relay-roles.r9", "action": "relay-roles", "from": "1", "to": "8", "note": "move"}
+{"when": "2026-11-07T15:12:59Z", "item": "relay-roles.r21", "action": "relay-roles", "from": "1", "to": "8", "note": "move"}
+{"when": "2026-11-07T15:13:00Z", "item": "relay-roles.r19", "action": "relay-roles", "from": "1", "to": "8", "note": "move"}
+{"when": "2026-11-07T15:13:00Z", "item": "relay-roles.r4", "action": "relay-roles", "from": "10", "to": "9", "note": "move"}
+{"when": "2026-11-07T15:13:00Z", "item": "relay-roles.r15", "action": "relay-roles", "from": "10", "to": "20", "note": "move"}
+{"when": "2026-11-07T15:13:00Z", "item": "relay-roles.r16", "action": "relay-roles", "from": "10", "to": "20", "note": "move"}
+{"when": "2026-11-07T15:13:00Z", "item": "relay-roles.r17", "action": "relay-roles", "from": "11", "to": "20", "note": "move"}
+{"when": "2026-11-07T15:35:54Z", "item": "s445", "action": "status", "from": "open", "to": "started", "note": "", "by": "Jon Robbins"}
+{"when": "2026-11-07T15:44:35Z", "item": "s445", "action": "edit", "from": "", "to": "", "note": "Files"}
+{"when": "2026-11-07T15:44:35Z", "item": "s445", "action": "edit", "from": "", "to": "", "note": "Failing tests"}
+{"when": "2026-11-07T16:30:17Z", "item": "s445", "action": "note", "from": "", "to": "", "note": "Review FAIL: - Earlier findings resolved with a proving test", "by": "Jon Robbins"}
+{"when": "2026-11-07T16:50:42Z", "item": "s445", "action": "note", "from": "", "to": "", "note": "Human checks at approval (s445):", "by": "Jon Robbins"}
+{"when": "2026-11-07T16:50:52Z", "item": "s445", "action": "note", "from": "", "to": "", "note": "Verified: relay-roles init writes the owner's lineup (20 row", "by": "Jon Robbins"}
+{"when": "2026-11-07T16:50:54Z", "item": "s445", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
+{"when": "2026-11-07T15:25:37Z", "item": "s446", "action": "status", "from": "open", "to": "started", "note": "", "by": "Jon Robbins"}
+{"when": "2026-11-07T15:30:12Z", "item": "s446", "action": "edit", "from": "", "to": "", "note": "Files"}
+{"when": "2026-11-07T15:30:13Z", "item": "s446", "action": "edit", "from": "", "to": "", "note": "Failing tests"}
+{"when": "2026-11-07T16:29:25Z", "item": "s446", "action": "edit", "from": "", "to": "", "note": "Failing tests"}
+{"when": "2026-11-07T16:46:16Z", "item": "s446", "action": "note", "from": "", "to": "", "note": "Human checks at approval (s446):", "by": "Jon Robbins"}
+{"when": "2026-11-07T16:46:25Z", "item": "s446", "action": "note", "from": "", "to": "", "note": "Verified: slicer check and promote (text mode) warn, advisor", "by": "Jon Robbins"}
+{"when": "2026-11-07T16:46:27Z", "item": "s446", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
+{"when": "2026-11-07T15:39:32Z", "item": "s452", "action": "status", "from": "open", "to": "started", "note": "", "by": "Jon Robbins"}
+{"when": "2026-11-07T15:40:02Z", "item": "s452", "action": "edit", "from": "", "to": "", "note": "Files"}
+{"when": "2026-11-07T16:25:01Z", "item": "s452", "action": "note", "from": "", "to": "", "note": "Verified: a backticked slicer command in a live slice now en", "by": "Jon Robbins"}
+{"when": "2026-11-07T16:25:03Z", "item": "s452", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
+{"when": "2026-11-07T15:25:20Z", "item": "s447", "action": "status", "from": "open", "to": "started", "note": "", "by": "Jon Robbins"}
+{"when": "2026-11-07T15:30:10Z", "item": "s447", "action": "edit", "from": "", "to": "", "note": "Failing tests"}
+{"when": "2026-11-07T16:03:30Z", "item": "s447", "action": "note", "from": "", "to": "", "note": "Human checks at approval (s447):", "by": "Jon Robbins"}
+{"when": "2026-11-07T16:03:40Z", "item": "s447", "action": "note", "from": "", "to": "", "note": "Verified: the suite stubs os.fsync and jsonio._full_fsync_da", "by": "Jon Robbins"}
+{"when": "2026-11-07T16:03:40Z", "item": "s447", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
+{"when": "2026-11-07T16:03:49Z", "item": "s447", "action": "status", "from": "review", "to": "done", "note": "Landed s447", "by": "Jon Robbins"}
+{"when": "2026-11-07T16:27:02Z", "item": "s452", "action": "status", "from": "review", "to": "done", "note": "Landed s452", "by": "Jon Robbins"}
+{"when": "2026-11-07T16:46:02Z", "item": "s448", "action": "status", "from": "open", "to": "started", "note": "", "by": "Jon Robbins"}
+{"when": "2026-11-07T17:01:28Z", "item": "s448", "action": "edit", "from": "", "to": "", "note": "Files"}
+{"when": "2026-11-07T17:01:28Z", "item": "s448", "action": "edit", "from": "", "to": "", "note": "Failing tests"}
+{"when": "2026-11-07T18:34:46Z", "item": "s448", "action": "note", "from": "", "to": "", "note": "Human checks at approval (s448):", "by": "Jon Robbins"}
+{"when": "2026-11-07T18:34:58Z", "item": "s448", "action": "note", "from": "", "to": "", "note": "Verified: the suite remembers not-a-repo answers from vcs.is", "by": "Jon Robbins"}
+{"when": "2026-11-07T18:35:00Z", "item": "s448", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
+{"when": "2026-11-07T16:45:51Z", "item": "s448", "action": "edit", "from": "", "to": "", "note": "Implement"}
+{"when": "2026-11-07T16:50:20Z", "item": "s446", "action": "status", "from": "review", "to": "done", "note": "Landed s446", "by": "Jon Robbins"}
+{"when": "2026-11-07T16:53:09Z", "item": "s445", "action": "status", "from": "review", "to": "done", "note": "Landed s445", "by": "Jon Robbins"}
+{"when": "2026-11-07T16:55:54Z", "item": "s444", "action": "status", "from": "open", "to": "started", "note": "", "by": "Jon Robbins"}
+{"when": "2026-11-07T16:57:25Z", "item": "s444", "action": "edit", "from": "", "to": "", "note": "Files"}
+{"when": "2026-11-07T19:03:56Z", "item": "s444", "action": "note", "from": "", "to": "", "note": "relay-roles apply takes a whole matrix as replace (rows and ", "by": "Jon Robbins"}
+{"when": "2026-11-07T19:04:00Z", "item": "s444", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
+{"when": "2026-11-07T18:36:13Z", "item": "s448", "action": "status", "from": "review", "to": "done", "note": "Landed s448", "by": "Jon Robbins"}
+{"when": "2026-11-07T19:05:19Z", "item": "s444", "action": "status", "from": "review", "to": "done", "note": "Landed s444", "by": "Jon Robbins"}
+{"when": "2026-11-07T19:14:42Z", "item": "s449", "action": "status", "from": "open", "to": "started", "note": "", "by": "Jon Robbins"}
+{"when": "2026-11-07T19:29:24Z", "item": "s449", "action": "edit", "from": "", "to": "", "note": "Files"}
+{"when": "2026-11-07T19:29:33Z", "item": "s449", "action": "edit", "from": "", "to": "", "note": "Failing tests"}
+{"when": "2026-11-07T19:38:00Z", "item": "s449", "action": "edit", "from": "", "to": "", "note": "Failing tests"}
+{"when": "2026-11-07T19:43:26Z", "item": "s449", "action": "edit", "from": "", "to": "", "note": "Failing tests"}
+{"when": "2026-11-07T19:47:08Z", "item": "s449", "action": "note", "from": "", "to": "", "note": "Human checks at approval (s449):", "by": "Jon Robbins"}
+{"when": "2026-11-07T19:47:16Z", "item": "s449", "action": "note", "from": "", "to": "", "note": "Verified: release target is the main name (--release-target,", "by": "Jon Robbins"}
+{"when": "2026-11-07T19:47:18Z", "item": "s449", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
+{"when": "2026-11-07T19:37:19Z", "item": "s453", "action": "add", "from": "", "to": "open", "note": "Relay report shape: a Tool feedback section every role can fill"}
+{"when": "2026-11-07T19:37:19Z", "item": "s453", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-07T19:48:49Z", "item": "s449", "action": "status", "from": "review", "to": "done", "note": "Landed s449", "by": "Jon Robbins"}
+{"when": "2026-11-07T20:15:41Z", "item": "s453", "action": "set", "from": "", "to": "", "note": "pass_key v1.20→v1.21"}
+{"when": "2026-11-07T20:15:41Z", "item": "s371", "action": "set", "from": "", "to": "", "note": "pass_key v1.20→v1.21"}
+{"when": "2026-11-07T20:15:41Z", "item": "s372", "action": "set", "from": "", "to": "", "note": "pass_key v1.20→v1.21"}
+{"when": "2026-11-07T20:15:41Z", "item": "s374", "action": "set", "from": "", "to": "", "note": "pass_key v1.20→v1.21"}
+{"when": "2026-11-07T20:15:41Z", "item": "s375", "action": "set", "from": "", "to": "", "note": "pass_key v1.20→v1.21"}
+{"when": "2026-11-07T20:15:41Z", "item": "s377", "action": "set", "from": "", "to": "", "note": "pass_key v1.20→v1.21"}
+{"when": "2026-11-07T20:15:41Z", "item": "s381", "action": "set", "from": "", "to": "", "note": "pass_key v1.20→v1.21"}
+{"when": "2026-11-07T20:15:41Z", "item": "s386", "action": "set", "from": "", "to": "", "note": "pass_key v1.20→v1.21"}
+{"when": "2026-11-07T20:15:41Z", "item": "s388", "action": "set", "from": "", "to": "", "note": "pass_key v1.20→v1.21"}
+{"when": "2026-11-07T20:15:41Z", "item": "s389", "action": "set", "from": "", "to": "", "note": "pass_key v1.20→v1.21"}
+{"when": "2026-11-07T20:15:41Z", "item": "s390", "action": "set", "from": "", "to": "", "note": "pass_key v1.20→v1.21"}
+{"when": "2026-11-07T20:15:41Z", "item": "s413", "action": "set", "from": "", "to": "", "note": "pass_key v1.20→v1.21"}
+{"when": "2026-11-07T20:15:41Z", "item": "s427", "action": "set", "from": "", "to": "", "note": "pass_key v1.20→v1.21"}
+{"when": "2026-11-07T20:15:41Z", "item": "s428", "action": "set", "from": "", "to": "", "note": "pass_key v1.20→v1.21"}
+{"when": "2026-11-07T20:15:41Z", "item": "s429", "action": "set", "from": "", "to": "", "note": "pass_key v1.20→v1.21"}
+{"when": "2026-11-07T20:15:41Z", "item": "s430", "action": "set", "from": "", "to": "", "note": "pass_key v1.20→v1.21"}
+{"when": "2026-11-07T20:15:41Z", "item": "s432", "action": "set", "from": "", "to": "", "note": "pass_key v1.20→v1.21"}
+{"when": "2026-11-07T20:15:41Z", "item": "s433", "action": "set", "from": "", "to": "", "note": "pass_key v1.20→v1.21"}
+{"when": "2026-11-07T20:15:41Z", "item": "s435", "action": "set", "from": "", "to": "", "note": "pass_key v1.20→v1.21"}
+{"when": "2026-11-07T20:15:41Z", "item": "s450", "action": "set", "from": "", "to": "", "note": "pass_key v1.20→v1.21"}
+{"when": "2026-11-07T20:15:41Z", "item": "s451", "action": "set", "from": "", "to": "", "note": "pass_key v1.20→v1.21"}
+{"when": "2026-11-07T20:51:41Z", "item": "s371", "action": "status", "from": "open", "to": "started", "note": "", "by": "Jon Robbins"}
+{"when": "2026-11-07T21:04:18Z", "item": "s371", "action": "note", "from": "", "to": "", "note": "Prose and sibling-only queue rows now indent from the item r", "by": "Jon Robbins"}
+{"when": "2026-11-07T21:04:20Z", "item": "s371", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
+{"when": "2026-11-07T20:16:50Z", "item": "s372", "action": "status", "from": "open", "to": "started", "note": "", "by": "Jon Robbins"}
+{"when": "2026-11-07T20:18:15Z", "item": "s372", "action": "edit", "from": "", "to": "", "note": "Files"}
+{"when": "2026-11-07T20:18:15Z", "item": "s372", "action": "edit", "from": "", "to": "", "note": "Failing tests"}
+{"when": "2026-11-07T20:51:40Z", "item": "s372", "action": "note", "from": "", "to": "", "note": "Verified: docs/commands.md render list now matches the parse", "by": "Jon Robbins"}
+{"when": "2026-11-07T20:51:45Z", "item": "s372", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
+{"when": "2026-11-07T20:51:23Z", "item": "s371", "action": "edit", "from": "", "to": "", "note": "Implement"}
+{"when": "2026-11-07T20:53:17Z", "item": "s372", "action": "status", "from": "review", "to": "done", "note": "Landed s372", "by": "Jon Robbins"}
+{"when": "2026-11-07T21:05:52Z", "item": "s371", "action": "status", "from": "review", "to": "done", "note": "Landed s371", "by": "Jon Robbins"}
+{"when": "2026-11-08T05:11:18Z", "item": "s375", "action": "status", "from": "open", "to": "started", "note": "", "by": "Jon Robbins"}
+{"when": "2026-11-08T05:14:33Z", "item": "s375", "action": "edit", "from": "", "to": "", "note": "Files"}
+{"when": "2026-11-08T15:07:00Z", "item": "s375", "action": "note", "from": "", "to": "", "note": "Order step 2 of the orchestrator and session texts now says ", "by": "Jon Robbins"}
+{"when": "2026-11-08T15:07:02Z", "item": "s375", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
+{"when": "2026-11-07T21:20:45Z", "item": "s374", "action": "status", "from": "open", "to": "started", "note": "", "by": "Jon Robbins"}
+{"when": "2026-11-08T05:10:41Z", "item": "s374", "action": "edit", "from": "", "to": "", "note": "Files"}
+{"when": "2026-11-08T05:10:42Z", "item": "s374", "action": "edit", "from": "", "to": "", "note": "Failing tests"}
+{"when": "2026-11-08T15:05:28Z", "item": "s374", "action": "note", "from": "", "to": "", "note": "Cause found: a slice's clean affected map is recorded in its", "by": "Jon Robbins"}
+{"when": "2026-11-08T15:05:30Z", "item": "s374", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
+{"when": "2026-11-08T15:06:49Z", "item": "s374", "action": "status", "from": "review", "to": "done", "note": "Landed s374", "by": "Jon Robbins"}
+{"when": "2026-11-08T15:08:43Z", "item": "s375", "action": "status", "from": "review", "to": "done", "note": "Landed s375", "by": "Jon Robbins"}
+{"when": "2026-11-08T15:15:40Z", "item": "s386", "action": "status", "from": "open", "to": "started", "note": "", "by": "Jon Robbins"}
+{"when": "2026-11-08T15:17:14Z", "item": "s386", "action": "edit", "from": "", "to": "", "note": "Files"}
+{"when": "2026-11-08T15:17:16Z", "item": "s386", "action": "edit", "from": "", "to": "", "note": "Failing tests"}
+{"when": "2026-11-08T15:27:37Z", "item": "s386", "action": "note", "from": "", "to": "", "note": "Verified: slicer list and slicer find end their text rows wi", "by": "Jon Robbins"}
+{"when": "2026-11-08T15:27:39Z", "item": "s386", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
+{"when": "2026-11-08T15:15:43Z", "item": "s377", "action": "status", "from": "open", "to": "started", "note": "", "by": "Jon Robbins"}
+{"when": "2026-11-08T15:27:20Z", "item": "s377", "action": "note", "from": "", "to": "", "note": "Ready for review: added test_PlanParallel_OneDependencyPlace", "by": "Jon Robbins"}
+{"when": "2026-11-08T15:27:24Z", "item": "s377", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
+{"when": "2026-11-08T15:27:30Z", "item": "s377", "action": "status", "from": "review", "to": "done", "note": "Landed s377", "by": "Jon Robbins"}
+{"when": "2026-11-08T15:28:25Z", "item": "s381", "action": "status", "from": "open", "to": "started", "note": "", "by": "Jon Robbins"}
+{"when": "2026-11-08T15:39:59Z", "item": "s381", "action": "note", "from": "", "to": "", "note": "Verified: set refuses an item as its own discovery source (s", "by": "Jon Robbins"}
+{"when": "2026-11-08T15:40:01Z", "item": "s381", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
+{"when": "2026-11-08T15:29:09Z", "item": "s386", "action": "status", "from": "review", "to": "done", "note": "Landed s386", "by": "Jon Robbins"}
+{"when": "2026-11-08T15:37:05Z", "item": "s388", "action": "status", "from": "open", "to": "started", "note": "", "by": "Jon Robbins"}
+{"when": "2026-11-08T15:37:33Z", "item": "s388", "action": "edit", "from": "", "to": "", "note": "Files"}
+{"when": "2026-11-08T15:37:35Z", "item": "s388", "action": "edit", "from": "", "to": "", "note": "Failing tests"}
+{"when": "2026-11-08T15:47:17Z", "item": "s388", "action": "note", "from": "", "to": "", "note": "Verified: snapshot --parts now refuses an empty part name (-", "by": "Jon Robbins"}
+{"when": "2026-11-08T15:47:18Z", "item": "s388", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
+{"when": "2026-11-08T15:36:59Z", "item": "s388", "action": "edit", "from": "", "to": "", "note": "Implement"}
+{"when": "2026-11-08T15:42:52Z", "item": "s381", "action": "status", "from": "review", "to": "done", "note": "Landed s381", "by": "Jon Robbins"}
+{"when": "2026-11-08T15:43:46Z", "item": "s389", "action": "status", "from": "open", "to": "started", "note": "", "by": "Jon Robbins"}
+{"when": "2026-11-08T15:45:21Z", "item": "s389", "action": "edit", "from": "", "to": "", "note": "Files"}
+{"when": "2026-11-08T15:45:22Z", "item": "s389", "action": "edit", "from": "", "to": "", "note": "Failing tests"}
+{"when": "2026-11-08T15:55:42Z", "item": "s389", "action": "note", "from": "", "to": "", "note": "snapshot now runs _warn_code_mismatch once per root it reads", "by": "Jon Robbins"}
+{"when": "2026-11-08T15:55:44Z", "item": "s389", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
+{"when": "2026-11-08T15:48:43Z", "item": "s388", "action": "status", "from": "review", "to": "done", "note": "Landed s388", "by": "Jon Robbins"}
+{"when": "2026-11-08T15:50:44Z", "item": "s390", "action": "status", "from": "open", "to": "started", "note": "", "by": "Jon Robbins"}
+{"when": "2026-11-08T15:52:09Z", "item": "s390", "action": "edit", "from": "", "to": "", "note": "Files"}
+{"when": "2026-11-08T15:52:10Z", "item": "s390", "action": "edit", "from": "", "to": "", "note": "Why"}
+{"when": "2026-11-09T06:30:31Z", "item": "s390", "action": "note", "from": "", "to": "", "note": "Verified: the post-merge hook printed by setup-git --hook no", "by": "Jon Robbins"}
+{"when": "2026-11-09T06:30:34Z", "item": "s390", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
+{"when": "2026-11-08T15:57:05Z", "item": "s389", "action": "status", "from": "review", "to": "done", "note": "Landed s389", "by": "Jon Robbins"}
+{"when": "2026-11-09T06:30:36Z", "item": "s413", "action": "status", "from": "open", "to": "started", "note": "", "by": "Jon Robbins"}
+{"when": "2026-11-09T06:31:46Z", "item": "s413", "action": "edit", "from": "", "to": "", "note": "Files"}
+{"when": "2026-11-09T06:31:52Z", "item": "s413", "action": "edit", "from": "", "to": "", "note": "Failing tests"}
+{"when": "2026-11-09T06:34:06Z", "item": "s413", "action": "edit", "from": "", "to": "", "note": "Files"}
+{"when": "2026-11-09T06:43:40Z", "item": "s413", "action": "note", "from": "", "to": "", "note": "Ready for review, verified: a backticked Files span starting", "by": "Jon Robbins"}
+{"when": "2026-11-09T06:43:42Z", "item": "s413", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
+{"when": "2026-11-09T06:30:13Z", "item": "s413", "action": "edit", "from": "", "to": "", "note": "Implement"}
+{"when": "2026-11-09T06:33:18Z", "item": "s390", "action": "status", "from": "review", "to": "done", "note": "Landed s390", "by": "Jon Robbins"}
+{"when": "2026-11-09T06:34:21Z", "item": "s427", "action": "status", "from": "open", "to": "started", "note": "", "by": "Jon Robbins"}
+{"when": "2026-11-09T06:50:30Z", "item": "s427", "action": "note", "from": "", "to": "", "note": "Relay texts wrap the handoff note-kind sentence at 88 column", "by": "Jon Robbins"}
+{"when": "2026-11-09T06:50:32Z", "item": "s427", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
+{"when": "2026-11-09T06:44:57Z", "item": "s413", "action": "status", "from": "review", "to": "done", "note": "Landed s413", "by": "Jon Robbins"}
+{"when": "2026-11-09T06:46:12Z", "item": "s428", "action": "status", "from": "open", "to": "started", "note": "", "by": "Jon Robbins"}
+{"when": "2026-11-09T06:46:16Z", "item": "s428", "action": "edit", "from": "", "to": "", "note": "Files"}
+{"when": "2026-11-09T06:56:51Z", "item": "s428", "action": "note", "from": "", "to": "", "note": "Verified: slicer-index merge driver now compares note record", "by": "Jon Robbins"}
+{"when": "2026-11-09T06:56:53Z", "item": "s428", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
+{"when": "2026-11-09T06:51:45Z", "item": "s427", "action": "status", "from": "review", "to": "done", "note": "Landed s427", "by": "Jon Robbins"}
+{"when": "2026-11-09T06:52:37Z", "item": "s429", "action": "status", "from": "open", "to": "started", "note": "", "by": "Jon Robbins"}
+{"when": "2026-11-09T06:58:43Z", "item": "s429", "action": "edit", "from": "", "to": "", "note": "Files"}
+{"when": "2026-11-09T06:58:43Z", "item": "s429", "action": "edit", "from": "", "to": "", "note": "Failing tests"}
+{"when": "2026-11-09T07:09:01Z", "item": "s429", "action": "note", "from": "", "to": "", "note": "TUI writes now heal a stale or conflicted render/ before sav", "by": "Jon Robbins"}
+{"when": "2026-11-09T07:09:03Z", "item": "s429", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
+{"when": "2026-11-09T06:58:05Z", "item": "s428", "action": "status", "from": "review", "to": "done", "note": "Landed s428", "by": "Jon Robbins"}
+{"when": "2026-11-09T06:59:12Z", "item": "s430", "action": "status", "from": "open", "to": "started", "note": "", "by": "Jon Robbins"}
+{"when": "2026-11-09T07:01:29Z", "item": "s430", "action": "edit", "from": "", "to": "", "note": "Files"}
+{"when": "2026-11-09T07:05:36Z", "item": "s430", "action": "edit", "from": "", "to": "", "note": "Implement"}
+{"when": "2026-11-09T07:10:40Z", "item": "s430", "action": "note", "from": "", "to": "", "note": "Ready for review: relay-run list text measures a waiting ste", "by": "Jon Robbins"}
+{"when": "2026-11-09T07:10:43Z", "item": "s430", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
+{"when": "2026-11-09T07:10:17Z", "item": "s429", "action": "status", "from": "review", "to": "done", "note": "Landed s429", "by": "Jon Robbins"}
+{"when": "2026-11-09T07:11:24Z", "item": "s432", "action": "status", "from": "open", "to": "started", "note": "", "by": "Jon Robbins"}
+{"when": "2026-11-09T07:18:07Z", "item": "s432", "action": "note", "from": "", "to": "", "note": "Removed the stray root files True and unspecified with git r", "by": "Jon Robbins"}
+{"when": "2026-11-09T07:18:09Z", "item": "s432", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
+{"when": "2026-11-09T07:12:15Z", "item": "s430", "action": "status", "from": "review", "to": "done", "note": "Landed s430", "by": "Jon Robbins"}
+{"when": "2026-11-09T07:13:23Z", "item": "s433", "action": "status", "from": "open", "to": "started", "note": "", "by": "Jon Robbins"}
+{"when": "2026-11-09T07:15:08Z", "item": "s433", "action": "edit", "from": "", "to": "", "note": "Files"}
+{"when": "2026-11-09T07:25:24Z", "item": "s433", "action": "note", "from": "", "to": "", "note": "Ready for review: relay-run stats counts a gate step closed ", "by": "Jon Robbins"}
+{"when": "2026-11-09T07:25:26Z", "item": "s433", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
+{"when": "2026-11-09T07:19:21Z", "item": "s432", "action": "status", "from": "review", "to": "done", "note": "Landed s432", "by": "Jon Robbins"}
+{"when": "2026-11-09T07:21:17Z", "item": "s435", "action": "status", "from": "open", "to": "started", "note": "", "by": "Jon Robbins"}
+{"when": "2026-11-09T07:31:27Z", "item": "s435", "action": "note", "from": "", "to": "", "note": "Verified: the gate role text in ai relay (and roles[]) now p", "by": "Jon Robbins"}
+{"when": "2026-11-09T07:31:29Z", "item": "s435", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
+{"when": "2026-11-09T07:26:39Z", "item": "s433", "action": "status", "from": "review", "to": "done", "note": "Landed s433", "by": "Jon Robbins"}
+{"when": "2026-11-09T07:32:40Z", "item": "s435", "action": "status", "from": "review", "to": "done", "note": "Landed s435", "by": "Jon Robbins"}
+{"when": "2026-11-09T07:33:04Z", "item": "s450", "action": "set", "from": "", "to": "", "note": "pass_key v1.21→v1.22"}
+{"when": "2026-11-09T07:33:04Z", "item": "s451", "action": "set", "from": "", "to": "", "note": "pass_key v1.21→v1.22"}
+{"when": "2026-11-09T07:33:04Z", "item": "s453", "action": "set", "from": "", "to": "", "note": "pass_key v1.21→v1.22"}
+{"when": "2026-11-11T16:54:35Z", "item": "s454", "action": "add", "from": "", "to": "open", "note": "Per-slice changelog entries in landed-changed/, assembled into CHANGELOG.md"}
+{"when": "2026-11-11T16:54:35Z", "item": "s455", "action": "add", "from": "", "to": "open", "note": "Startup time: defer heavy imports so --version starts in about 20 ms"}
+{"when": "2026-11-11T16:54:35Z", "item": "s456", "action": "add", "from": "", "to": "open", "note": "snapshot: a deps part, and an unchanged answer for parts the caller already holds"}
+{"when": "2026-11-11T16:54:35Z", "item": "s457", "action": "add", "from": "", "to": "open", "note": "snapshot: skip building a part whose inputs have not changed"}
+{"when": "2026-11-11T16:54:39Z", "item": "s457", "action": "set", "from": "", "to": "", "note": "flags -→needs-owner"}
+{"when": "2026-11-11T17:03:38Z", "item": "s450", "action": "decide", "from": "", "to": "", "note": "Owner decisions (2026-11-11): cache invalidation option (a),", "by": "Jon Robbins"}
+{"when": "2026-11-11T17:03:38Z", "item": "s451", "action": "decide", "from": "", "to": "", "note": "Owner decisions (2026-11-11): Q1 notes merge option (a), uni", "by": "Jon Robbins"}
+{"when": "2026-11-11T17:03:39Z", "item": "s457", "action": "decide", "from": "", "to": "", "note": "Owner decisions (2026-11-11): Q1 option (a): a new fingerpri", "by": "Jon Robbins"}
+{"when": "2026-11-11T17:17:25Z", "item": "s453", "action": "edit", "from": "", "to": "", "note": "Why"}
+{"when": "2026-11-11T17:17:25Z", "item": "s453", "action": "edit", "from": "", "to": "", "note": "Files"}
+{"when": "2026-11-11T17:17:25Z", "item": "s453", "action": "edit", "from": "", "to": "", "note": "Failing tests"}
+{"when": "2026-11-11T17:17:25Z", "item": "s453", "action": "edit", "from": "", "to": "", "note": "Implement"}
+{"when": "2026-11-11T17:17:26Z", "item": "s453", "action": "edit", "from": "", "to": "", "note": "Check"}
+{"when": "2026-11-11T17:17:26Z", "item": "s453", "action": "edit", "from": "", "to": "", "note": "Git"}
+{"when": "2026-11-11T17:17:26Z", "item": "s453", "action": "edit", "from": "", "to": "", "note": "boundary"}
+{"when": "2026-11-11T17:17:31Z", "item": "s458", "action": "add", "from": "", "to": "open", "note": "Wave planning counts a slice with placeholder spec sections as specified"}
+{"when": "2026-11-11T17:17:31Z", "item": "s458", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-11T17:24:40Z", "item": "s454", "action": "status", "from": "open", "to": "started", "note": "", "by": "Jon Robbins"}
+{"when": "2026-11-11T17:29:25Z", "item": "config.changelog_path", "action": "config", "from": "", "to": "CHANGELOG.md", "note": ""}
+{"when": "2026-11-11T17:29:26Z", "item": "config.changelog_categories", "action": "config", "from": "[]", "to": "[\"Added\",\"Changed\",\"Deprecated\",\"Removed\",\"Fixed\",\"Security\"]", "note": ""}
+{"when": "2026-11-11T17:29:44Z", "item": "s454", "action": "edit", "from": "", "to": "", "note": "Files"}
+{"when": "2026-11-11T19:16:00Z", "item": "s454", "action": "note", "from": "", "to": "", "note": "Verified: slicer changelog add, assemble and import write pe", "by": "Jon Robbins"}
+{"when": "2026-11-11T19:16:06Z", "item": "s454", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
+{"when": "2026-11-11T17:18:28Z", "item": "s454", "action": "edit", "from": "", "to": "", "note": "Implement"}
+{"when": "2026-11-11T19:17:20Z", "item": "s454", "action": "status", "from": "review", "to": "done", "note": "Landed s454", "by": "Jon Robbins"}
+{"when": "2026-11-11T19:18:46Z", "item": "s459", "action": "add", "from": "", "to": "open", "note": "snapshot: items and runs parts carry the fields that list and relay-run list give"}
+{"when": "2026-11-11T19:18:46Z", "item": "s459", "action": "set", "from": "", "to": "", "note": "flags -→needs-owner"}
+{"when": "2026-11-11T21:38:24Z", "item": "s453", "action": "status", "from": "open", "to": "started", "note": "", "by": "Jon Robbins"}
+{"when": "2026-11-11T21:43:45Z", "item": "template.relay-brief.md", "action": "template", "from": "custom", "to": "custom", "note": ""}
+{"when": "2026-11-11T21:47:12Z", "item": "s453", "action": "edit", "from": "", "to": "", "note": "Files"}
+{"when": "2026-11-11T21:47:18Z", "item": "s453", "action": "edit", "from": "", "to": "", "note": "Failing tests"}
+{"when": "2026-11-11T22:04:24Z", "item": "s453", "action": "note", "from": "", "to": "", "note": "Review FAIL: Earlier blockers: the docs blocker is resolved.", "by": "Jon Robbins"}
+{"when": "2026-11-11T22:08:49Z", "item": "s453", "action": "note", "from": "", "to": "", "note": "Review FAIL: Earlier blockers: the docs blocker stays resolv", "by": "Jon Robbins"}
+{"when": "2026-11-11T23:56:58Z", "item": "s453", "action": "note", "from": "", "to": "", "note": "Review FAIL: Earlier blockers: the docs blocker stays resolv", "by": "Jon Robbins"}
+{"when": "2026-11-12T00:21:50Z", "item": "s453", "action": "note", "from": "", "to": "", "note": "Human checks at approval (s453):", "by": "Jon Robbins"}
+{"when": "2026-11-12T00:21:59Z", "item": "s453", "action": "note", "from": "", "to": "", "note": "Verified: relay contract v12 adds an optional tool feedback ", "by": "Jon Robbins"}
+{"when": "2026-11-12T00:22:01Z", "item": "s453", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
+{"when": "2026-11-11T21:38:40Z", "item": "s455", "action": "status", "from": "open", "to": "started", "note": "", "by": "Jon Robbins"}
+{"when": "2026-11-11T21:48:03Z", "item": "s455", "action": "edit", "from": "", "to": "", "note": "Files"}
+{"when": "2026-11-11T21:48:04Z", "item": "s455", "action": "edit", "from": "", "to": "", "note": "Failing tests"}
+{"when": "2026-11-11T21:54:16Z", "item": "s455", "action": "edit", "from": "", "to": "", "note": "Failing tests"}
+{"when": "2026-11-11T22:13:08Z", "item": "s455", "action": "note", "from": "", "to": "", "note": "Human checks at approval (s455):", "by": "Jon Robbins"}
+{"when": "2026-11-11T22:13:15Z", "item": "s455", "action": "note", "from": "", "to": "", "note": "Ready for review: command handlers are resolved lazily (Lazy", "by": "Jon Robbins"}
+{"when": "2026-11-11T22:13:16Z", "item": "s455", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
+{"when": "2026-11-11T21:51:31Z", "item": "s450", "action": "status", "from": "open", "to": "started", "note": "", "by": "Jon Robbins"}
+{"when": "2026-11-11T21:54:33Z", "item": "s450", "action": "edit", "from": "", "to": "", "note": "Files"}
+{"when": "2026-11-11T21:54:38Z", "item": "s450", "action": "edit", "from": "", "to": "", "note": "Failing tests"}
+{"when": "2026-11-11T22:06:17Z", "item": "s450", "action": "note", "from": "", "to": "", "note": "Index.get and Catalog.get answer from a dict keyed by id (op", "by": "Jon Robbins"}
+{"when": "2026-11-11T22:06:18Z", "item": "s450", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
+{"when": "2026-11-11T21:38:06Z", "item": "s455", "action": "edit", "from": "", "to": "", "note": "Implement"}
+{"when": "2026-11-11T21:38:07Z", "item": "s456", "action": "edit", "from": "", "to": "", "note": "Implement"}
+{"when": "2026-11-11T21:38:07Z", "item": "s451", "action": "edit", "from": "", "to": "", "note": "Implement"}
+{"when": "2026-11-11T21:38:45Z", "item": "s450", "action": "edit", "from": "", "to": "", "note": "Implement"}
+{"when": "2026-11-11T22:07:46Z", "item": "s450", "action": "status", "from": "review", "to": "done", "note": "Landed s450", "by": "Jon Robbins"}
+{"when": "2026-11-11T23:54:29Z", "item": "s455", "action": "status", "from": "review", "to": "done", "note": "Landed s455", "by": "Jon Robbins"}
+{"when": "2026-11-11T23:57:30Z", "item": "s456", "action": "edit", "from": "", "to": "", "note": "Files"}
+{"when": "2026-11-12T00:12:50Z", "item": "s456", "action": "note", "from": "", "to": "", "note": "Verified: snapshot --parts deps gives the deps --json value ", "by": "Jon Robbins"}
+{"when": "2026-11-12T00:19:52Z", "item": "s456", "action": "status", "from": "open", "to": "started", "note": "", "by": "Jon Robbins"}
+{"when": "2026-11-12T00:19:53Z", "item": "s456", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
+{"when": "2026-11-12T00:20:01Z", "item": "s456", "action": "status", "from": "review", "to": "done", "note": "Landed s456", "by": "Jon Robbins"}
+{"when": "2026-11-12T00:23:23Z", "item": "s453", "action": "status", "from": "review", "to": "done", "note": "Landed s453", "by": "Jon Robbins"}
+{"when": "2026-11-12T00:23:37Z", "item": "s451", "action": "status", "from": "open", "to": "started", "note": "", "by": "Jon Robbins"}
+{"when": "2026-11-12T00:32:29Z", "item": "s451", "action": "edit", "from": "", "to": "", "note": "Files"}
+{"when": "2026-11-12T00:32:33Z", "item": "s451", "action": "edit", "from": "", "to": "", "note": "Failing tests"}
+{"when": "2026-11-12T00:56:10Z", "item": "s451", "action": "note", "from": "", "to": "", "note": "Human checks at approval (s451):", "by": "Jon Robbins"}
+{"when": "2026-11-12T00:56:13Z", "item": "s451", "action": "note", "from": "", "to": "", "note": "Verified: slicer-slice merge driver (merge-slice) merges sli", "by": "Jon Robbins"}
+{"when": "2026-11-12T00:56:15Z", "item": "s451", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
+{"when": "2026-11-12T00:40:17Z", "item": "s457", "action": "edit", "from": "", "to": "", "note": "Why"}
+{"when": "2026-11-12T00:40:17Z", "item": "s457", "action": "edit", "from": "", "to": "", "note": "Files"}
+{"when": "2026-11-12T00:40:18Z", "item": "s457", "action": "edit", "from": "", "to": "", "note": "Failing tests"}
+{"when": "2026-11-12T00:40:18Z", "item": "s457", "action": "edit", "from": "", "to": "", "note": "Implement"}
+{"when": "2026-11-12T00:40:18Z", "item": "s457", "action": "edit", "from": "", "to": "", "note": "Check"}
+{"when": "2026-11-12T00:40:18Z", "item": "s457", "action": "edit", "from": "", "to": "", "note": "boundary"}
+{"when": "2026-11-12T00:40:23Z", "item": "s459", "action": "decide", "from": "", "to": "", "note": "Owner decisions (2026-11-12): Q1 (a): the items part's value", "by": "Jon Robbins"}
+{"when": "2026-11-12T00:58:50Z", "item": "s451", "action": "status", "from": "review", "to": "done", "note": "Landed s451", "by": "Jon Robbins"}
+{"when": "2026-11-12T01:02:21Z", "item": "s459", "action": "edit", "from": "", "to": "", "note": "Why"}
+{"when": "2026-11-12T01:02:21Z", "item": "s459", "action": "edit", "from": "", "to": "", "note": "Files"}
+{"when": "2026-11-12T01:02:22Z", "item": "s459", "action": "edit", "from": "", "to": "", "note": "Failing tests"}
+{"when": "2026-11-12T01:02:22Z", "item": "s459", "action": "edit", "from": "", "to": "", "note": "Implement"}
+{"when": "2026-11-12T01:02:22Z", "item": "s459", "action": "edit", "from": "", "to": "", "note": "Check"}
+{"when": "2026-11-12T01:02:22Z", "item": "s459", "action": "edit", "from": "", "to": "", "note": "Git"}
+{"when": "2026-11-12T01:02:22Z", "item": "s459", "action": "edit", "from": "", "to": "", "note": "boundary"}
+{"when": "2026-11-12T02:04:14Z", "item": "s457", "action": "status", "from": "open", "to": "started", "note": "", "by": "Jon Robbins"}
+{"when": "2026-11-12T02:29:09Z", "item": "s457", "action": "note", "from": "", "to": "", "note": "Verified: snapshot --since answers goals, deps, items and st", "by": "Jon Robbins"}
+{"when": "2026-11-12T02:29:11Z", "item": "s457", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
+{"when": "2026-11-12T02:29:15Z", "item": "s457", "action": "status", "from": "review", "to": "done", "note": "Landed s457", "by": "Jon Robbins"}
+{"when": "2026-11-12T02:30:13Z", "item": "s459", "action": "status", "from": "open", "to": "started", "note": "", "by": "Jon Robbins"}
+{"when": "2026-11-12T02:34:16Z", "item": "s459", "action": "edit", "from": "", "to": "", "note": "Files"}
+{"when": "2026-11-12T02:34:23Z", "item": "s459", "action": "edit", "from": "", "to": "", "note": "Failing tests"}
+{"when": "2026-11-12T02:49:59Z", "item": "s459", "action": "note", "from": "", "to": "", "note": "Verified: snapshot schema is 2; the items, goals and runs pa", "by": "Jon Robbins"}
+{"when": "2026-11-12T02:50:00Z", "item": "s459", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
+{"when": "2026-11-12T02:50:05Z", "item": "s459", "action": "status", "from": "review", "to": "done", "note": "Landed s459", "by": "Jon Robbins"}
+{"when": "2026-11-12T12:31:44Z", "item": "s458", "action": "edit", "from": "", "to": "", "note": "Why"}
+{"when": "2026-11-12T12:31:44Z", "item": "s458", "action": "edit", "from": "", "to": "", "note": "Files"}
+{"when": "2026-11-12T12:31:44Z", "item": "s458", "action": "edit", "from": "", "to": "", "note": "Failing tests"}
+{"when": "2026-11-12T12:31:44Z", "item": "s458", "action": "edit", "from": "", "to": "", "note": "Implement"}
+{"when": "2026-11-12T12:31:45Z", "item": "s458", "action": "edit", "from": "", "to": "", "note": "Check"}
+{"when": "2026-11-12T12:31:45Z", "item": "s458", "action": "edit", "from": "", "to": "", "note": "Git"}
+{"when": "2026-11-12T12:31:45Z", "item": "s458", "action": "edit", "from": "", "to": "", "note": "boundary"}
+{"when": "2026-11-12T12:32:33Z", "item": "s458", "action": "status", "from": "open", "to": "started", "note": "", "by": "Jon Robbins"}
+{"when": "2026-11-12T12:49:50Z", "item": "s458", "action": "note", "from": "", "to": "", "note": "Verified: a Failing tests section with text and no backticke", "by": "Jon Robbins"}
+{"when": "2026-11-12T12:49:51Z", "item": "s458", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
+{"when": "2026-11-12T12:49:57Z", "item": "s458", "action": "status", "from": "review", "to": "done", "note": "Landed s458", "by": "Jon Robbins"}
+{"when": "2026-11-17T01:43:16Z", "item": "s460", "action": "add", "from": "", "to": "open", "note": "Relay contract: an engine may run the closing note and finish step"}
+{"when": "2026-11-17T01:43:16Z", "item": "s461", "action": "add", "from": "", "to": "open", "note": "list --touching PATH: open items whose Files name a path"}
+{"when": "2026-11-17T01:43:24Z", "item": "s461", "action": "edit", "from": "", "to": "", "note": "Check"}
+{"when": "2026-11-17T22:28:00Z", "item": "s462", "action": "add", "from": "", "to": "open", "note": "the relay prompt should not pass --render --strict to slicer show, or show should accept those flags"}
+{"when": "2026-11-17T22:28:00Z", "item": "s462", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-17T22:28:42Z", "item": "s463", "action": "add", "from": "", "to": "open", "note": "slicer show should accept --render --strict or the relay prompt should not name that form on show"}
+{"when": "2026-11-17T22:28:42Z", "item": "s463", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-17T23:30:01Z", "item": "s464", "action": "add", "from": "", "to": "open", "note": "when has_slice is set and the slice file is absent, promote should write the file instead of requiring --force"}
+{"when": "2026-11-17T23:30:02Z", "item": "s464", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-17T23:31:54Z", "item": "s465", "action": "add", "from": "", "to": "open", "note": "do not record has_slice until the slice file exists, and have promote --force keep an existing Why body"}
+{"when": "2026-11-17T23:31:54Z", "item": "s465", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-17T23:50:28Z", "item": "s466", "action": "add", "from": "", "to": "open", "note": "a Check line of the form git diff --stat -- PATH should also list untracked files, or the spec template should use git status --short PATH"}
+{"when": "2026-11-17T23:50:28Z", "item": "s466", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-17T23:52:03Z", "item": "s467", "action": "add", "from": "", "to": "open", "note": "write Check lines about new goldens as git status --short PATH, since git diff --stat skips untracked files"}
+{"when": "2026-11-17T23:52:03Z", "item": "s467", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-18T03:53:20Z", "item": "s468", "action": "add", "from": "", "to": "open", "note": "when a spec edit re-anchors a count in one section, slicer check could flag the same stale number in other sections of that slice"}
+{"when": "2026-11-18T03:53:20Z", "item": "s468", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-18T12:57:01Z", "item": "s462", "action": "retire", "from": "open", "to": "retired", "note": "Not a slicer bug: slicer's prompts only pair --render --strict with start/edit and name show as 'show ID --json --lean' (ai.py:18,187,855). Fix the ork prompt or model habit. Triage 2026-11-18."}
+{"when": "2026-11-18T12:57:01Z", "item": "s463", "action": "retire", "from": "open", "to": "retired", "note": "Duplicate of s462; same cause (not a slicer bug). Triage 2026-11-18."}
+{"when": "2026-11-18T12:57:02Z", "item": "s465", "action": "retire", "from": "open", "to": "retired", "note": "Overlaps s464. promote already writes the slice file before the index (ops.py:726-728); the ork mismatch came from a git merge (5f9e52bd) that dropped slice files. Keeping a Why that exists only in git history is outside slicer. Triage 2026-11-18."}
+{"when": "2026-11-18T12:57:02Z", "item": "s466", "action": "retire", "from": "open", "to": "retired", "note": "Not slicer's: slicer's source and docs never suggest git diff --stat in Check lines; the line was in ork's S390 spec. Triage 2026-11-18."}
+{"when": "2026-11-18T12:57:02Z", "item": "s467", "action": "retire", "from": "open", "to": "retired", "note": "Duplicate of s466; same cause (spec authoring in ork). Triage 2026-11-18."}
+{"when": "2026-11-18T12:57:02Z", "item": "s468", "action": "retire", "from": "open", "to": "retired", "note": "Speculative: slicer check has no number-consistency logic and a cross-section stale-count heuristic would be noisy. Triage 2026-11-18."}
+{"when": "2026-11-18T12:57:23Z", "item": "s464", "action": "edit", "from": "", "to": "", "note": "Why"}
+{"when": "2026-11-18T12:57:23Z", "item": "s464", "action": "edit", "from": "", "to": "", "note": "Files"}
+{"when": "2026-11-18T12:57:23Z", "item": "s464", "action": "edit", "from": "", "to": "", "note": "Failing tests"}
+{"when": "2026-11-18T12:57:23Z", "item": "s464", "action": "edit", "from": "", "to": "", "note": "Implement"}
+{"when": "2026-11-18T12:57:23Z", "item": "s464", "action": "edit", "from": "", "to": "", "note": "Check"}
+{"when": "2026-11-18T12:57:23Z", "item": "s464", "action": "set", "from": "", "to": "", "note": "size -→S; findings -→ork tool feedback, run ork-20261117-215053-c643 (S402); merged with s465; effort -→1"}
+{"when": "2026-11-18T12:57:31Z", "item": "s464", "action": "edit", "from": "", "to": "", "note": "Why"}
+{"when": "2026-11-18T13:04:34Z", "item": "s460", "action": "status", "from": "open", "to": "started", "note": "", "by": "Jon Robbins"}
+{"when": "2026-11-18T13:12:19Z", "item": "s460", "action": "edit", "from": "", "to": "", "note": "Files"}
+{"when": "2026-11-18T13:12:19Z", "item": "s460", "action": "edit", "from": "", "to": "", "note": "Failing tests"}
+{"when": "2026-11-18T13:21:15Z", "item": "s460", "action": "note", "from": "", "to": "", "note": "Relay contract is v13: an orchestrator that is a program may", "by": "Jon Robbins"}
+{"when": "2026-11-18T13:21:16Z", "item": "s460", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
+{"when": "2026-11-18T13:24:22Z", "item": "s469", "action": "add", "from": "", "to": "open", "note": "slicer check should warn when a Files entry has an anchor that is not :N or :N-M, so the path is not silently dropped"}
+{"when": "2026-11-18T13:24:22Z", "item": "s469", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-18T22:40:23Z", "item": "s470", "action": "add", "from": "", "to": "open", "note": "have the merge of main into a slice branch check that every item marked as having a slice still has its slice file, so a missing scaffold is caught before a land round and needs no model repair"}
+{"when": "2026-11-18T22:40:23Z", "item": "s470", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-19T13:02:23Z", "item": "s460", "action": "status", "from": "review", "to": "done", "note": "", "by": "Jon Robbins"}
+{"when": "2026-11-20T15:24:28Z", "item": "s471", "action": "add", "from": "", "to": "open", "note": "have `slicer show --lean` list the manifest path or the open Q-ids a spec cites, so a checker can read them"}
+{"when": "2026-11-20T15:24:28Z", "item": "s471", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-20T15:25:12Z", "item": "s472", "action": "add", "from": "", "to": "open", "note": "warn in `slicer check` when a spec's Files and Failing tests line anchors point at lines that no longer hold the cited symbol"}
+{"when": "2026-11-20T15:25:12Z", "item": "s472", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-25T07:46:29Z", "item": "s473", "action": "add", "from": "", "to": "open", "note": "warn at spec time when a slice has a title and notes but empty Files, Failing tests, Implement and Check sections"}
+{"when": "2026-11-25T07:46:29Z", "item": "s473", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-25T15:36:24Z", "item": "s474", "action": "add", "from": "", "to": "open", "note": "warn when an owner note says to fill empty sections but the sections are still empty"}
+{"when": "2026-11-25T15:36:24Z", "item": "s474", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-25T16:33:59Z", "item": "s475", "action": "add", "from": "", "to": "open", "note": "have `slicer show` warn or fail `ready` when Files, Failing tests, Implement and Check are all empty on a tool-feedback slice, so the spec-check can name the gap without a manual read"}
+{"when": "2026-11-25T16:33:59Z", "item": "s475", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-25T19:01:12Z", "item": "s476", "action": "add", "from": "", "to": "open", "note": "let `slicer add` take a body or spec text so a follow-up filed from a finding keeps the evidence"}
+{"when": "2026-11-25T19:01:12Z", "item": "s476", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-25T19:53:40Z", "item": "s477", "action": "add", "from": "", "to": "open", "note": "have `slicer add` or `slicer check` flag a slice whose Why, Files, Failing tests, Implement and Check bodies are all empty, so an empty stub is not queued into a wave"}
+{"when": "2026-11-25T19:53:40Z", "item": "s477", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-25T23:07:46Z", "item": "s478", "action": "add", "from": "", "to": "open", "note": "have `slicer show` or `slicer check` flag a slice whose Files, Failing tests, Implement and Check sections are all empty, so a filed tool-feedback stub is visibly unspecced before a wave"}
+{"when": "2026-11-25T23:07:47Z", "item": "s478", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-25T23:07:47Z", "item": "s478", "action": "note", "from": "", "to": "", "note": "possible duplicate of s477", "by": "Jon Robbins"}
+{"when": "2026-11-26T00:05:06Z", "item": "s479", "action": "add", "from": "", "to": "open", "note": "flag Check lines whose path argument does not exist in the tree"}
+{"when": "2026-11-26T00:05:06Z", "item": "s479", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-26T00:05:28Z", "item": "s480", "action": "add", "from": "", "to": "open", "note": "check that each adj id a slice cites has a title matching the decision it is cited for"}
+{"when": "2026-11-26T00:05:29Z", "item": "s480", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-26T03:20:35Z", "item": "s481", "action": "add", "from": "", "to": "open", "note": "flag Check lines whose path argument does not exist in the worktree"}
+{"when": "2026-11-26T03:20:35Z", "item": "s481", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-26T03:20:35Z", "item": "s481", "action": "note", "from": "", "to": "", "note": "possible duplicate of s479", "by": "Jon Robbins"}
+{"when": "2026-11-26T04:45:14Z", "item": "s482", "action": "add", "from": "", "to": "open", "note": "flag Check lines whose path arguments do not exist in the worktree before round 1 (see S615)"}
+{"when": "2026-11-26T04:45:14Z", "item": "s482", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-27T13:30:42Z", "item": "s483", "action": "add", "from": "", "to": "open", "note": "flag a slice whose Not in this slice boundary names scope that an owner note on the same slice merged in"}
+{"when": "2026-11-27T13:30:42Z", "item": "s483", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-27T13:43:46Z", "item": "s484", "action": "add", "from": "", "to": "open", "note": "when slices are merged (here S624 and S625 into S611), carry the merged slice's Files, Failing tests, Implement and Check sections over, or flag that they are empty"}
+{"when": "2026-11-27T13:43:46Z", "item": "s484", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-27T15:09:46Z", "item": "s485", "action": "add", "from": "", "to": "open", "note": "A follow-up slice filed from a reviewer finding (such as S638) should carry Files, Failing tests, Implement and Check sections, or `slicer show` should say they are unwritten."}
+{"when": "2026-11-27T15:09:46Z", "item": "s485", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-28T03:12:16Z", "item": "s486", "action": "add", "from": "", "to": "open", "note": "`slicer show` on a slice filed from tool feedback prints only Why and empty section headings; warn at filing or at show time that Files, Failing tests, Implement and Check are empty"}
+{"when": "2026-11-28T03:12:16Z", "item": "s486", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-29T18:06:11Z", "item": "s487", "action": "add", "from": "", "to": "open", "note": "state in `slicer list --help` that the readiness tier sorts before the release target and wave"}
+{"when": "2026-11-29T18:06:11Z", "item": "s487", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-29T19:35:26Z", "item": "s488", "action": "add", "from": "", "to": "open", "note": "check that each `go test -run NAME` Check line names a test that exists, because a missing name exits 0 with \"no tests to run\""}
+{"when": "2026-11-29T19:35:26Z", "item": "s488", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-29T19:55:26Z", "item": "s489", "action": "add", "from": "", "to": "open", "note": "a Files-section edit should accept a list through a file or stdin; the body with 40 paths had to go through one long --text argument"}
+{"when": "2026-11-29T19:55:26Z", "item": "s489", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-30T00:11:20Z", "item": "s490", "action": "add", "from": "", "to": "open", "note": "flag a spec Implement step whose stated reason contradicts the code path, e.g. a claim about which ipc code changes CLI output"}
+{"when": "2026-11-30T00:11:20Z", "item": "s490", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-30T01:51:04Z", "item": "s491", "action": "add", "from": "", "to": "open", "note": "the spec's helper signature for filesScopeHarnessWith could not compile as written; a spec check for signatures that name test-local paths would catch it"}
+{"when": "2026-11-30T01:51:05Z", "item": "s491", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-30T03:45:34Z", "item": "s492", "action": "add", "from": "", "to": "open", "note": "Fix the S707 test case `wrapText(\"5 more words here\", 8)` before the implementer starts. It cannot break between `5` and `more`; the implementer should use a narrower width such as 4 or 5, which keeps the intent that a count without `+` is not held together"}
+{"when": "2026-11-30T03:45:34Z", "item": "s492", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-30T04:02:53Z", "item": "s493", "action": "add", "from": "", "to": "open", "note": "Accept the shared feedback entry in slicer feedback and dedupe by its key"}
+{"when": "2026-11-30T04:02:53Z", "item": "s493", "action": "note", "from": "", "to": "", "note": "slicer feedback today takes --kind friction|bug|feature, --i", "by": "Jon Robbins"}

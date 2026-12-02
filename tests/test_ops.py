@@ -195,6 +195,26 @@ class OpsTests(unittest.TestCase):
       self.assertEqual(sl.section("Implement").body, "Do the thing.")
       self.assertEqual(sl.section("Files").body, "")
 
+  def test_promote_prints_the_vague_check_warning(self) -> None:
+    with self.repo() as repo:
+      repo.run("add", "a new idea")
+      repo.run("add", "another idea")
+      draft = "## a new idea\n\n### Check\n- Works.\n"
+      repo.write("draft.md", draft)
+      code, out, err = repo.run("promote", "S05", "--file", str(repo.root / "draft.md"))
+      self.assertEqual(code, 0, err)
+      lines = out.splitlines()
+      self.assertTrue(lines[0].startswith("promoted S05 -> "), out)
+      self.assertEqual(
+        lines[1:],
+        ["warn: S05 / Check: no command or [HUMAN CHECK] line; say how to tell the slice is done"],
+      )
+      repo.write("draft.md", draft.replace("a new idea", "another idea"))
+      code, out, err = repo.run("promote", "S06", "--file", str(repo.root / "draft.md"), "--json")
+      self.assertEqual(code, 0, err)
+      self.assertEqual(json.loads(out), repo.state().slices["S06"].to_dict())
+      self.assertNotIn("warn", out)
+
   def test_Promote_SourceWithLeadingProse_RefusesAndLeavesThePreamble(self) -> None:
     with self.repo() as repo:
       repo.run("add", "a new idea")
@@ -628,7 +648,7 @@ class OpsTests(unittest.TestCase):
     with self.repo() as repo:
       path = repo.state().find_slice_file("S02")
       before = path.read_bytes()
-      repo.run("set", "S02", "--pass", "9")
+      repo.run("set", "S02", "--release-target", "9")
       self.assertEqual(path.read_bytes(), before)
 
   def test_Set_OnAnUnpromotedItem_ChangesTheRowAndNothingElse(self) -> None:
@@ -673,7 +693,7 @@ class OpsTests(unittest.TestCase):
 
   def test_Add_NewlineInAnyOneLineField_IsRefused(self) -> None:
     with self.repo() as repo:
-      for flag in ("--size", "--findings", "--pass"):
+      for flag in ("--size", "--findings", "--release-target"):
         with self.subTest(flag):
           self.assertEqual(repo.run("add", "ok", flag, "a\nb")[0], 2)
 
@@ -996,6 +1016,47 @@ class SetFlagGroupTests(unittest.TestCase):
       self.assertEqual(code, 2, err)
       self.assertEqual(json.loads(out)["error"]["code"], "no_such_item")
       self.assertEqual(repo.read(".slicer/index.json"), before)
+
+  def test_Set_DiscoveredFromSelf_RefusesAndWritesNothing(self) -> None:
+    with self.repo() as repo:
+      repo.run("add", "another")
+      before = repo.read(".slicer/index.json")
+      code, out, err = repo.run("set", "S01", "--discovered-from", "S01", "--json")
+      self.assertEqual(code, 2, err)
+      error = json.loads(out)["error"]
+      self.assertEqual(error["code"], "discovered_from_self")
+      self.assertIn("set S01 --discovered-from ''", error["message"])
+      self.assertEqual(repo.read(".slicer/index.json"), before)
+      # One id in the batch naming itself refuses the whole batch.
+      for ids in (("S01", "S02"), ("S02", "S01")):
+        code, out, err = repo.run("set", *ids, "--discovered-from", "S01", "--json")
+        self.assertEqual(code, 2, err)
+        self.assertEqual(json.loads(out)["error"]["code"], "discovered_from_self")
+        self.assertEqual(repo.read(".slicer/index.json"), before)
+        self.assertEqual(repo.state().index.require("S02").discovered_from, "")
+
+  def test_Set_DiscoveredFromSeveralIds_SetsEach(self) -> None:
+    with self.repo() as repo:
+      repo.run("add", "second")
+      repo.run("add", "third")
+      code, _, err = repo.run("set", "S02", "S03", "--discovered-from", "S01")
+      self.assertEqual(code, 0, err)
+      index = repo.state().index
+      self.assertEqual(index.require("S02").discovered_from, "S01")
+      self.assertEqual(index.require("S03").discovered_from, "S01")
+
+  def test_Set_DiscoveredFromUnknownInBatch_WritesNothing(self) -> None:
+    with self.repo() as repo:
+      repo.run("add", "second")
+      repo.run("add", "third")
+      before = repo.read(".slicer/index.json")
+      code, out, err = repo.run("set", "S02", "S03", "--discovered-from", "S99", "--json")
+      self.assertEqual(code, 2, err)
+      self.assertEqual(json.loads(out)["error"]["code"], "no_such_item")
+      self.assertEqual(repo.read(".slicer/index.json"), before)
+      index = repo.state().index
+      self.assertEqual(index.require("S02").discovered_from, "")
+      self.assertEqual(index.require("S03").discovered_from, "")
 
   def test_Set_Flag_IsStored(self) -> None:
     with self.repo() as repo:

@@ -188,7 +188,7 @@ def _change_set_text(args: argparse.Namespace) -> str:
 
 _STEP_WORDS = {
   "add": "added", "remove": "removed", "move": "moved", "set": "set",
-  "rule-add": "added", "rule-remove": "removed", "rule-edit": "edited",
+  "rule-add": "added", "rule-remove": "removed", "rule-edit": "edited", "rule-move": "moved",
 }
 
 
@@ -202,6 +202,9 @@ def cmd_relay_roles_apply(args: argparse.Namespace) -> int:
     f"{_STEP_WORDS[step['op']]} {step['id']}" if step["changed"] else f"{step['id']} unchanged"
     for step in result.steps
   ]
+  if change_set.replace is not None:
+    count = len(result.steps)
+    lines.insert(0, f"replace: {count} {'step' if count == 1 else 'steps'}")
   if args.dry_run:
     lines.append("dry run: nothing was written")
   lines.append(
@@ -217,17 +220,27 @@ def _run_root(args: argparse.Namespace) -> Path:
 
 
 def _emit_run(args: argparse.Namespace, payload: dict[str, object], text: str) -> None:
-  """A `relay-run` result. The shape is the contract, so `--lean` only compacts it."""
+  """A `relay-run` result. The shape is the contract, so `--lean` only compacts it.
+
+  A caller that set `args._collect` (`snapshot`) gets the payload, or the text without
+  `--json`, appended as `_emit` does, and nothing is printed.
+  """
+  collected = getattr(args, "_collect", None)
   if getattr(args, "json", False):
-    _dump_json(args, payload)
+    if collected is not None:
+      collected.append(payload)
+    else:
+      _dump_json(args, payload)
+  elif collected is not None:
+    collected.append(text)
   elif text:
     _write_out(args, text)
 
 
-def _step_line(step: relayrun.Step) -> str:
+def _step_line(step: relayrun.Step, run: relayrun.Run) -> str:
   phase = f"{step.phase}:{step.waiting_on}" if step.waiting_on else step.phase
-  if step.waiting and step.waiting_since:  # how long the wait has run, as of now
-    phase += f" {relayrun.elapsed_text(step.waiting_since, relayrun.utcnow())}"
+  if step.waiting and step.waiting_since:  # how long the wait has run, as of now or the run's end
+    phase += f" {relayrun.elapsed_text(step.waiting_since, run.clock(relayrun.utcnow()))}"
   cells = [step.role, step.agent, step.model, step.reasoning, phase, step.task]
   line = ("    " if step.parent else "  ") + f"{step.id}  " + "  ".join(c or "-" for c in cells)
   return f"{line}  reason: {step.reason}" if step.reason else line
@@ -409,7 +422,7 @@ def cmd_relay_run_list(args: argparse.Namespace) -> int:
       f"{_count_of(counts['subagents'], 'subagent')}"
     )
     for step in run.steps:
-      lines.append(_step_line(step))
+      lines.append(_step_line(step, run))
       question = _question_line(step)
       if question:
         lines.append(question)

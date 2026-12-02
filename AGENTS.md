@@ -58,6 +58,10 @@ whose directory no test reads.
 Run the full discover once before done. The exception is a diff that touches
 nothing under `src/` or `tests/`:
 `python3 tests/affected.py --run`, `slicer check` and `git diff --check` replace it.
+A map recorded in a slice's worktree is removed with its worktree, and `main` has none
+unless someone records it, so after a landing run the full discover once on a clean `main`
+([docs/landing.md](docs/landing.md#after-landing-a-clean-map-on-main)); the next worktree
+cut from `main` then borrows it.
 
 The temporary directory does not require creating a virtual environment. Tests
 that need an outside-project fixture, including any test that asserts behaviour
@@ -65,6 +69,14 @@ outside a git repository, use `support.isolated_discovery(root)` to hide
 ancestor slicer configs and stop Git discovery above the fixture. Discovery within
 the fixture stays real; the helper restores its patches on exit. Keep it scoped to
 those tests rather than changing production discovery or using it suite-wide.
+
+`tests/support.py` also remembers a not-a-repo answer from `vcs.is_repo`,
+`vcs._current_worktree` and `vcs.git_common_dir` until `vcs.clear_cache()` or a
+`TempRepo._git("init", ...)`; a test that turns a directory into a repo any other way
+calls `vcs.clear_cache()` after. It sets `SLICER_NO_CODE_WARNING=1` for the suite;
+`tests/test_code_location.py` removes it for the tests of the warning. A TUI test class
+on an in-memory state derives from `InMemoryTuiTests` in `tests/test_tui.py`, which
+patches `store.sibling_work`; a test of sibling cells patches it itself.
 
 The suite refuses any write the test process makes into this repository's own git
 common dir: `tests/support.py` raises an `AssertionError` naming the path. A test that

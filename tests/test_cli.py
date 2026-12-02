@@ -6,6 +6,7 @@ import io
 import json
 import os
 import shlex
+import shutil
 import subprocess
 import sys
 import unittest
@@ -589,12 +590,12 @@ class ListDoneDefaultTests(unittest.TestCase):
     repo.run("init")
     repo.run("prose", "add-pass", "now")
     repo.run("prose", "add-pass", "next")
-    repo.run("add", "open item", "--tree", "alpha", "--pass", "now", "--importance", "1", "--urgency", "1")
-    repo.run("add", "done item", "--tree", "alpha", "--pass", "now", "--importance", "3", "--urgency", "3")
-    repo.run("add", "parked item", "--tree", "beta", "--pass", "now")
-    repo.run("add", "later item", "--tree", "alpha", "--pass", "next")
-    repo.run("add", "started item", "--tree", "beta", "--pass", "next")
-    repo.run("add", "retired item", "--tree", "alpha", "--pass", "now")
+    repo.run("add", "open item", "--tree", "alpha", "--release-target", "now", "--importance", "1", "--urgency", "1")
+    repo.run("add", "done item", "--tree", "alpha", "--release-target", "now", "--importance", "3", "--urgency", "3")
+    repo.run("add", "parked item", "--tree", "beta", "--release-target", "now")
+    repo.run("add", "later item", "--tree", "alpha", "--release-target", "next")
+    repo.run("add", "started item", "--tree", "beta", "--release-target", "next")
+    repo.run("add", "retired item", "--tree", "alpha", "--release-target", "now")
     repo.run("done", "S02")
     repo.run("park", "S03")
     repo.run("set", "S04", "--status", "later")
@@ -625,7 +626,7 @@ class ListDoneDefaultTests(unittest.TestCase):
       code, out, err = repo.run("list")
       self.assertEqual((code, err), (0, ""))
       lines = out.splitlines()
-      self.assertEqual(lines[0].split(), ["#", "ID", "STATUS", "CLAIM", "PASS", "SIZE", "EFFORT", "SCORE", "QUADRANT", "TITLE"])
+      self.assertEqual(lines[0].split(), ["#", "ID", "STATUS", "CLAIM", "TARGET", "SIZE", "EFFORT", "SCORE", "QUADRANT", "TITLE"])
       self.assertTrue(any(line[lines[0].index("EFFORT")] == "-" for line in lines[1:-1]))
       self.assertEqual(lines[-1], "2 items hidden (done or retired); use --all to show them")
       self.assertEqual([item["id"] for item in json.loads(repo.run("list", "--json")[1])],
@@ -635,7 +636,7 @@ class ListDoneDefaultTests(unittest.TestCase):
     with self.repo() as repo:
       out = repo.run("list", "--tree", "beta")[1]
       self.assertNotIn("items hidden", out)
-      out = repo.run("list", "--pass", "now")[1]
+      out = repo.run("list", "--release-target", "now")[1]
       self.assertIn("2 items hidden", out)
 
   def test_List_Text_ExplicitStatusAndAllDoNotReportHiddenRows(self) -> None:
@@ -649,8 +650,8 @@ class ListDoneDefaultTests(unittest.TestCase):
       self.assertEqual(self.ids(repo, "--all"), ["S05", "S01", "S02", "S06", "S04", "S03"])
       self.assertEqual(self.ids(repo, "--all", "--tree", "alpha"), ["S01", "S02", "S06", "S04"])
       self.assertEqual(self.ids(repo, "--tree", "alpha"), ["S01", "S04"])
-      self.assertEqual(self.ids(repo, "--all", "--pass", "now"), ["S01", "S02", "S06", "S03"])
-      self.assertEqual(self.ids(repo, "--pass", "now"), ["S01", "S03"])
+      self.assertEqual(self.ids(repo, "--all", "--release-target", "now"), ["S01", "S02", "S06", "S03"])
+      self.assertEqual(self.ids(repo, "--release-target", "now"), ["S01", "S03"])
       self.assertEqual(self.ids(repo, "--all", "--sort", "score")[0], "S02")
       scored = self.ids(repo, "--sort", "score")
       self.assertNotIn("S02", scored)
@@ -805,10 +806,10 @@ class ListQueueTests(unittest.TestCase):
       repo.run("start", "S02")
       repo.run("set", "S01", "--flag", "security")
       repo.run("prose", "add-pass", "now")
-      repo.run("set", "S02", "--pass", "now")
+      repo.run("set", "S02", "--release-target", "now")
       self.assertEqual(self.ids(repo, "--in-work", "--tree", "beta"), ["S01"])
       self.assertEqual(self.ids(repo, "--in-work", "--flag", "security"), ["S01"])
-      self.assertEqual(self.ids(repo, "--in-work", "--pass", "now"), ["S02"])
+      self.assertEqual(self.ids(repo, "--in-work", "--release-target", "now"), ["S02"])
       self.assertEqual(self.ids(repo, "--in-work", "--sort", "score")[0], "S02")
 
 
@@ -822,10 +823,10 @@ class PassColumnTests(unittest.TestCase):
     repo.run("init")
     if passes:
       repo.run("prose", "add-pass", self.LONG)
-    repo.run("add", "first", *(("--pass", self.LONG) if passes else ()))
+    repo.run("add", "first", *(("--release-target", self.LONG) if passes else ()))
     repo.run("add", "second")
     if passes:
-      repo.run("set", "S02", "--pass", "")  # add inherits the previous pass
+      repo.run("set", "S02", "--release-target", "")  # add inherits the previous pass
     return repo
 
   def test_List_WithPasses_ShowsKeyOrDashAligned(self) -> None:
@@ -833,8 +834,8 @@ class PassColumnTests(unittest.TestCase):
       code, out, err = repo.run("list")
       self.assertEqual((code, err), (0, ""))
       header, first, second = out.splitlines()
-      self.assertEqual(header.split()[:6], ["#", "ID", "STATUS", "CLAIM", "PASS", "SIZE"])
-      col = header.index("PASS")
+      self.assertEqual(header.split()[:6], ["#", "ID", "STATUS", "CLAIM", "TARGET", "SIZE"])
+      col = header.index("TARGET")
       self.assertEqual(first[col:].split()[0], self.LONG)
       self.assertEqual(second[col:].split()[0], "-")
       # The widest key sets the column, so later columns line up with the header.
@@ -859,7 +860,7 @@ class PassColumnTests(unittest.TestCase):
     with self.repo(passes=True) as repo:
       items = json.loads(repo.run("list", "--json")[1])
       self.assertEqual([i["fields"]["pass"] for i in items], [self.LONG, ""])
-      self.assertNotIn("PASS", repo.run("list", "--json")[1])
+      self.assertNotIn("TARGET", repo.run("list", "--json")[1])
 
 
 if __name__ == "__main__":
@@ -946,6 +947,71 @@ class ListBlockedMarkerTests(unittest.TestCase):
       rows = json.loads(repo.run("list", "--json")[1])
       # Blocked and unblocked rows alike carry these keys, in this order.
       self.assertEqual([list(row) for row in rows], [keys, keys])
+      self.assertNotIn("waits on a dependency", repo.run("list", "--json")[1])
+
+  def test_Find_Json_BlockedRow_CarriesNoLegend(self) -> None:
+    with self.repo() as repo:
+      code, out, err = repo.run("find", "waiting", "--json")
+      self.assertEqual((code, err), (0, ""))
+      self.assertEqual([row["id"] for row in json.loads(out)], ["S01"])
+      self.assertNotIn("waits on a dependency", out)
+
+  LEGEND_START = "! waits on a dependency not yet met: "
+
+  def test_List_Text_BlockedRow_EndsWithLegend(self) -> None:
+    with self.repo() as repo:
+      code, out, err = repo.run("list")
+      self.assertEqual((code, err), (0, ""))
+      lines = out.splitlines()
+      legend = "! waits on a dependency not yet met: S01 (S02)"
+      self.assertEqual(lines.count(legend), 1)
+      # The legend follows the last row.
+      self.assertEqual(lines[-1], legend)
+      self.assertEqual(lines[-2].split()[1], "S01")
+
+  def test_List_Text_NoBlockedRow_NoLegend(self) -> None:
+    with self.repo() as repo:
+      repo.run("done", "S02", "--render")
+      code, out, err = repo.run("list")
+      self.assertEqual((code, err), (0, ""))
+      self.assertEqual([line for line in out.splitlines() if line.startswith("! ")], [])
+
+  def test_List_Text_Legend_BeforeHiddenCount(self) -> None:
+    with self.repo() as repo:
+      repo.run("add", "finished")
+      repo.run("done", "S03", "--render")
+      code, out, err = repo.run("list")
+      self.assertEqual((code, err), (0, ""))
+      lines = out.splitlines()
+      self.assertEqual(lines[-2], "! waits on a dependency not yet met: S01 (S02)")
+      self.assertTrue(lines[-1].startswith("1 item hidden"), lines[-1])
+
+  def test_List_Text_Legend_SeveralBlocked_InRowOrder(self) -> None:
+    with self.repo() as repo:
+      repo.run("add", "second waiting")
+      repo.run("add", "second blocker")
+      repo.run("set", "S01", "--depends-on", "S02", "--depends-on", "S04")
+      repo.run("set", "S03", "--depends-on", "S02")
+      code, out, err = repo.run("list")
+      self.assertEqual((code, err), (0, ""))
+      marked = [line.split()[1] for line in out.splitlines()[1:] if line[3:4] == "!"]
+      self.assertEqual(sorted(marked), ["S01", "S03"])
+      deps = {"S01": "S02, S04", "S03": "S02"}
+      expected = self.LEGEND_START + ", ".join(f"{i} ({deps[i]})" for i in marked)
+      self.assertEqual(out.splitlines()[-1], expected)
+      self.assertEqual(expected.count("S02"), 2)
+      self.assertIn("S01 (S02, S04)", expected)
+
+  def test_Find_Text_BlockedRow_EndsWithLegend(self) -> None:
+    with self.repo() as repo:
+      code, out, err = repo.run("find", "waiting")
+      self.assertEqual((code, err), (0, ""))
+      lines = out.splitlines()
+      self.assertTrue(lines[-2].lstrip().startswith("matched in "), lines[-2])
+      self.assertEqual(lines[-1], "! waits on a dependency not yet met: S01 (S02)")
+      self.assertEqual(out.count("waits on a dependency"), 1)
+      # A search that returns only the unblocked row prints no legend.
+      self.assertNotIn("waits on a dependency", repo.run("find", "blocker")[1])
 
 
 class TuiHelpTests(unittest.TestCase):
@@ -1823,6 +1889,59 @@ class SliceCommandFlagCheckTests(unittest.TestCase):
       self.assertEqual(code, 0, out)
       self.assertEqual(json.loads(out)["problems"], [])
 
+  def test_Check_ChainedCommandAfterAndAnd_NotAProblem(self) -> None:
+    with self._promoted() as repo:
+      repo.run("edit", "S01", "--section", "Why",
+               "--text", "Ran `slicer goals --json --lean && echo '---LIST---'`.", "--render")
+      code, out, _ = repo.run("check", "--json")
+      self.assertEqual(code, 0, out)
+      self.assertEqual(json.loads(out)["problems"], [])
+
+  def test_Check_UnknownFlagBeforeOperator_StillFails(self) -> None:
+    with self._promoted() as repo:
+      self._implement(repo, "Run `slicer goals --bogus && echo x`.")
+      code, out, _ = repo.run("check", "--json")
+      self.assertEqual(code, 1)
+      problems = json.loads(out)["problems"]
+      self.assertTrue(any("unknown flag --bogus" in p for p in problems), problems)
+      self.assertFalse(any("unknown flag x" in p for p in problems), problems)
+
+  def test_Check_SecondSlicerCommandAfterOperator_IsCheckedOnItsOwn(self) -> None:
+    with self._promoted() as repo:
+      self._implement(repo, "Run `slicer goals --json; slicer next --require-render`.")
+      code, out, _ = repo.run("check", "--json")
+      self.assertEqual(code, 1)
+      problems = json.loads(out)["problems"]
+      self.assertEqual(len(problems), 1, problems)
+      self.assertIn("unknown flag --require-render", problems[0])
+
+  def test_Check_OperatorGluedToAWord_IsStillACut(self) -> None:
+    with self._promoted() as repo:
+      self._implement(repo, "Run `slicer goals --lean&&echo ---x`.")
+      code, out, _ = repo.run("check", "--json")
+      self.assertEqual(code, 0, out)
+      self.assertEqual(json.loads(out)["problems"], [])
+
+  def test_Check_EachOperator_CutsTheCommand(self) -> None:
+    for operator in ("||", ";", "|"):
+      with self.subTest(operator=operator):
+        with self._promoted() as repo:
+          self._implement(repo, f"Run `slicer goals --lean {operator} echo ---y`.")
+          code, out, _ = repo.run("check", "--json")
+          self.assertEqual(code, 0, out)
+          self.assertEqual(json.loads(out)["problems"], [])
+
+  def test_Check_HashInsideAWord_StillChecked(self) -> None:
+    # shlex.split has no comment character; the operator-aware lexer must not add one.
+    for span in ("slicer goals a#b --bogus", "slicer goals # --bogus"):
+      with self.subTest(span=span):
+        with self._promoted() as repo:
+          self._implement(repo, f"Run `{span}`.")
+          code, out, _ = repo.run("check", "--json")
+          self.assertEqual(code, 1, out)
+          problems = json.loads(out)["problems"]
+          self.assertTrue(any("unknown flag --bogus" in p for p in problems), problems)
+
 
 class ColorRobustnessTests(unittest.TestCase):
   """slicer's usage/help/errors stay plain even when the environment forces color,
@@ -1995,6 +2114,54 @@ class PostMergeHookTests(unittest.TestCase):
       self.assertIn('"$(git rev-parse --git-path hooks/post-merge)"', payload["install"])
       self.assertIn("slicer setup-git --hook", payload["install"])
       self.assertIn("chmod +x", payload["install"])
+
+  def test_SetupGit_HookInstall_CommandInstallsExecutableHook(self) -> None:
+    # Run the printed command itself, so a quoting slip in it fails here.
+    for hooks_path in (None, "customhooks"):
+      with self.subTest(hooks_path=hooks_path), support.TempRepo(git=True) as repo:
+        env = self._shim(repo)
+        with support.isolated_discovery(repo.root):
+          code, out, err = repo.run("setup-git", "--hook", "--json")
+        self.assertEqual(code, 0, err)
+        payload = json.loads(out)
+        hooks = repo.root / (hooks_path or ".git/hooks")
+        hooks.mkdir(exist_ok=True)  # the docs say the hooks directory must exist
+        if hooks_path:
+          self.assertEqual(repo._git("config", "core.hooksPath", hooks_path).returncode, 0)
+        proc = self._shell(repo, payload["install"], env)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        named = repo._git("rev-parse", "--git-path", "hooks/post-merge").stdout.strip()
+        installed = repo.root / named
+        self.assertEqual(installed, hooks / "post-merge")
+        self.assertTrue(installed.is_file())
+        self.assertTrue(os.access(installed, os.X_OK))
+        self.assertEqual(installed.read_text(encoding="utf-8"), payload["hook"])
+        if hooks_path:
+          self.assertFalse((repo.root / ".git/hooks/post-merge").exists())
+
+  def test_PostMergeHook_SlicerNotOnPath_NamesTheMissingCommand(self) -> None:
+    with support.TempRepo(git=True) as repo:
+      hook = self._hook(repo)
+      repo.run("init")
+      repo.run("render")
+      roadmap = repo.root / ".slicer/render/ROADMAP.md"
+      roadmap.write_bytes(roadmap.read_bytes() + b"stale\n")  # a render slicer would repair
+      empty = repo.root / "empty-bin"
+      empty.mkdir()
+      env = dict(os.environ, PATH=str(empty), SLICER_NO_CODE_WARNING="1")
+      before = {p: p.read_bytes() for p in repo.root.rglob("*")
+                if p.is_file() and ".git" not in p.relative_to(repo.root).parts}
+      proc = subprocess.run([shutil.which("sh") or "/bin/sh"], input=hook, cwd=repo.root,
+                            env=env, capture_output=True, text=True)
+      self.assertEqual(proc.returncode, 0, proc.stderr)
+      # The shell's own "slicer: not found" line must not be what satisfies this.
+      self.assertTrue(any(line.startswith("slicer: ") and "slicer was not found on PATH" in line
+                          for line in proc.stderr.splitlines()), proc.stderr)
+      self.assertNotIn("merge check needs attention", proc.stderr)
+      self.assertEqual(proc.stdout, "")
+      after = {p: p.read_bytes() for p in repo.root.rglob("*")
+               if p.is_file() and ".git" not in p.relative_to(repo.root).parts}
+      self.assertEqual(before, after)
 
   def test_SetupGit_Hook_NeedsNoProjectAndWritesNothing(self) -> None:
     with support.TempRepo(git=True) as repo, support.isolated_discovery(repo.root):

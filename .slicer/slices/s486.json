@@ -1,0 +1,39 @@
+{
+  "id": "s486",
+  "title": "`slicer show` on a slice filed from tool feedback prints only Why and empty section headings; warn at filing or at show time that Files, Failing tests, Implement and Check are empty",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The spec-check reported this as tool feedback (friction) on slicer in spec check of S664, project ork, item S664:\n\n`slicer show` on a slice filed from tool feedback prints only Why and empty section headings; warn at filing or at show time that Files, Failing tests, Implement and Check are empty\n\nEvidence: S664 has five empty sections and `ready: false` in the brief JSON, yet the filed record gives no hint of what to specify"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

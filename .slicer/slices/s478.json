@@ -1,0 +1,39 @@
+{
+  "id": "s478",
+  "title": "have `slicer show` or `slicer check` flag a slice whose Files, Failing tests, Implement and Check sections are all empty, so a filed tool-feedback stub is visibly unspecced before a wave",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The spec-check reported this as tool feedback (friction) on slicer in spec check of S570, project ork, item S570:\n\nhave `slicer show` or `slicer check` flag a slice whose Files, Failing tests, Implement and Check sections are all empty, so a filed tool-feedback stub is visibly unspecced before a wave\n\nEvidence: S570 `slicer show --json` returns Files, Failing tests, Implement, Check and Git as empty bodies with `\"ready\": false`"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

@@ -9,6 +9,8 @@ so a terminal-less run never loads curses. Each handler is attached to its subpa
 from __future__ import annotations
 
 import argparse
+import functools
+import json
 import sys
 from pathlib import Path
 
@@ -158,7 +160,7 @@ def cmd_stats(args: argparse.Namespace) -> int:
     ("status", payload["by_status"]),
     ("size", payload["by_size"]),
     ("tree", payload["by_tree"]),
-    ("pass", payload["by_pass"]),
+    ("target", payload["by_release_target"]),
   )
   done = payload["completion"]
   lines = [f"{payload['total']} items · {done['done']} done ({done['percent']}%)"]
@@ -175,21 +177,49 @@ def cmd_stats(args: argparse.Namespace) -> int:
   return OK
 
 
+def snapshot_roots(args: argparse.Namespace) -> list[str | None]:
+  """The roots `snapshot` reads, in the order given; `[None]` means the current
+  directory. `main` asks too, so the code-mismatch warning sees the same roots."""
+  roots = ([args.root] if args.root else []) + (args.snapshot_roots or [])
+  return roots or [None]
+
+
 def cmd_snapshot(args: argparse.Namespace) -> int:
   if not args.json:
     raise StateError("snapshot requires --json", code="usage")
   parts = args.parts.split(",")
+  choose = "; choose " + ",".join(snapshot.PARTS)
+  if "" in parts:
+    print("slicer: usage: empty snapshot part name in --parts " + repr(args.parts) + choose, file=sys.stderr)
+    return USAGE
   unknown = [name for name in parts if name not in snapshot.PARTS]
   if unknown:
-    print("slicer: usage: unknown snapshot part(s) " + ",".join(unknown)
-          + "; choose " + ",".join(snapshot.PARTS), file=sys.stderr)
+    print("slicer: usage: unknown snapshot part(s) " + ",".join(unknown) + choose, file=sys.stderr)
     return USAGE
-  roots = ([args.root] if args.root else []) + (args.snapshot_roots or [])
-  if not roots:
-    roots = [None]
+  repeated = [name for index, name in enumerate(parts) if name in parts[:index]]
+  if repeated:
+    print("slicer: usage: repeated snapshot part(s) " + ",".join(dict.fromkeys(repeated)) + choose,
+          file=sys.stderr)
+    return USAGE
+  held: dict[str, dict[str, str]] = {}
+  held_prints: dict[str, dict[str, str]] = {}
+  if args.since is not None:
+    source = "stdin" if args.since == "-" else args.since
+    try:
+      text = sys.stdin.read() if args.since == "-" else Path(args.since).read_text(encoding="utf-8")
+      reply = json.loads(text)
+    except (OSError, ValueError) as exc:  # a missing file, bad UTF-8 or bad JSON
+      print(f"slicer: usage: --since {source}: cannot read a snapshot reply: {exc}", file=sys.stderr)
+      return USAGE
+    if not isinstance(reply, dict) or not isinstance(reply.get("projects"), list):
+      print(f"slicer: usage: --since {source}: not a snapshot reply: no `projects` list",
+            file=sys.stderr)
+      return USAGE
+    held = snapshot.held_revisions(reply)
+    held_prints = snapshot.held_fingerprints(reply)
   projects = []
   exit_code = OK
-  for root in roots:
+  for root in snapshot_roots(args):
     start = (Path(root) if root else Path.cwd()).resolve()
     if args.recursive:
       found, unreadable = store.discover_all(start)
@@ -205,22 +235,28 @@ def cmd_snapshot(args: argparse.Namespace) -> int:
           raise failure
         if not path.is_dir():
           raise StateError(f"no project directory: {path}", code="no_project")
-        state = store.load(path)
+        project = store.discover(path)
+        state = functools.cache(lambda: store.load(project))  # not before a part needs it
 
-        def read(command):
-          sub = _built_parser().parse_args([command, "--json"])
-          sub._state = state
+        def read(*argv):
+          """What `slicer ARGV... --json` gives for this project, collected and not printed."""
+          sub = _built_parser().parse_args([*argv, "--json"])
+          sub.root = str(project)  # `relay-run` finds its ledger from this, not the cwd
+          if argv[0] != "relay-run":  # its handlers need no loaded state
+            sub._state = state()
           sub._collect = []
           sub.func(sub)
           return sub._collect[-1]
 
-        projects.append(snapshot.build(state, parts, read))
+        key = str(project.resolve())
+        projects.append(snapshot.build(project, state, parts, read, held.get(key),
+                                       held_prints.get(key)))
       except (SlicerError, OSError) as exc:
         code = exc.code if isinstance(exc, SlicerError) else "io"
         exit_code = max(exit_code, _exit_for(code))
         projects.append({"root": str(path), "revision": None, "parts": {},
                          "error": {"code": code, "message": str(exc), "command": "snapshot"}})
-  _dump_json(args, {"snapshot": 1, "slicer": __version__, "contract": ai.RELAY_CONTRACT,
+  _dump_json(args, {"snapshot": snapshot.SCHEMA, "slicer": __version__, "contract": ai.RELAY_CONTRACT,
                     "projects": projects})
   return exit_code
 

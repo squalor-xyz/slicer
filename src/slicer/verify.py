@@ -214,6 +214,7 @@ def offline(state: State) -> VerifyReport:
 
   report.findings.extend(_catalog_findings(index))
   report.findings.extend(_undeclared_pass_findings(state))
+  report.findings.extend(_wave_findings(state))
   return report
 
 
@@ -230,10 +231,33 @@ def _undeclared_pass_findings(state: State) -> list[Finding]:
     count = sum(1 for it in live if it.pass_key == pass_key)
     findings.append(Finding(
       "warn", "",
-      f"pass {pass_key} is not declared, and {count} item(s) not done or retired sit in it; "
-      f"the queue orders its items by score among other undeclared passes; declare it with "
-      f"`slicer prose add-pass {pass_key} --after <pass>`.",
+      f"release target {pass_key} is not declared, and {count} item(s) not done or retired sit in it; "
+      f"the queue orders its items by score among other undeclared release targets; declare it with "
+      f"`slicer prose add-pass {pass_key} --after <release target>`.",
     ))
+  return findings
+
+
+def _wave_findings(state: State) -> list[Finding]:
+  """A warn for an item planned in an earlier wave than a dependency it waits on in the
+  same release target, and for a wave on an item with no release target, which nothing groups by."""
+  findings = [
+    Finding(
+      "warn", row["id"],
+      f"planned in wave {row['wave']} but depends on {row['depends_on']}, planned in wave "
+      f"{row['depends_wave']} of the same release target; `plan-parallel` lists it under wave_conflicts. Move one of them "
+      f"with `slicer set <id> --wave N`.",
+    )
+    for row in graph.wave_conflicts(state.index, state.config)
+  ]
+  finished = state.config.finished_statuses()
+  for item in state.index.items:
+    if item.wave is not None and not item.pass_key and item.status not in finished:
+      findings.append(Finding(
+        "warn", item.id,
+        f"has wave {item.wave} but no release target, so no listing groups it by wave; "
+        f"set one with `slicer set {item.id} --release-target <key>`.",
+      ))
   return findings
 
 
@@ -299,10 +323,11 @@ def against_git(state: State) -> VerifyReport:
   # Clone setup, not history: independent of git_check. Warn once here rather than
   # let an unconfigured merge driver write conflict markers on the next merge: the
   # render one for render/, the index one for a next_id-only conflict in index.json,
-  # and the relay-roles one for a same-id conflict in relay-roles.json.
+  # the relay-roles one for a same-id conflict in relay-roles.json, and the slice one
+  # for edits to different sections of one slice file.
   # Only when this checkout has sibling worktrees -- the parallel workflow the drivers
   # serve -- so a solo, single-worktree clone stays quiet. `render_driver_check` off
-  # silences all three.
+  # silences all four.
   if cfg.render_driver_check and vcs.is_repo(state.root) and vcs.sibling_worktrees(state.root):
     if not vcs.render_driver_configured(state.root):
       report.findings.append(Finding(
@@ -324,6 +349,13 @@ def against_git(state: State) -> VerifyReport:
         "relay-roles merge driver not configured in this clone; run `slicer setup-git` so "
         "merges keep both sides' rows and rules with fresh ids instead of writing conflict "
         "markers into relay-roles.json",
+      ))
+    if not vcs.slice_driver_configured(state.root):
+      report.findings.append(Finding(
+        "warn", "",
+        "slice merge driver not configured in this clone; run `slicer setup-git` so "
+        "edits to different sections of one slice merge instead of conflicting in "
+        ".slicer/slices/",
       ))
   if not cfg.git_check:
     return report

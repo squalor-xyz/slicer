@@ -1,0 +1,39 @@
+{
+  "id": "s491",
+  "title": "the spec's helper signature for filesScopeHarnessWith could not compile as written; a spec check for signatures that name test-local paths would catch it",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261130-013813-83c4e103, project ork, item S696:\n\nthe spec's helper signature for filesScopeHarnessWith could not compile as written; a spec check for signatures that name test-local paths would catch it\n\nEvidence: extra []clitest.Route has no access to P and W, which exist only inside routesFor"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

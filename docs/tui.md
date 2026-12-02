@@ -5,9 +5,9 @@
 In the TUI, the queue opens in the same ranked order as `slicer list`: eligible
 started items, then eligible open items, then the other visible rows, with parked
 items last. Within each group, declared
-pass order precedes effective score, with stored queue-order ties. Empty passes
-merge by score; named undeclared passes follow declared passes. Ascending reverses
-readiness groups, pass direction, and score direction, keeping queue-order ties.
+release-target order precedes the planned wave (numbered waves first, items with no wave last), then effective score, with stored queue-order ties. Items with no release target
+merge by score; named undeclared release targets follow declared ones and merge by score among themselves, ignoring waves. Ascending reverses
+readiness groups, release-target and wave direction, and score direction, keeping queue-order ties.
 Done and retired stay hidden until
 you clear the filter or ask for them. `o` sorts that view by ranked order, ID, title, status, size,
 importance, urgency, effective score, or effort, ascending or descending. The
@@ -19,7 +19,7 @@ search is active.
 
 `tab` moves between the queue and the detail pane, `e` opens `$EDITOR` on
 whatever is selected there — an item field (title, size, trees, findings, depends, importance,
-urgency, effort, short title, pass, flags), a slice's lead, a slice section, its scope boundary, a note (edit it, or empty to retract it: a prompt asks for the reason, and the note stays on the record marked retracted; the
+urgency, effort, short title, release target, wave, flags), a slice's lead, a slice section, its scope boundary, a note (edit it, or empty to retract it: a prompt asks for the reason, and the note stays on the record marked retracted; the
 `+ add a note` line adds one; an edit that changes the text clears its verification), or a prose block — `s` starts the selected item and `a` adds a
 new one. Press `w` for the guided roadmap wizard; an empty roadmap offers it once
 when the TUI starts.
@@ -87,7 +87,7 @@ The TUI initially hides the project's configured done status. View controls:
 | Key | Action |
 |---|---|
 | `/` | Search IDs, full titles, and short titles as you type; Enter accepts, Esc cancels |
-| `f` | Filter by status, tree, pass, importance, and urgency. Opening it shows the current view's statuses checked; applying it drops the view name and keeps the checks |
+| `f` | Filter by status, tree, release target, wave, importance, and urgency. Opening it shows the current view's statuses checked; applying it drops the view name and keeps the checks |
 | `v` | Cycle the status preset: unfinished, then in-work, then review, then the initial unfinished set. Search and the other filters stay. The status line shows `view=in-work` or `view=review`. A disabled role is skipped. If neither role is configured, `v` does nothing and says so. `J` and `K` stay disabled while a preset is active |
 | `c` | Clear search and all filters, including the default hide-done filter and any view preset |
 | `g` | Jump to an ID; hidden targets are revealed by clearing search and filters |
@@ -106,7 +106,7 @@ The TUI initially hides the project's configured done status. View controls:
 | `?` | Open help; arrows or `j/k` scroll, `?` or Esc closes |
 
 In the filter panel, arrows or `j/k` navigate, Space toggles choices, Enter applies,
-and Esc cancels. Each group offers Any; tree and pass also offer `(none)`. Multiple
+and Esc cancels. Each group offers Any; tree, release target and wave also offer `(none)`. Multiple
 choices within a group match any selected value; different groups must all match.
 Importance and urgency use the item's assigned values (1–3), not inherited priority.
 Search is case-insensitive literal text and combines with the filters.
@@ -115,7 +115,10 @@ The status line shows matching/total item counts, the project's done percentage 
 figure `slicer stats` prints) and active restrictions. It adds `render stale` when
 `.slicer/render/` differs from what `r` would write. The check runs when the TUI opens
 and after each action that can write state, not on navigation; `r` clears the flag. A
-render that cannot be planned or read also shows as stale. Roadmap
+render that cannot be planned or read also shows as stale. A save or key write that finds
+`render/` stale or conflicted regenerates it first, as every CLI write does, and its
+message ends `regenerated stale render files before this write: ROADMAP.md`; nothing is
+regenerated during a Git merge, where writes are refused. Roadmap
 prose stays accessible below the items and is excluded from those counts. Filters
 last only for this session. `J/K` reorder down/up, `T` moves to the top and `M` moves to
 a numbered position; reordering requires clearing all restrictions with `c`. Filtering
@@ -158,9 +161,10 @@ or retired is left out of the request, as if unmarked. Its `[x]` stays, and reop
 the item brings it back into requests. Marks on parked items and on items in review
 stay in the request. When every mark is done or retired, `Q` uses the selected item;
 a selected item that is done or retired is left out the same way, and when nothing is
-left to request the key says so and opens no request. Every id left out is named in
-the message with its status, for example `left out: S03 (done)`, or
-`nothing to request; left out: S02 (done)`. Every item must have a slice; otherwise
+left to request the key says so and opens no request. Ids left out are named in
+the message with their status, for example `left out: S03 (done)`, or
+`nothing to request; left out: S02 (done)`. The first three are named, in queue order,
+then `, and N more` (`left out: S01 (done), S02 (done), S03 (done), and 6 more`). Every item must have a slice; otherwise
 the message names the items to promote first (`n`). A role matrix is required,
 just as for `R`.
 

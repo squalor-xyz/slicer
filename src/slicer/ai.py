@@ -8,6 +8,7 @@ import textwrap
 from collections.abc import Mapping
 from pathlib import Path
 
+from slicer import vocab
 from slicer.relayrun import OUTCOMES, QUESTION_VALUE_RULE
 
 
@@ -255,7 +256,7 @@ def handoff_policy_text(kind: str) -> str:
 # `ai relay-orchestrator` and carried in their `--json`. Bump it when a rule an outer
 # session, orchestrator or role follows changes (order, gate, tracking order, waiting,
 # report shape), not for a rewording. Record each version's change in RELAY_CHANGES.
-RELAY_CONTRACT = 11
+RELAY_CONTRACT = 13
 
 RELAY_CHANGES = (
   (5, "Setup resolves the role lineup, orchestrator included, with "
@@ -309,6 +310,19 @@ RELAY_CHANGES = (
    "`roles` carries the gate with ledger role `gate`. The orchestrator always runs as a general-purpose "
    "agent briefed with `slicer ai relay-orchestrator`, never an agent type, and an unmatched orchestrator "
    "means the outer session orchestrates."),
+  (12, "Every role, the read-only ones included, may end its report with up to 3 tool feedback lines "
+   "about slicer or another tool (kind `friction`, `feature` or `deterministic-check`), and the "
+   "orchestrator carries them into the run report. The run report gains a `tool feedback` line per "
+   "entry before `role_steps` (`tool feedback: none` when empty, at most 3, counted toward the line "
+   "limit, `evidence` last), and `--json` gains a `tool_feedback` key after `conformance`. Tool "
+   "feedback is advisory: it is not a finding, is never gated and is never acted on in the slice."),
+  (13, "The contract says who runs the closing note and the finish step: an orchestrator that is a "
+   "program may run them itself, after `VERDICT: PASS` and in the same order, taking the note text "
+   "from the `Outcome:` line of the implementer's report and recording itself as the actor with "
+   "`--owner`. The implementer then writes `Outcome:` (one line) in its report and runs neither "
+   "command; the implementer still runs them when the orchestrator is an agent. Conformance gains "
+   "the obligation `finish_runner` after `finish_after_pass`, and Order's step 3 and the "
+   "implementer's role say the same."),
 )
 
 
@@ -504,16 +518,33 @@ The implementer runs `slicer start ID --render --strict`, red tests and
    implementation."""),
   (2, """\
 Review; on a slice the project marks as UI, the UI pass runs in parallel with the
-   reviewer. Then accepted findings back to the implementer for each fix round,
-   then the architect, when the owner chose one, then the gate, which still decides."""),
+   reviewer. Then accepted findings back to the implementer for each fix round (a small
+   fix round is checked and gated in one pass; see Rules), then the architect, when
+   the owner chose one, then the gate, which still decides."""),
   (3, """\
-Only after `VERDICT: PASS`, the implementer runs the closing note and finish step:
+Only after `VERDICT: PASS`, the implementer runs the closing note and finish step (a
+   program orchestrator may run them itself, as Conformance says):
    {finish_step}"""),
   (4, """\
 After the finish step, commit on the slice branch only when your brief allows it."""),
 )
 
 RELAY_REPORT_MAX_LINES = 30
+
+# Tool feedback (s453): an optional note any role may add about slicer, ork or another tool.
+# It is advisory and never gated. The kinds, the entry limit and the field order are data, so
+# the run report line, the `RELAY_BRIEF` paragraph, the `## Run report` prose and the
+# `tool_feedback` key of `--json` are all rendered from them and cannot drift.
+RELAY_TOOL_FEEDBACK_KINDS = ("friction", "feature", "deterministic-check")
+RELAY_TOOL_FEEDBACK_MAX = 3
+RELAY_TOOL_FEEDBACK_FIELDS = ("tool", "kind", "proposal", "evidence")
+
+
+def _tool_feedback_kinds_text() -> str:
+  """The kinds as prose: `a`, `b` or `c`."""
+  *head, last = (f"`{kind}`" for kind in RELAY_TOOL_FEEDBACK_KINDS)
+  return ", ".join(head) + f" or {last}"
+
 
 RELAY_REPORT_LINES = (
   ('contract', """\
@@ -534,6 +565,8 @@ deviations accepted: LIST OR none"""),
 later notes: LIST OR none"""),
   ('owner_needed', """\
 owner needed: N. TITLE | options: LABEL:SUMMARY; LABEL:SUMMARY | recommend: LABEL | blocker (optional) | key: AREA.TOPIC (optional) | reasoning: TEXT"""),
+  ('tool_feedback', "tool feedback: N. ROLE | tool: slicer|ork|NAME | kind: "
+   + "|".join(RELAY_TOOL_FEEDBACK_KINDS) + " | proposal: TEXT | evidence: TEXT"),
   ('role_steps', """\
 role steps: STEP IDS"""),
   ('nothing_left_running', """\
@@ -652,6 +685,12 @@ Record each role's round in the run ledger with `relay-run step`: a new step for
     ('finish_after_pass', """\
 Run the closing note and the finish step only after `{pass_verdict}`. A fix round that
   follows runs them again only after its own PASS."""),
+    ('finish_runner', """\
+An orchestrator that is a program may run the closing note and the finish step itself,
+  after `{pass_verdict}`, in the worktree: it takes the note text from the `Outcome:`
+  line of the implementer's last report and records itself as the actor with `--owner`.
+  The implementer then runs neither. An orchestrator that is an agent leaves both steps
+  to the implementer."""),
     ('run_report', """\
 Return one run report, in the line order of Run report and within its line limit. Send
   it once, never an interim run report. Its first line is the contract marker and its
@@ -727,6 +766,11 @@ def relay_contract(finish: str = "done", *, orchestrator: bool = False, session:
   payload["gate"] = {"criteria": list(RELAY_GATE_CRITERIA), "verdicts": list(RELAY_GATE_VERDICTS)}
   payload["finding_kinds"] = [{"kind": kind, "text": flat(text)} for kind, text in RELAY_FINDING_KINDS]
   payload["conformance"] = [{"key": key, "text": flat(text)} for key, text in RELAY_CONFORMANCE]
+  payload["tool_feedback"] = {
+    "max_entries": RELAY_TOOL_FEEDBACK_MAX,
+    "kinds": list(RELAY_TOOL_FEEDBACK_KINDS),
+    "fields": list(RELAY_TOOL_FEEDBACK_FIELDS),
+  }
   if session:
     payload["session"] = True
   return payload
@@ -748,8 +792,10 @@ Order says, and writes no product code."""),
   ('implementer', 'implementer', """\
 The implementer owns one slice. It runs `slicer start ID --render --strict`,
 writes the failing tests and watches them go red, implements, mutation-checks
-each new test, and closes the slice. Line numbers a slice cites may have moved since
-its spec was written; at start the implementer re-anchors them against the code in
+each new test, and closes the slice: the closing note and the finish step. With a
+program orchestrator that runs them itself, the implementer writes `Outcome:` (one
+line) in its report and runs neither command. Line numbers a slice cites may have moved
+since its spec was written; at start the implementer re-anchors them against the code in
 the worktree."""),
   ('reviewer', 'reviewer', """\
 The reviewer is read-only. It reviews correctness, test strength and direction
@@ -764,8 +810,8 @@ triaged suggestions, each tagged with a finding kind, and, where the project can
 render, the changed views. The gate still decides."""),
   ('gate', 'gate', """\
 The gate is read-only and decides. It checks the diff under review against the criteria
-in Gate, gives its verdict as the first line of its report, and sends a FAIL back to the
-implementer."""),
+in Gate and gives its verdict as the first line of its report; Gate says what a FAIL
+does."""),
   ('spec_check', 'spec-check', """\
 The spec check is optional, read-only and edits nothing. It runs before any worktree
 exists, on a batch of slices the owner picks. For each slice it returns `ready` or
@@ -971,6 +1017,25 @@ Findings: every reviewer, UI pass and gate finding is tagged with one kind.
   "{kinds}", "\n".join(f"- `{kind}`: {text}" for kind, text in RELAY_FINDING_KINDS)
 )
 
+def _fill(text: str) -> str:
+  """Wrap a computed sentence at 88 columns, with no space inside a backticked span broken."""
+  masked = re.sub(r"`[^`]*`", lambda m: m.group(0).replace(" ", "\x00"), text)
+  wrapped = textwrap.fill(masked, width=88, break_long_words=False, break_on_hyphens=False)
+  return wrapped.replace("\x00", " ")
+
+
+# The Every brief paragraph on tool feedback. It says what the feedback may hold and that it is
+# advisory; the line's shape is the run report's, so it is not restated here.
+RELAY_TOOL_FEEDBACK_BRIEF = _fill(
+  f"Every role, the read-only ones included, may end its report with up to "
+  f"{RELAY_TOOL_FEEDBACK_MAX} tool feedback lines in the run report's shape, about slicer "
+  f"or another tool: {_tool_feedback_kinds_text()}. The orchestrator carries them into its "
+  f"run report, each prefixed with the role, at most {RELAY_TOOL_FEEDBACK_MAX} in all. Tool "
+  "feedback is advisory: it is not a finding, the gate never decides on it, and no role "
+  "changes code, files an item or runs `slicer feedback` in the slice because of it. Put no "
+  "secret in `evidence`."
+)
+
 RELAY_BRIEF = """\
 ## Every brief
 
@@ -1001,7 +1066,10 @@ each review, fix rounds included, the implementer checks its own diff for concur
 and handle lifetime (locks, files and processes it opens are released on every path),
 for docs that describe the changed behaviour updated in the same diff, and for a test
 that fails when the new wiring is removed (a mutation that disconnects the call site),
-and fixes what it finds. The spec-check brief says the agent is read-only, edits
+and fixes what it finds. When a program orchestrator runs the closing note and the
+finish step itself, the implementer brief says the implementer writes `Outcome:` (one
+line) in its report and runs neither command.
+The spec-check brief says the agent is read-only, edits
 nothing and makes no git writes, and asks for `ready` or `owner needed` lines for each
 slice. A part brief names the part's own files and the files it must not touch. A
 Check line marked `[AFTER LAND]` needs something main does not have yet, such as
@@ -1011,6 +1079,8 @@ not wait for it, and the orchestrator names it on the deviations line as
 step 6, after main is merged in; a failure goes back as a fix round. With end point
 `finish` or `commit`, it goes in the report's later notes instead.
 
+{tool_feedback}
+
 Start each agent with the model and reasoning effort its role row names, set
 explicitly rather than inherited from the session. Launch it by its row's agent: on
 the orchestrator's own harness as a native subagent, on another harness as a headless
@@ -1018,20 +1088,13 @@ session in the slice worktree with the same brief. Give each agent a short label
 `ID role`, for example `s279 implementer` or `s279 gate`, and pass the same label
 as the `--task` line of `relay-run step`.
 
-"""
+""".replace("{tool_feedback}", RELAY_TOOL_FEEDBACK_BRIEF)
 
 
 RELAY_CONFORMANCE_SECTION = (
   "## Conformance\n\n" + RELAY_CONFORMANCE_INTRO + "\n\n"
   + "\n".join(f"- {text}" for _key, text in RELAY_CONFORMANCE) + "\n\n"
 )
-
-
-def _fill(text: str) -> str:
-  """Wrap a computed sentence at 88 columns, with no space inside a backticked span broken."""
-  masked = re.sub(r"`[^`]*`", lambda m: m.group(0).replace(" ", "\x00"), text)
-  wrapped = textwrap.fill(masked, width=88, break_long_words=False, break_on_hyphens=False)
-  return wrapped.replace("\x00", " ")
 
 
 def relay_shared_sections(required_note_kind: str = "") -> str:
@@ -1049,7 +1112,7 @@ def relay_shared_sections(required_note_kind: str = "") -> str:
     )
     + "\n\n"
     + RELAY_FALLBACK + "\n\n"
-    + handoff_policy_text(required_note_kind)
+    + (_fill(handoff_policy_text(required_note_kind)) + "\n\n" if required_note_kind else "")
     + RELAY_CONFORMANCE_SECTION
   )
 
@@ -1371,7 +1434,11 @@ questions from 1 and give each 2 to 4 options.
 `reasoning` is the last field and takes the rest of the line. With no question, the line
 is `owner needed: none`. A role switched after a vendor limit or an error exit goes on
 the deviations line as `role switched: ROLE FROM to TO (REASON)`, so the report names it
-without a line of its own. Write the last line only after you check that nothing you
+without a line of its own.
+
+{tool_feedback_rule}
+
+Write the last line only after you check that nothing you
 started still runs.
 """
 
@@ -1417,6 +1484,13 @@ def orchestrator_text(
     report="\n".join(line["template"] for line in relay_contract(finish)["report"]["lines"]),
     question_rule=textwrap.fill(
       QUESTION_VALUE_RULE, width=88, break_long_words=False, break_on_hyphens=False,
+    ),
+    tool_feedback_rule=_fill(
+      "Each tool feedback entry is one line and counts toward the line limit. Number the "
+      f"entries from 1, start each with the role it came from, and carry at most "
+      f"{RELAY_TOOL_FEEDBACK_MAX} in all: drop the rest. Use no `|` in any value but "
+      "`evidence`. `evidence` is the last field and takes the rest of the line. With no "
+      "entry, the line is `tool feedback: none`."
     ),
     shared_sections=relay_shared_sections(required_note_kind),
   )
@@ -1489,7 +1563,7 @@ slices using the slicer CLI.
 """
 
 PROMPTS = {"build-roadmap": BUILD_ROADMAP, "getting-started": GETTING_STARTED}
-PROMPT_NAMES = ("build-roadmap", "getting-started")
+PROMPT_NAMES = vocab.PROMPT_NAMES
 
 
 def prompt_text(name: str) -> str:
@@ -1538,6 +1612,12 @@ headings. For a row with no spec, use
 dependencies with repeated `--depends-on ID`. To give an existing row its spec, use
 `slicer promote ID --stdin --render --json` with a one-item outline for its lead and
 sections.
+Name an item's release target, the release it is aimed at, with `--release-target KEY`
+(`--pass` is its deprecated name) and plan its stage inside the release target with
+`--wave N`, an integer from 1.
+A planned wave is the owner's label; `slicer plan-parallel` computes parallel sets from
+dependencies and Files paths, and reports an item planned in an earlier wave than a
+dependency in the same release target under `wave_conflicts`.
 Flag an open owner decision with `slicer set ID --add-flag needs-owner` instead of
 only writing prose. Configured `hold_flags` keep it out of `next` and list it under
 `held`; `status` and `list --held` show the waiting work. Record the owner's answer

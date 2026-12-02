@@ -19,11 +19,11 @@ from pathlib import Path
 from typing import Callable, Iterator, Mapping, Sequence
 
 from slicer import (
-  ai, feedback, graph, ids, jsonio, outline, prose, refs, relayrun, render, roles, store, templates,
-  vcs, verify,
+  ai, changelog, feedback, graph, ids, jsonio, outline, prose, refs, relayrun, render, roles,
+  store, templates, vcs, verify,
 )
 from slicer.config import CONFIG_NAME, Config
-from slicer.errors import ConfigError, RenderError, StateError
+from slicer.errors import ChangelogError, ConfigError, RenderError, StateError
 from slicer.model import (
   CATALOG_ACTIVE, CATALOG_RETIRED, CatalogRecord, Index, Item, LogEntry, NoteRecord,
   PassInfo, Readiness, Section, Slice, canonical_kind, effort_rank, extract_boundary,
@@ -70,6 +70,16 @@ index.json merge=slicer-index
 #   git config merge.slicer-relay-roles.name "keep both sides' relay roles rows and rules with fresh ids"
 #   git config merge.slicer-relay-roles.driver "slicer merge-relay-roles %O %A %B"
 relay-roles.json merge=slicer-relay-roles
+
+# A slice's JSON is merged by the slicer-slice driver, which matches sections by heading
+# and occurrence and object fields by name, and keeps the union of both sides' notes:
+# edits to different sections merge, and only a value both sides changed differently is
+# refused, with the file left as it was. Open slices sit in slices/, finished and retired
+# ones one folder down. Also defined once per clone:
+#   git config merge.slicer-slice.name "merge slice sections by heading and notes by text"
+#   git config merge.slicer-slice.driver "slicer merge-slice %O %A %B"
+slices/*.json merge=slicer-slice
+slices/*/*.json merge=slicer-slice
 """
 
 
@@ -199,6 +209,26 @@ def _clean(value: object) -> object:
   (and the like) clears to `[]` rather than storing a phantom `['']`."""
   if isinstance(value, list):
     return [v for v in value if str(v).strip()]
+  return value
+
+
+def valid_wave(value: object) -> int | None:
+  """A wave as stored: an integer >= 1, or None for none.
+
+  The CLI and the TUI hand over text, an outline hands over an integer. Empty
+  text clears the wave, as `--effort` has `--no-effort`; anything else that is
+  not a whole number >= 1 is a usage error, raised before any state changes.
+  """
+  if value is None:
+    return None
+  if isinstance(value, str):
+    text = value.strip()
+    if not text:
+      return None
+    if text.isascii() and text.isdigit():
+      value = int(text)
+  if isinstance(value, bool) or not isinstance(value, int) or value < 1:
+    raise StateError(f"wave must be an integer >= 1, not {value!r}; '' clears it", code="usage")
   return value
 
 
@@ -367,6 +397,7 @@ def add(
   if existing is not None:
     return existing
   _reject_bad_text(title=title, **fields)
+  wave = valid_wave(fields.get("wave"))
   discovered_from = fields.get("discovered_from") or ""
   if discovered_from:
     state.index.require(discovered_from)
@@ -393,6 +424,7 @@ def add(
     discovered_from=discovered_from,
     parent=parent,
     pass_key=str(pass_key),
+    wave=wave,
     depends_on=_clean(list(fields.get("depends_on") or [])),
     importance=_valid_score("importance", fields["importance"]) if fields.get("importance") is not None else 2,
     urgency=_valid_score("urgency", fields["urgency"]) if fields.get("urgency") is not None else 2,
@@ -742,6 +774,7 @@ _SOURCE_FIELD_DEFAULTS = {
   "trees": [],
   "findings": "",
   "pass_key": "",
+  "wave": None,
   "group": "",
   "status": "",
   "depends": [],
@@ -761,7 +794,8 @@ _SOURCE_FIELD_COMMANDS = {
   "size": "set --size",
   "trees": "set --tree",
   "findings": "set --findings",
-  "pass_key": "set --pass",
+  "pass_key": "set --release-target",
+  "wave": "set --wave",
   "group": "set --group",
   "status": "set --status",
   "depends": "set --depends-on",
@@ -1040,6 +1074,300 @@ def config_set(state: State, key: str, value: str | None, *, unset: bool = False
   return ConfigChange(key, previous, now, True)
 
 
+# ---- changelog entries -----------------------------------------------------
+#
+# These write files outside `.slicer/` (the entry files and the changelog), so they use
+# `jsonio.write_text`, which replaces a file atomically, and keep no history. `main` holds the
+# project lock around every `changelog` subcommand.
+
+
+@dataclass
+class ChangelogAdded:
+  id: str
+  path: str
+  category: str
+  replaced: bool
+
+
+@dataclass
+class ChangelogRun:
+  """What `changelog assemble` or `import` did, or with `dry_run` would do."""
+
+  changelog: str
+  dry_run: bool
+  entries: list[tuple[str, str]]  # (entry file, category), in the order the command acts
+  text: str  # the changelog's text after the change
+
+
+def _changelog_config(state: State) -> Config:
+  cfg = state.config
+  if not cfg.changelog_path:
+    raise StateError(
+      "the changelog entries are off for this project; set changelog_path to turn them on, "
+      "for example `slicer config changelog_path CHANGELOG.md`",
+      code="changelog_off",
+    )
+  return cfg
+
+
+def _entry_rel(cfg: Config, name: str) -> str:
+  """An entry file as a project-relative path with forward slashes."""
+  folder = cfg.changelog_entries_dir.replace("\\", "/").strip("/")
+  return f"{folder}/{name}{changelog.ENTRY_SUFFIX}"
+
+
+def _entries_dir(state: State) -> Path:
+  return state.root / state.config.changelog_entries_dir
+
+
+def _entry_path(state: State, name: str) -> Path:
+  return state.root / _entry_rel(state.config, name)
+
+
+def changelog_add(
+  state: State, item_id: str, *, category: str | None, text: str, replace: bool = False,
+) -> ChangelogAdded:
+  """Write one item's changelog entry. Every refusal comes before the write.
+
+  The text is parsed back the way `check` reads the file, so a layout `check` would call
+  malformed is never written. An entry that exists is kept unless `replace`; a file for the
+  same id in another case is never replaced, because the two would collide on merge.
+  """
+  cfg = _changelog_config(state)
+  state.index.require(item_id)
+  categories = cfg.changelog_categories
+  if categories and category not in categories:
+    shown = "none" if category is None else repr(category)
+    raise StateError(
+      f"changelog category must be one of {', '.join(categories)}, not {shown}; "
+      "pass --category", code="changelog_category",
+    )
+  if not categories and category is not None:
+    raise StateError(
+      "this project configures no changelog_categories, so an entry has no category; "
+      "leave --category out", code="changelog_category",
+    )
+  body = text.replace("\r\n", "\n").strip()
+  rel = _entry_rel(cfg, item_id)
+  content = changelog.format_entry(category or "", body)
+  changelog.parse_entry(item_id, content, categories, where=rel)
+  path = _entry_path(state, item_id)
+  folder = _entries_dir(state)
+  if folder.is_dir():
+    for other in sorted(folder.glob(f"*{changelog.ENTRY_SUFFIX}")):
+      if other.stem != item_id and other.stem.casefold() == item_id.casefold():
+        raise StateError(
+          f"{_entry_rel(cfg, other.stem)} is already the entry for this item in another case; "
+          "keep one file", code="changelog_entry_exists",
+        )
+  replaced = path.is_file()
+  if replaced and not replace:
+    raise StateError(
+      f"{rel} already exists; pass --replace to overwrite it", code="changelog_entry_exists",
+    )
+  jsonio.write_text(path, content)
+  return ChangelogAdded(item_id, rel, category or "", replaced)
+
+
+def _scan_entries(state: State) -> tuple[list[tuple[Path, changelog.Entry]], list[str]]:
+  """Every entry file, and every problem with the folder, as `FILE:LINE: message`.
+
+  A file is a problem when it is not named for an item (or `entry-NNN`), when two files
+  name one item in different case, and when its text does not parse. Only `*.md` files that
+  do not start with a dot are entries; anything else in the folder is left alone.
+  """
+  cfg = state.config
+  folder = _entries_dir(state)
+  if not folder.is_dir():
+    return [], []
+  files = sorted(
+    p for p in folder.glob(f"*{changelog.ENTRY_SUFFIX}")
+    if p.is_file() and not p.name.startswith(".")
+  )
+  known = {item.id for item in state.index.items}
+  problems: list[str] = []
+  by_fold: dict[str, list[Path]] = {}
+  for path in files:
+    by_fold.setdefault(path.stem.casefold(), []).append(path)
+  doubled: set[Path] = set()
+  for group in by_fold.values():
+    if len(group) > 1:
+      doubled.update(group)
+      problems.append(
+        f"{' and '.join(_entry_rel(cfg, p.stem) for p in group)} are two entries for one item "
+        "(ids that differ only in case); keep one"
+      )
+  found: list[tuple[Path, changelog.Entry]] = []
+  for path in files:
+    if path in doubled:
+      continue
+    name, rel = path.stem, _entry_rel(cfg, path.stem)
+    named = name in known or changelog.is_imported_name(name)
+    if not named:
+      problems.append(
+        f"{rel}: names no item; an entry file is named for its item id, or `entry-NNN` when "
+        "`slicer changelog import` made it"
+      )
+    try:
+      entry = changelog.parse_entry(
+        name, path.read_text(encoding="utf-8"), cfg.changelog_categories, where=rel,
+      )
+    except UnicodeDecodeError as exc:
+      problems.append(f"{rel}: not valid UTF-8: {exc}")
+    except ChangelogError as exc:
+      problems.append(str(exc))
+    else:
+      if named:
+        found.append((path, entry))
+  return found, problems
+
+
+def changelog_problems(state: State) -> list[str]:
+  """What `check` reports about the entry files; nothing while the feature is off."""
+  if not state.config.changelog_path:
+    return []
+  return _scan_entries(state)[1]
+
+
+def changelog_missing_entries(state: State, item_ids: list[str]) -> list[str]:
+  """Stderr lines for items with no entry file, when `changelog_require_entry` is on."""
+  cfg = state.config
+  if not (cfg.changelog_path and cfg.changelog_require_entry):
+    return []
+  lines: list[str] = []
+  for item_id in item_ids:
+    if _entry_path(state, item_id).is_file():
+      continue
+    category = " --category NAME" if cfg.changelog_categories else ""
+    lines.append(
+      f"slicer: {item_id} has no changelog entry {_entry_rel(cfg, item_id)}; write it with "
+      f"`slicer changelog add {item_id}{category} --text TEXT`"
+    )
+  return lines
+
+
+def _read_changelog(state: State) -> tuple[Path, str]:
+  cfg = state.config
+  path = state.root / cfg.changelog_path
+  try:
+    return path, path.read_bytes().decode("utf-8")
+  except FileNotFoundError:
+    raise StateError(
+      f"{cfg.changelog_path}: not found; changelog_path names the file the entries go into",
+      code="changelog_missing",
+    ) from None
+  except UnicodeDecodeError as exc:
+    raise StateError(f"{cfg.changelog_path}: not valid UTF-8: {exc}", code="io") from None
+
+
+def _unreleased(state: State, text: str) -> tuple[str, int]:
+  cfg = state.config
+  located = changelog.unreleased_body(text, cfg.changelog_unreleased_heading)
+  if located is None:
+    raise StateError(
+      f"{cfg.changelog_path}: no line is exactly {cfg.changelog_unreleased_heading!r}; add it "
+      "where the unreleased changes go, or set changelog_unreleased_heading",
+      code="changelog_no_heading",
+    )
+  return located
+
+
+def changelog_assemble(state: State, *, dry_run: bool = False) -> ChangelogRun:
+  """Write every entry file into the Unreleased section in one layout, then delete the files.
+
+  Refuses, before writing anything, a changelog with no Unreleased heading, an entry file
+  that is a problem, and an Unreleased section that already holds text (`import` first). The
+  changelog is replaced before the files go, so a failure part way leaves entries to assemble
+  again, never lost.
+  """
+  cfg = _changelog_config(state)
+  path, text = _read_changelog(state)
+  body, _ = _unreleased(state, text)
+  found, problems = _scan_entries(state)
+  if problems:
+    raise StateError("; ".join(problems) + ". Nothing was changed.", code="changelog_entry")
+  entries = [entry for _, entry in found]
+  if not entries:
+    return ChangelogRun(cfg.changelog_path, dry_run, [], text)
+  if body.strip():
+    raise StateError(
+      f"{cfg.changelog_path}: the Unreleased section already holds text; run "
+      "`slicer changelog import` to turn it into entry files first. Nothing was changed.",
+      code="changelog_unreleased_not_empty",
+    )
+  item_ids = {item.id for item in state.index.items}
+  ordered = changelog.ordered(entries, cfg.changelog_categories, item_ids)
+  new_text = changelog.replace_unreleased(
+    text, cfg.changelog_unreleased_heading,
+    changelog.format_unreleased(entries, cfg.changelog_categories, item_ids),
+  )
+  listed = [(_entry_rel(cfg, e.name), e.category) for e in ordered]
+  if not dry_run:
+    jsonio.write_text(path, new_text)
+    for file, _entry in found:
+      file.unlink()
+  return ChangelogRun(cfg.changelog_path, dry_run, listed, new_text)
+
+
+def changelog_import(state: State, *, dry_run: bool = False) -> ChangelogRun:
+  """Split the Unreleased section into one entry file per bullet, and leave the section empty.
+
+  A bullet that ends with the id of an item, in parentheses, is named for it, once; every
+  other bullet is `entry-NNN` in body order. Every problem (a bullet outside a configured
+  category, prose, an entry file that already exists) is collected and refuses the whole
+  import before anything is written. A write that fails removes the files it made.
+  """
+  cfg = _changelog_config(state)
+  path, text = _read_changelog(state)
+  body, first_line = _unreleased(state, text)
+  entries, found = changelog.split_unreleased(body, cfg.changelog_categories, first_line=first_line)
+  problems = [f"{cfg.changelog_path}:{line}" for line in found]
+  folder = _entries_dir(state)
+  taken = (
+    {p.stem.casefold() for p in folder.glob(f"*{changelog.ENTRY_SUFFIX}")}
+    if folder.is_dir() else set()
+  )
+  canonical = {item.id.casefold(): item.id for item in state.index.items}
+  used: set[str] = set()  # every stem chosen in this run, folded: no two bullets share a file
+  number = 0
+  planned: list[tuple[str, changelog.Entry]] = []
+  for entry in entries:
+    name = canonical.get(entry.name.casefold(), "") if entry.name else ""
+    if name and name.casefold() in used:
+      name = ""
+    if name:
+      if name.casefold() in taken:
+        problems.append(f"{_entry_rel(cfg, name)} already exists; import would overwrite it")
+    else:
+      # An `entry-NNN` that is an item id belongs to that item, so it is never a fallback.
+      while True:
+        number += 1
+        name = f"entry-{number:03d}"
+        if name.casefold() not in taken | used | canonical.keys():
+          break
+    used.add(name.casefold())
+    planned.append((name, entry))
+  if problems:
+    raise StateError("; ".join(problems) + ". Nothing was written.", code="changelog_import")
+  new_text = changelog.replace_unreleased(text, cfg.changelog_unreleased_heading, "")
+  listed = [(_entry_rel(cfg, name), entry.category) for name, entry in planned]
+  if not planned:
+    return ChangelogRun(cfg.changelog_path, dry_run, [], text)
+  if not dry_run:
+    made: list[Path] = []
+    try:
+      for name, entry in planned:
+        target = _entry_path(state, name)
+        jsonio.write_text(target, changelog.format_entry(entry.category, entry.text))
+        made.append(target)
+      jsonio.write_text(path, new_text)
+    except BaseException:
+      for target in made:
+        target.unlink(missing_ok=True)
+      raise
+  return ChangelogRun(cfg.changelog_path, dry_run, listed, new_text)
+
+
 # ---- templates -------------------------------------------------------------
 
 TEMPLATE_ACTION = "template"
@@ -1275,18 +1603,20 @@ def set_fields_many(
   add_flags = list(_clean(add_flags or []))
   remove_flags = list(_clean(remove_flags or []))
   items = _batch_items(state, item_ids)
-  known = {"title", "short_title", "status", "size", "trees", "findings", "pass_key", "depends_on", "flags", "group", "parent", "discovered_from", "importance", "urgency", "effort", "attempts"}
+  known = {"title", "short_title", "status", "size", "trees", "findings", "pass_key", "depends_on", "flags", "group", "parent", "discovered_from", "importance", "urgency", "effort", "attempts", "wave"}
   _reject_bad_text(**fields)
   values = {}
   for key, value in fields.items():
     if key not in known:
       raise StateError(f"unknown field {key!r}; known: {sorted(known)}")
-    if value is None and key != "effort":
+    if value is None and key not in ("effort", "wave"):
       raise StateError(f"{key} cannot be null", code="state")
     if key == "status" and value not in state.config.statuses:
       raise StateError(f"unknown status {value!r}; known: {sorted(state.config.statuses)}")
     elif key in ("importance", "urgency", "effort") and value is not None:
       value = _valid_score(key, value)
+    elif key == "wave":
+      value = valid_wave(value)
     elif key == "attempts" and (isinstance(value, bool) or not isinstance(value, int) or value < 0):
       raise StateError(f"attempts must be an integer >= 0, not {value!r}", code="usage")
     values[key] = _clean(value)
@@ -1297,7 +1627,14 @@ def set_fields_many(
       _check_parent(state, item.id, values["parent"])
   # The same check `add` makes: an empty source clears it, any other must exist.
   if values.get("discovered_from"):
-    state.index.require(values["discovered_from"])
+    source = values["discovered_from"]
+    if any(item.id == source for item in items):
+      raise StateError(
+        f"{source} cannot be its own discovery source; name the item it was found "
+        f"while working on, or clear it with `set {source} --discovered-from ''`",
+        code="discovered_from_self",
+      )
+    state.index.require(source)
 
   # Every explicit set syncs duplicated slice fields. Refuse unreadable targets
   # before changing any status or moving any file in the batch.
@@ -2051,7 +2388,7 @@ def add_pass(
 
 
 def drop_pass(state: State, key: str) -> None:
-  """Remove an empty pass group. Refuses while anything still points at it."""
+  """Remove an empty release target (pass group). Refuses while anything still points at it."""
   if state.index.pass_info(key) is None:
     known = ", ".join(p.key for p in state.index.passes) or "none"
     raise StateError(f"no pass {key!r}; declared passes: {known}")
@@ -2060,7 +2397,7 @@ def drop_pass(state: State, key: str) -> None:
     shown = ", ".join(members[:5]) + ("\u2026" if len(members) > 5 else "")
     raise StateError(
       f"pass {key!r} still has {len(members)} item(s): {shown}. "
-      f"Move them first with `slicer set <id> --pass <other>`."
+      f"Move them first with `slicer set <id> --release-target <other>`."
     )
   state.index.passes = [p for p in state.index.passes if p.key != key]
   state.save_index()
@@ -2441,6 +2778,7 @@ def apply_outline(
       # entries belong, and silently filing them under the tail item's pass
       # would be wrong in exactly the case bulk loading is for.
       pass_key=spec.pass_key,
+      wave=spec.wave,
       group=spec.group,
       depends_on=[by_title.get(d, d) for d in report.depends[id(spec)]],
       importance=spec.importance,
@@ -2674,7 +3012,9 @@ def roles_init(
 class _RoleChange:
   """What one matrix edit did, with what its history entry records. No I/O produced it."""
 
-  op: str  # the history note: add, set, remove, move, rule-add, rule-edit or rule-remove
+  # the history note: add, set, remove, move, rule-add, rule-edit or rule-remove, or the
+  # rule-move that only a replace derives
+  op: str
   id: str
   target: RoleRow | RoleRule
   changed: bool = True
@@ -2891,6 +3231,24 @@ def rule_edit(state: State, rule_id: str, text: str) -> tuple[RoleRule, bool]:
   return change.target, change.changed
 
 
+def _matrix_rule_move(matrix: RoleMatrix, rule_id: str, *, before: str) -> _RoleChange:
+  """Place a rule before another. Only a replace derives this step; no verb or `ops` step has it."""
+  rule = matrix.rule(rule_id)
+  anchor = matrix.rule(before)
+  if anchor.id == rule.id:
+    raise StateError("a rule cannot be moved before itself", code="usage")
+  old_order = [r.id for r in matrix.rules]
+  rest = [r for r in matrix.rules if r.id != rule.id]
+  rest.insert([r.id for r in rest].index(anchor.id), rule)
+  if [r.id for r in rest] == old_order:
+    return _RoleChange("rule-move", rule.id, rule, changed=False)
+  matrix.rules = rest
+  return _RoleChange(
+    "rule-move", rule.id, rule, frm=str(old_order.index(rule.id) + 1),
+    to=str([r.id for r in rest].index(rule.id) + 1),
+  )
+
+
 def _matrix_rule_remove(matrix: RoleMatrix, rule_id: str) -> _RoleChange:
   rule = matrix.rule(rule_id)
   matrix.rules.remove(rule)
@@ -2953,6 +3311,8 @@ def _run_role_op(matrix: RoleMatrix, step: roles.RoleOp, ids: dict[str, str]) ->
     return _matrix_rule_add(matrix, args["text"])
   if step.op == "rule-edit":
     return _matrix_rule_edit(matrix, args["id"], args["text"])
+  if step.op == "rule-move":
+    return _matrix_rule_move(matrix, args["id"], before=args["before"])
   return _matrix_rule_remove(matrix, args["id"])
 
 
@@ -2966,6 +3326,10 @@ def roles_apply(
   that names a stale `expect` is refused before any step runs. A set whose steps all change
   nothing saves nothing. A dry run stops before the save and records nothing; the caller
   takes no lock for it.
+
+  A set with `replace` has no steps of its own: `roles.replace_steps` derives them from the
+  matrix as it is, once `expect` has held, and they run through this same path, named by the
+  part of the replace at fault (`replace.rows[3]: ...`).
   """
   matrix = _require_roles(state)
   before = roles.revision(matrix)
@@ -2980,14 +3344,19 @@ def roles_apply(
   ids: dict[str, str] = {}  # ref name -> the id the step that named it was given
   problems: list[tuple[str, str]] = []
   done: list[tuple[roles.RoleOp, _RoleChange]] = []
-  for i, step in enumerate(change_set.ops):
+  steps = (
+    change_set.ops if change_set.replace is None
+    else roles.replace_steps(matrix, change_set.replace)
+  )
+  for i, step in enumerate(steps):
+    where = step.where or f"ops[{i}]"
     if step.problem:
-      problems.append(("usage", f"ops[{i}]: {step.problem}"))
+      problems.append(("usage", f"{where}: {step.problem}"))
       continue
     try:
       change = _run_role_op(work, step, ids)
     except StateError as exc:
-      problems.append((exc.code, f"ops[{i}]: {exc}"))
+      problems.append((exc.code, f"{where}: {exc}"))
       continue
     if change is None:
       continue  # its cause is reported at the step that failed

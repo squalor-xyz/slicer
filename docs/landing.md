@@ -88,8 +88,12 @@ confirmed is shown with a warning and does not block landing.
    step's state when the orchestrator did not commit it. Then the report's later notes as one more
    commit.
 3. When main moved, merge main into the slice branch in the worktree. The merge drivers from
-   `slicer setup-git` keep the index and the render files mergeable. A merge can make a golden
-   stale: rebaseline it and commit the result.
+   `slicer setup-git` keep the index, the render files and the slice JSON under
+   `.slicer/slices/` mergeable: the `slicer-slice` driver merges edits to different sections
+   of one slice, so a slice edited on both branches needs no hand resolution, and refuses
+   only a value both sides changed differently (keep one side with
+   `git checkout --ours|--theirs`, then re-apply the other with `slicer edit`). A merge can
+   make a golden stale: rebaseline it and commit the result.
 4. `slicer render` in the worktree, then commit any rewritten render files.
 5. `slicer check`; exit 1 means drift.
 6. Rerun the full suite on the merged branch, then run each `[AFTER LAND]` line shown at Approve,
@@ -107,6 +111,25 @@ confirmed is shown with a warning and does not block landing.
    `HEAD`.
 10. Commit `.slicer` on main with the command `land` printed, push only when the owner authorizes
     it, then remove the worktree and the branch with the commands `land` printed.
+
+## After landing: a clean map on main
+
+Both flows end the same way for `tests/affected.py`. A worktree cut from `main` borrows another
+checkout's map only when that map is clean (`.venv/affected-map.json`, recorded at HEAD or an
+ancestor of it; see [AGENTS.md](../AGENTS.md#commands)). The clean map a slice leaves is the one
+its own full suite recorded in its worktree, and `git worktree remove` deletes that worktree's
+`.venv/`, so `main` ends up with no map and the next worktree runs the whole suite. Once the
+worktree and branch are removed and `main` is committed, on `main`, run the full discover once:
+
+```sh
+python3 -m unittest discover -s tests -t tests
+```
+
+A passing run writes `.venv/affected-map.json` for `main`'s HEAD with `"clean": true`, provided
+`main` has no uncommitted changes under `src/` or `tests/` when it starts (changes under
+`.slicer/` do not count). A map at an earlier commit of `main` still serves worktrees cut later,
+so one run per landing is enough, and it can wait until the next worktree is about to be cut.
+slicer runs no part of this.
 
 ## Schema bumps
 

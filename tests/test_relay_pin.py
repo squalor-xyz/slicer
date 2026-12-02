@@ -16,10 +16,11 @@ from slicer import ai
 RELAY_KEYS = [
   "contract", "pinned", "check_command", "relay", "setup", "order", "land", "report",
   "outcomes", "stop", "changes", "roles", "gate", "finding_kinds", "conformance",
+  "tool_feedback",
 ]
 ORCHESTRATOR_KEYS = [
   "contract", "pinned", "orchestrator", "order", "report", "outcomes", "stop", "changes",
-  "gate", "finding_kinds", "conformance",
+  "gate", "finding_kinds", "conformance", "tool_feedback",
 ]
 
 
@@ -139,6 +140,16 @@ class PinMismatchTests(RelayPinCase):
     for command in ("relay", "relay-orchestrator", "relay-brief"):
       with self.subTest(command=command):
         self.assert_refused(repo, command, ai.RELAY_CONTRACT - 1)
+
+  def test_AiRelay_PinnedToV12_IsRefusedTheV13TextWithThePinMessage(self) -> None:
+    repo = self.project()
+    pin(repo, 12)
+    for command in ("relay", "relay-orchestrator", "relay-brief"):
+      with self.subTest(command=command):
+        self.assert_refused(repo, command, 12)
+        message = self.message(self.serve(repo, command)[2])
+        self.assertIn("this project pins relay v12, but this slicer serves relay v13.", message)
+        self.assertIn("slicer config relay_contract 13", message)
 
   def test_AiRelay_PinNewerThanRunning_RefusesToo(self) -> None:
     repo = self.project()

@@ -1,0 +1,39 @@
+{
+  "id": "s474",
+  "title": "warn when an owner note says to fill empty sections but the sections are still empty",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The spec-check reported this as tool feedback (friction) on slicer in spec check of S557, project ork, item S557:\n\nwarn when an owner note says to fill empty sections but the sections are still empty\n\nEvidence: S557 note of 2026-11-25 says to fill Files, Failing tests, Implement and Check as drafted, but `slicer show S557` still shows them with no body"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

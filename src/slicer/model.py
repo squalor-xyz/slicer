@@ -331,6 +331,14 @@ class Item:
   cites: list[str] = field(default_factory=list)
   # The latest spec-check verdict, or None. Absent from the JSON while unset.
   readiness: Readiness | None = None
+  # The owner's planned wave inside the release target: an integer >= 1, or None.
+  # A label the owner sets, not the parallel sets `plan-parallel` computes.
+  wave: int | None = None
+
+  @property
+  def release_target(self) -> str:
+    """The person-facing name of `pass_key`: the release this item is aimed at."""
+    return self.pass_key
 
   @property
   def notes(self) -> list[str]:
@@ -344,6 +352,11 @@ class Item:
     data = self.to_dict()
     del data["notes"]
     data["note_records"] = [n.persisted_dict() for n in self.note_records]
+    # The stored key stays `pass`, so the output-only alias is not written, and
+    # `wave` appears only once set: an index with no waves is byte-identical.
+    del data["fields"]["release_target"]
+    if self.wave is None:
+      del data["fields"]["wave"]
     return data
 
   def display_title(self) -> str:
@@ -406,6 +419,8 @@ class Item:
       "cites": list(self.cites),
       "key": self.key,
       "pass": self.pass_key,
+      "release_target": self.pass_key,
+      "wave": self.wave,
       "group": self.group,
       "reason": self.reason,
       "importance": self.importance,
@@ -443,6 +458,7 @@ class Item:
       cites=_string_list(f.get("cites", []), "cites"),
       key=_stored_key(f.get("key", "")),
       pass_key=f.get("pass", ""),
+      wave=_optional_wave(f["wave"]) if "wave" in f else None,
       group=f.get("group", ""),
       reason=f.get("reason", ""),
       importance=int(f.get("importance", 2)),
@@ -456,6 +472,15 @@ def _discovered_from(value: object) -> str:
   """Historical items have no source; stored references must be strings."""
   if not isinstance(value, str):
     raise StateError("discovered_from must be a string", code="corrupt")
+  return value
+
+
+def _optional_wave(value: object) -> int | None:
+  """A stored wave is an integer >= 1; anything else is a corrupt index."""
+  if value is None:
+    return None
+  if isinstance(value, bool) or not isinstance(value, int) or value < 1:
+    raise StateError(f"wave must be an integer >= 1, not {value!r}", code="corrupt")
   return value
 
 
@@ -574,18 +599,36 @@ class CatalogRecord:
 
 @dataclass
 class Catalog:
-  """The ordered project-knowledge records. Position is editorial, per kind."""
+  """The ordered project-knowledge records. Position is editorial, per kind.
+
+  `get` answers from a dict keyed by id, rebuilt when `records` is a different list
+  or has a different length. `append`, `pop`, `insert`, `sort` and reassignment all
+  keep it right; a same-length replacement of one record by another (a `pop` then
+  an `append` of a different record) must go through reassignment of `records`.
+  """
 
   next_id: int = 1
   id_prefix: str = "C"
   id_width: int = 2
   records: list[CatalogRecord] = field(default_factory=list)
+  # (the list, its length, id -> record) at the last build. Not state: out of
+  # `to_dict`, `==` and `repr`. Holding the list keeps its identity from being reused.
+  _lookup: tuple[list[CatalogRecord], int, dict[str, CatalogRecord]] | None = field(
+    default=None, init=False, repr=False, compare=False,
+  )
 
   def get(self, record_id: str) -> CatalogRecord | None:
-    for record in self.records:
-      if record.id == record_id:
-        return record
-    return None
+    lookup = self._lookup
+    if lookup is None or lookup[0] is not self.records or lookup[1] != len(self.records):
+      keyed: dict[str, CatalogRecord] = {}
+      for record in self.records:
+        keyed.setdefault(record.id, record)  # the first of a duplicate id, as a scan finds
+      lookup = self._lookup = (self.records, len(self.records), keyed)
+    found = lookup[2].get(record_id)
+    if found is not None and found.id != record_id:
+      self._lookup = None  # an id was rewritten in place; answer from a fresh build
+      return self.get(record_id)
+    return found
 
   def require(self, record_id: str) -> CatalogRecord:
     record = self.get(record_id)
@@ -719,7 +762,13 @@ class PassInfo:
 
 @dataclass
 class Index:
-  """The ordered queue. Position in `items` is the priority."""
+  """The ordered queue. Position in `items` is the priority.
+
+  `get` answers from a dict keyed by id, rebuilt when `items` is a different list or
+  has a different length. `append`, `pop`, `insert`, `sort` and reassignment all keep
+  it right; a same-length replacement of one item by another (a `pop` then an
+  `append` of a different item) must go through reassignment of `items`.
+  """
 
   next_id: int = 1
   id_prefix: str = "S"
@@ -732,12 +781,24 @@ class Index:
   non_goals: str = ""
   catalog: Catalog = field(default_factory=Catalog)
   version: int = SCHEMA_VERSION
+  # (the list, its length, id -> item) at the last build. Not state: out of
+  # `to_dict`, `==` and `repr`. Holding the list keeps its identity from being reused.
+  _lookup: tuple[list[Item], int, dict[str, Item]] | None = field(
+    default=None, init=False, repr=False, compare=False,
+  )
 
   def get(self, item_id: str) -> Item | None:
-    for it in self.items:
-      if it.id == item_id:
-        return it
-    return None
+    lookup = self._lookup
+    if lookup is None or lookup[0] is not self.items or lookup[1] != len(self.items):
+      keyed: dict[str, Item] = {}
+      for it in self.items:
+        keyed.setdefault(it.id, it)  # the first of a duplicate id, as a scan finds
+      lookup = self._lookup = (self.items, len(self.items), keyed)
+    found = lookup[2].get(item_id)
+    if found is not None and found.id != item_id:
+      self._lookup = None  # an id was rewritten in place; answer from a fresh build
+      return self.get(item_id)
+    return found
 
   def require(self, item_id: str) -> Item:
     it = self.get(item_id)

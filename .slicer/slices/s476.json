@@ -1,0 +1,39 @@
+{
+  "id": "s476",
+  "title": "let `slicer add` take a body or spec text so a follow-up filed from a finding keeps the evidence",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261125-185405-f675, project ork, item S531:\n\nlet `slicer add` take a body or spec text so a follow-up filed from a finding keeps the evidence\n\nEvidence: S579 and S580 were filed with a title only; the paging evidence lives in a test comment"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

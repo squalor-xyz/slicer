@@ -1,0 +1,39 @@
+{
+  "id": "s483",
+  "title": "flag a slice whose Not in this slice boundary names scope that an owner note on the same slice merged in",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The reviewer reported this as tool feedback (deterministic-check) on slicer in ork run ork-20261127-131401-a265, project ork, item S601:\n\nflag a slice whose Not in this slice boundary names scope that an owner note on the same slice merged in\n\nEvidence: S601 boundary still says \"Not in this slice: Questions detail, Waves, Settings\" while the 2026-11-27 note merges S602-S604 into it"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

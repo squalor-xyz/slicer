@@ -50,7 +50,7 @@ uv, and unreleased main. The [contributor install](AGENTS.md#install) tracks a c
 - [CHANGELOG.md](CHANGELOG.md) — changes by release
 
 Run `slicer --help` for the command list or `slicer ai getting-started` for a new agent session.
-Every command except `tui`, `ui`, `merge-index`, `merge-relay-roles` and `ai guard` takes `--json`;
+Every command except `tui`, `ui`, `merge-index`, `merge-relay-roles`, `merge-slice` and `ai guard` takes `--json`;
 see the [agent reference](docs/agents.md) for payloads and exit codes.
 To try slicer, follow [Getting started](docs/getting-started.md); to understand it first,
 read [How slicer works](docs/how-it-works.md).
@@ -67,6 +67,8 @@ No install step or dependencies. See [AGENTS.md](AGENTS.md) for fixtures and che
 
 slicer manages its own roadmap. Run `slicer status` for progress, `slicer goals` for
 its direction, and `slicer --version` for your installed version. The
-[changelog](CHANGELOG.md) records releases.
+[changelog](CHANGELOG.md) records releases. A slice does not edit it: it writes its entry with
+`slicer changelog add` to its own file in `landed-changed/`, and `slicer changelog assemble`
+collects the files into the changelog at release.
 
 Apache-2.0. Stdlib Python, no dependencies, and none planned.

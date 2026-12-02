@@ -1,0 +1,39 @@
+{
+  "id": "s480",
+  "title": "check that each adj id a slice cites has a title matching the decision it is cited for",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The spec-check reported this as tool feedback (deterministic-check) on slicer in spec check of S568, project ork, item S568:\n\ncheck that each adj id a slice cites has a title matching the decision it is cited for\n\nEvidence: S568 Why cites \"adj 596\" for the Owner answer title suffix, but adj 596 is the open tool-feedback record for S589; the decision is adj 597 (brief.owner-answer-suffix, owner-answer-suffix). The Implement step 4 still says \"The exact title form is Owner needed 1\", which adj 597 already settles. Both are citation slips, not open decisions, so the slice is ready. The design.md anchor 3481-3494 has also drifted to about line 3496."
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}
