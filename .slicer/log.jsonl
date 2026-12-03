@@ -3174,3 +3174,6 @@
 {"when": "2026-12-03T18:33:42Z", "item": "s520", "action": "promote", "from": "", "to": "", "note": ""}
 {"when": "2026-12-03T18:45:58Z", "item": "s479", "action": "status", "from": "review", "to": "done", "note": "Landed s479", "by": "Jon Robbins"}
 {"when": "2026-12-03T18:46:10Z", "item": "s493", "action": "edit", "from": "", "to": "", "note": "Check"}
+{"when": "2026-12-03T19:01:39Z", "item": "s521", "action": "add", "from": "", "to": "open", "note": "Let affected.py --run print only the unittest summary unless asked for the selected test list"}
+{"when": "2026-12-03T19:01:39Z", "item": "s521", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-03T19:59:53Z", "item": "s493", "action": "edit", "from": "", "to": "", "note": "Check"}
