@@ -3105,3 +3105,6 @@
 {"when": "2026-12-03T12:01:53Z", "item": "s517", "action": "note", "from": "", "to": "", "note": "possible duplicate of s509", "by": "Jon Robbins"}
 {"when": "2026-12-03T12:23:24Z", "item": "s518", "action": "add", "from": "", "to": "open", "note": "relay-run stats --json: add a by_model aggregate (role, vendor, model)"}
 {"when": "2026-12-03T12:23:29Z", "item": "s518", "action": "note", "from": "", "to": "", "note": "ork's relay report (ork S839/S916, ork adj 825) needs per-mo", "by": "Jon Robbins"}
+{"when": "2026-12-03T16:51:47Z", "item": "s518", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-03T16:51:54Z", "item": "s518", "action": "edit", "from": "", "to": "", "note": "Check"}
+{"when": "2026-12-03T16:52:38Z", "item": "s518", "action": "edit", "from": "", "to": "", "note": "Implement"}

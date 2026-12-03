@@ -1,0 +1,41 @@
+{
+  "id": "s518",
+  "title": "relay-run stats --json: add a by_model aggregate (role, vendor, model)",
+  "lead": [
+    "`relay-run stats --json` gains a `by_model` array: one row per (role, vendor, model) over the\nmeasured runs, so ork's relay report (ork S916) can show per-model work and effectiveness from\nthe ledger, which already records each step's role, vendor, model, phase and gate verdict."
+  ],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "S",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "ork's relay report (ork S839/S916, ork adj 825) wants attempts, successes, gate results and\nfirst-pass rate per model. The ledger has every field it needs, but `relay-run stats` only folds\nby role, so ork would have to re-derive slicer's round and gate rules itself. Folding by model in\nslicer keeps one statement of those rules (`docs/commands.md`)."
+    },
+    {
+      "heading": "Files",
+      "body": "- `src/slicer/relayrun.py`: `_measure` keeps, per lane step, its round attribution (implementer\n  round, fix round, rerun) and its gate count (pass or fail, by verdict or proxy) so `stats` can\n  fold them by (role, vendor, model); `stats` adds `by_model` after `per_run`.\n- `docs/commands.md` (`relay-run stats` row): the by-model rules.\n- `docs/agents.md` (`relay-run stats` row): the `by_model` key and row shape.\n- `tests/test_relay_run.py`: the tests below, in the stats test class."
+    },
+    {
+      "heading": "Failing tests",
+      "body": "- `test_RelayRunStats_ByModel_EmptyLedger_IsEmptyList`\n- `test_RelayRunStats_ByModel_RowPerRoleVendorModel_SortedAndCounted`\n- `test_RelayRunStats_ByModel_GatePassAndFail_FollowTheGateRule`\n- `test_RelayRunStats_ByModel_FirstPass_CountsTheModelThatRanRoundOne`\n- `test_RelayRunStats_ByModel_FixRounds_AttributedToTheModelThatRanThem`\n- `test_RelayRunStats_ByModel_Since_OnlyMeasuredRunsKept`\n- `test_RelayRunStats_ByModel_Text_Unchanged`"
+    },
+    {
+      "heading": "Implement",
+      "body": "\n`by_model` is the last key of the `--json` payload. Each row is\n`{role, vendor, model, steps, done, fail, gate_pass, gate_fail, runs, first_pass, fix_rounds}`,\nkeys in that order, over the lane steps of the measured runs (the same steps `roles` counts):\n\n- `role`, `vendor`, `model`: the step's recorded values; a step recorded without a vendor or\n  model groups under `\"\"`.\n- `steps`: lane steps with that key. `done` / `fail`: of those, the ones whose latest phase is\n  `done` / `fail`.\n- `gate_pass` / `gate_fail`: gate steps only, by the existing gate rule (recorded verdict first,\n  then a `fail` phase with no reason, then the fix-round proxy); a gate counted as neither (a\n  vendor-limit rerun) is in neither. Their total over all gate rows equals `gates.rounds` minus\n  the reruns, and `gate_fail` summed equals `gates.fails`.\n- `runs`: distinct measured runs with at least one such step.\n- `first_pass` (implementer rows): measured runs with outcome `pass` and `fix_rounds` 0 whose\n  first implementer round (including a vendor-limit rerun of it, which belongs to the same\n  round) ran on this model; a round that a rerun moved to another model credits the model that\n  finished it (the last step of the round). Other roles: 0.\n- `fix_rounds` (implementer rows): fix rounds, by the existing fix-round rule, whose round was\n  finished by this model. Summed over rows it equals `fix_rounds.total`. Other roles: 0.\n\nRows sort by role in `relay-run step --role` order (`_ordered_roles`), then vendor, then model.\nThe output stays a pure function of the ledger. `--lean` only compacts, as for every\n`relay-run` result; the plain text output is unchanged.\n\n`test_RelayRunStats_Json_FixedKeyOrderAndDeterministic` (`tests/test_relay_run.py:3491`) pins the\ntop-level key list and is updated to end in `by_model`. The `--json` key list in both the\n`docs/commands.md` and `docs/agents.md` `relay-run stats` rows gains `by_model`."
+    },
+    {
+      "heading": "Check",
+      "body": "- `python3 -m unittest discover -s tests -t tests -k '*RelayRunStats*'` passes, the new tests\n  included.\n- `python3 -m unittest discover -s tests -t tests` passes.\n- [HUMAN CHECK] Run `PYTHONPATH=src python3 -m slicer relay-run stats --json` on this repo's\n  ledger: the by_model array's fix rounds add up to the top-level fix-round total and its gate\n  FAILs add up to the top-level gate FAIL count.\n- `PYTHONPATH=src python3 -m slicer check` exits 0."
+    },
+    {
+      "heading": "Git",
+      "body": "One commit on the slice branch; no merge or push."
+    }
+  ],
+  "notes": []
+}

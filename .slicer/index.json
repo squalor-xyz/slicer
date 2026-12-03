@@ -20988,7 +20988,7 @@
       "title": "relay-run stats --json: add a by_model aggregate (role, vendor, model)",
       "short_title": "relay-run stats --json: add a by_model aggregate (role, vendor, model)",
       "status": "open",
-      "has_slice": false,
+      "has_slice": true,
       "depends_on": [],
       "note_records": [
         {
