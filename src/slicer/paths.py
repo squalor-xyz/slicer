@@ -36,19 +36,30 @@ def extract(body: str, *, top_level: Collection[str] = ()) -> list[str]:
   """
   found: list[str] = []
   for span in _SPAN.findall(body):
-    token = _LINE_SUFFIX.sub("", span.strip())
-    if not _TOKEN.fullmatch(token):
-      continue
-    marked = token.startswith("./")
-    if marked:
-      token = token[2:]
-    if not token.strip("/") or not (
-      marked
-      or ("/" in token and _EXTENSION.search(token))
-      or token.endswith("/")
-      or (token.split("/", 1)[0] in top_level and ("/" in token or _EXTENSION.search(token)))
-    ):
-      continue
-    if token not in found:
+    token = path_token(span, top_level=top_level)
+    if token is not None and token not in found:
       found.append(token)
   return found
+
+
+def path_token(word: str, *, top_level: Collection[str] = ()) -> str | None:
+  """The path one word names under `extract`'s rule, or None when it names none.
+
+  The word is trimmed, its `:line` suffix dropped and a leading `./` removed, as
+  `extract` does for each backticked span; `extract` calls this, so the two agree.
+  No filesystem I/O.
+  """
+  token = _LINE_SUFFIX.sub("", word.strip())
+  if not _TOKEN.fullmatch(token):
+    return None
+  marked = token.startswith("./")
+  if marked:
+    token = token[2:]
+  if not token.strip("/") or not (
+    marked
+    or ("/" in token and _EXTENSION.search(token))
+    or token.endswith("/")
+    or (token.split("/", 1)[0] in top_level and ("/" in token or _EXTENSION.search(token)))
+  ):
+    return None
+  return token

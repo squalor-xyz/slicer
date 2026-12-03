@@ -70,6 +70,22 @@ class PathsTests(unittest.TestCase):
     self.assertEqual(paths.extract("` src/a.py `"), ["src/a.py"])
     self.assertEqual(paths.extract("`src/a b.py`"), [])
 
+  def test_PathToken_SingleWord_AgreesWithExtract(self) -> None:
+    top_level = {"CHANGELOG.md", "assets"}
+    words = (
+      "src/slicer/config.py", "src/slicer/ops.py:1848", "tests/test_next.py:10-20",
+      "./docs/agents.md", "./engine", "./NEWS.md", "NEWS.md", "CHANGELOG.md", "Makefile/",
+      "assets/template", "next", "files_section", "0.5", "/", "//", "./", "os.path",
+      "and/or", "*.md", "https://example.com/a.json", " src/a.py ",
+    )
+    for word in words:
+      with self.subTest(word=word):
+        found = paths.extract(f"`{word}`", top_level=top_level)
+        self.assertLessEqual(len(found), 1)
+        self.assertEqual(
+          paths.path_token(word, top_level=top_level), found[0] if found else None,
+        )
+
   def test_Paths_NoBackticks_ReturnsEmpty(self) -> None:
     self.assertEqual(paths.extract(""), [])
     self.assertEqual(paths.extract("only prose, src/a.py"), [])

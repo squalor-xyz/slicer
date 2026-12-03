@@ -1021,6 +1021,12 @@ whether the expected result is written, and `slicer check` and `promote` only wa
 half is also a skip: `next`, `plan-parallel` and `ai relay-brief` treat a Failing tests section with
 text and no backticked test as unspecified, by the same predicate, so fill it before implementing. A
 vague Check section is not a skip, and an empty section stays the `required_sections` rule.
+`slicer check` and `promote` (text) also warn when a live slice's Check command names a project
+path that does not exist in the checkout (`gofmt -l ./engine` where only `internal/engine` exists)
+or passes a literal `-run` / `-k` test name no file in the tree holds, since such a runner exits 0
+with nothing run; a path the `files_section` names (or a directory above or below one) and a name
+in Failing tests are what the slice creates and are exempt, `[AFTER LAND]` lines are not checked,
+a regex or spaced pattern is not judged, and the exit status is unchanged.
 
 **Create a dependent item in one call.** For example,
 `slicer add "Implement the new loader" --short-title "New loader" --importance 3 --urgency 2 --effort 2 --depends-on S01 --render`.

@@ -487,29 +487,6 @@ def _unknown_flags(parser: argparse.ArgumentParser, tokens: list[str]) -> list[s
   return [tok for tok in extras if tok.startswith("-") and tok != "-"]
 
 
-_SHELL_OPERATOR_CHARS = frozenset("&|;")
-
-
-def _shell_commands(command: str) -> list[list[str]]:
-  """The words of each command in `command`, cut at shell control operators.
-
-  `punctuation_chars` makes shlex split `&&`, `||`, `;` and `|` out as their own
-  tokens even when glued to a word (`--lean&&echo`); a token made only of those
-  characters (so `;;` and `|&` too) ends the command. Raises ValueError on
-  unbalanced quotes, as `shlex.split` does.
-  """
-  lexer = shlex.shlex(command, posix=True, punctuation_chars=True)
-  lexer.whitespace_split = True
-  lexer.commenters = ""  # like shlex.split: `#` is an ordinary character
-  commands: list[list[str]] = [[]]
-  for token in lexer:
-    if token and set(token) <= _SHELL_OPERATOR_CHARS:
-      commands.append([])
-    else:
-      commands[-1].append(token)
-  return [words for words in commands if words]
-
-
 def _slice_flag_problems(state: store.State) -> list[str]:
   """`slicer ...` examples in live slices whose flags the parser rejects.
 
@@ -523,6 +500,8 @@ def _slice_flag_problems(state: store.State) -> list[str]:
   and the command is never executed. Fenced blocks are literal text to write,
   such as the lines a slice adds for a flag it introduces, so they are skipped.
   """
+  from slicer import check as check_mod
+
   cfg = state.config
   skip = {cfg.done_status}
   if cfg.retired_status:
@@ -541,7 +520,7 @@ def _slice_flag_problems(state: store.State) -> list[str]:
         if not command.startswith("slicer "):
           continue
         try:
-          commands = _shell_commands(command)
+          commands = check_mod.shell_commands(command)
         except ValueError:
           continue  # unbalanced quotes -- not a flag problem
         for tokens in commands:

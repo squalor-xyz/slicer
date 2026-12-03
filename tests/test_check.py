@@ -13,7 +13,7 @@ from unittest.mock import patch
 
 import support
 
-from slicer import check, queries, render, sync, verify
+from slicer import check, queries, refs, render, sync, verify
 
 MERGE_HINT = (
   "only the roadmap render is stale, as a merge leaves it; "
@@ -313,6 +313,251 @@ class VagueAcceptanceTests(unittest.TestCase):
           self.assertEqual(flagged, expected)
       sl.sections = [s for s in sl.sections if s.heading != "Failing tests"]
       self.assertEqual(queries.placeholder_sections(sl), [])
+
+
+class CheckLineTargetsTests(unittest.TestCase):
+  """A live slice's Check line naming a missing path, or a test no file holds, warns (s479)."""
+
+  # Every no-warning case also carries this line, so a test that sees no warning at all
+  # (the check not running) fails rather than passes.
+  CONTROL = "- `cat ./nowhere/x.txt` exits 0."
+
+  @staticmethod
+  def path_line(item_id: str, word: str, command: str, files: str = "Files") -> str:
+    tail = f", or name it in {files} if the slice creates it" if files else ""
+    return (
+      f"{item_id} / Check: {word} does not exist in the tree (in `{command}`); "
+      f"fix the path{tail}"
+    )
+
+  @staticmethod
+  def name_line(item_id: str, piece: str, flag: str, command: str) -> str:
+    return (
+      f"{item_id} / Check: no file in the tree holds {piece} for {flag} (in `{command}`); "
+      "a runner that matches no test exits 0, so fix the name or name the test in Failing tests"
+    )
+
+  def control(self, item_id: str = "S01") -> str:
+    return self.path_line(item_id, "./nowhere/x.txt", "cat ./nowhere/x.txt")
+
+  def _fresh(self, count: int = 1) -> support.TempRepo:
+    repo = support.TempRepo()
+    repo.run("init")
+    repo.run("config", "files_section", "Files")
+    for n in range(1, count + 1):
+      repo.run("add", f"thing {n}")
+    repo.write("internal/engine/x.go", "package engine\n")
+    repo.write("internal/cli/x_test.go", "package cli\n\nfunc TestOther(t *testing.T) {}\n")
+    return repo
+
+  def _draft(self, repo: support.TempRepo, check: str, **sections: str) -> str:
+    sections.setdefault("Implement", "Do the thing.")
+    sections["Check"] = check
+    body = "".join(f"### {name.replace('_', ' ')}\n{text}\n\n" for name, text in sections.items())
+    # Outside the walk: the draft holds the Check text, which the tree must not.
+    return str(repo.write(".drafts/draft.md", f"## a thing\n\n{body}"))
+
+  def _promote(self, repo: support.TempRepo, item_id: str, check: str, **sections: str) -> None:
+    draft = self._draft(repo, check, **sections)
+    code, _, err = repo.run("promote", item_id, "--file", draft, "--render")
+    self.assertEqual(code, 0, err)
+
+  def _warnings(self, repo: support.TempRepo) -> list[str]:
+    code, out, err = repo.run("check", "--json")
+    self.assertEqual(code, 0, out + err)
+    return json.loads(out)["warnings"]
+
+  def test_CheckLineTargets_MissingDotSlashPath_Warns(self) -> None:
+    with self._fresh() as repo:
+      self._promote(repo, "S01", "- `gofmt -l ./engine` prints nothing.")
+      line = self.path_line("S01", "./engine", "gofmt -l ./engine")
+      self.assertEqual(self._warnings(repo), [line])
+      code, out, _ = repo.run("check")
+      self.assertEqual(code, 0, out)
+      self.assertIn(f"warn: {line}\n", out)
+
+  def test_CheckLineTargets_ExistingPathAndRecursivePattern_NoWarning(self) -> None:
+    with self._fresh() as repo:
+      self._promote(repo, "S01", "\n".join([
+        "- `gofmt -l ./internal/engine` prints nothing.",
+        "- `go test ./internal/engine/...` passes.",
+        "- `go test ./...` passes.",
+        self.CONTROL,
+      ]))
+      self.assertEqual(self._warnings(repo), [self.control()])
+
+  def test_CheckLineTargets_PathNamedInFilesSection_NoWarning(self) -> None:
+    with self._fresh() as repo:
+      self._promote(repo, "S01", "\n".join([
+        "- `go run ./cmd/newtool/main.go` prints the help.",
+        "- `go vet ./cmd/newtool` prints nothing.",
+        "- `cat ./pkg/new/a.txt` prints the fixture.",
+        self.CONTROL,
+      ]), Files="- `cmd/newtool/main.go`: the new tool.\n- `pkg/new/`: its fixtures.")
+      self.assertEqual(self._warnings(repo), [self.control()])
+
+  def test_CheckLineTargets_FlagsUrlsGlobsRedirectsAbsolutePaths_NoWarning(self) -> None:
+    with self._fresh() as repo:
+      self._promote(repo, "S01", "\n".join([
+        "- `curl -s https://example.com/a/b.json` answers.",
+        "- `ls '*.md'` lists them.",
+        "- `tool --out=build/x.json` writes it.",
+        "- `tool -obuild/x.json` writes it.",
+        "- `tool > build/out.txt` writes it.",
+        "- `cat /abs/x.py` prints it.",
+        "- `cat ../sibling/x.py` prints it.",
+        self.CONTROL,
+      ]))
+      self.assertEqual(self._warnings(repo), [self.control()])
+
+  def test_CheckLineTargets_FencedCommandLine_Checked(self) -> None:
+    with self._fresh() as repo:
+      self._promote(repo, "S01", "Run:\n\n```sh\n  gofmt -l ./engine\n```")
+      self.assertEqual(
+        self._warnings(repo), [self.path_line("S01", "./engine", "gofmt -l ./engine")],
+      )
+
+  def test_CheckLineTargets_AfterLandLine_NotChecked(self) -> None:
+    with self._fresh() as repo:
+      self._promote(repo, "S01", "\n".join([
+        "- [AFTER LAND] `gofmt -l ./engine` prints nothing on main.",
+        self.CONTROL,
+      ]))
+      self.assertEqual(self._warnings(repo), [self.control()])
+
+  def test_CheckLineTargets_RunNameNoFileHolds_Warns(self) -> None:
+    with self._fresh() as repo:
+      command = "go test -run TestMissing ./internal/cli"
+      self._promote(repo, "S01", f"- `{command}` passes.")
+      self.assertEqual(
+        self._warnings(repo), [self.name_line("S01", "TestMissing", "-run", command)],
+      )
+
+  def test_CheckLineTargets_TestNameInTreeOrFailingTests_NoWarning(self) -> None:
+    with self._fresh() as repo:
+      self._promote(repo, "S01", "\n".join([
+        "- `go test -run '^TestOther$' ./internal/cli` passes.",
+        "- `go test -run=TestOther ./internal/cli` passes.",
+        "- `python3 -m unittest -k '*TestOther*'` passes.",
+        "- `go test -run TestNew ./internal/cli` passes.",
+        self.CONTROL,
+      ]), Failing_tests="- `TestNew`: fails first.")
+      self.assertEqual(self._warnings(repo), [self.control()])
+
+  def test_CheckLineTargets_RegexOrSpacedPattern_NotJudged(self) -> None:
+    with self._fresh() as repo:
+      repo.write("file.txt", "b 2\na 1\n")
+      self._promote(repo, "S01", "\n".join([
+        "- `go test -run 'Test(A|B)' ./internal/cli` passes.",
+        "- `pytest -k 'a and not b'` passes.",
+        "- `sort -k 2 file.txt` sorts it.",
+        "- `go test -run __ ./internal/cli` passes.",
+        self.CONTROL,
+      ]))
+      self.assertEqual(self._warnings(repo), [self.control()])
+
+  def test_CheckLineTargets_AlternativesAndSubtests_EachNameJudged(self) -> None:
+    with self._fresh() as repo:
+      command = "go test -run 'TestOther|TestGone/case' ./internal/cli"
+      self._promote(repo, "S01", f"- `{command}` passes.")
+      self.assertEqual(
+        self._warnings(repo), [self.name_line("S01", "TestGone", "-run", command)],
+      )
+
+  def test_CheckLineTargets_FilterForms_EachJudged(self) -> None:
+    commands = [
+      "go test -run=TestGone ./internal/cli",
+      "go test -run '^TestFour$' ./internal/cli",
+      "python3 -m unittest -k '*GoneThree*'",
+      "pytest -k=gone_too",
+    ]
+    with self._fresh() as repo:
+      self._promote(repo, "S01", "\n".join(f"- `{command}` passes." for command in commands))
+      self.assertEqual(self._warnings(repo), [
+        self.name_line("S01", "TestGone", "-run", commands[0]),
+        self.name_line("S01", "TestFour", "-run", commands[1]),
+        self.name_line("S01", "GoneThree", "-k", commands[2]),
+        self.name_line("S01", "gone_too", "-k", commands[3]),
+      ])
+
+  def test_CheckLineTargets_PathResolvingOutsideRoot_Warns(self) -> None:
+    with self._fresh() as repo:
+      self._promote(repo, "S01", "- `ls internal/../../` lists the parent.")
+      self.assertEqual(
+        self._warnings(repo), [self.path_line("S01", "internal/../../", "ls internal/../../")],
+      )
+
+  def test_CheckLineTargets_DoneAndRetired_Skipped(self) -> None:
+    with self._fresh(3) as repo:
+      for item_id in ("S01", "S02", "S03"):
+        self._promote(repo, item_id, "- `gofmt -l ./engine` prints nothing.")
+      for item_id, status in (("S01", "done"), ("S02", "retired")):
+        code, _, err = repo.run("set", item_id, "--status", status, "--render")
+        self.assertEqual(code, 0, err)
+      self.assertEqual(
+        self._warnings(repo), [self.path_line("S03", "./engine", "gofmt -l ./engine")],
+      )
+
+  def test_CheckLineTargets_NoFilesSectionConfigured_EndsAtFixThePath(self) -> None:
+    with self._fresh() as repo:
+      repo.run("config", "files_section", "")
+      self._promote(repo, "S01", "- `gofmt -l ./engine` prints nothing.")
+      self.assertEqual(
+        self._warnings(repo), [self.path_line("S01", "./engine", "gofmt -l ./engine", files="")],
+      )
+
+  def test_CheckLineTargets_ItemsInIndexOrder_WordsInOrderOncePerItem(self) -> None:
+    with self._fresh(2) as repo:
+      self._promote(repo, "S02", "- `cat ./b/x.txt` prints it.")
+      self._promote(repo, "S01", "\n".join([
+        "- `go test -run TestGone ./gone/a` passes.",
+        "- `ls ./gone/a && go test -run TestGone ./gone/b` passes.",
+      ]))
+      first = "go test -run TestGone ./gone/a"
+      second = "ls ./gone/a && go test -run TestGone ./gone/b"
+      self.assertEqual(self._warnings(repo), [
+        self.name_line("S01", "TestGone", "-run", first),
+        self.path_line("S01", "./gone/a", first),
+        self.path_line("S01", "./gone/b", second),
+        self.path_line("S02", "./b/x.txt", "cat ./b/x.txt"),
+      ])
+
+  def test_CheckLineTargets_UnbalancedQuotes_Skipped(self) -> None:
+    with self._fresh() as repo:
+      self._promote(repo, "S01", "\n".join(["- `cat ./engine 'oops` prints it.", self.CONTROL]))
+      self.assertEqual(self._warnings(repo), [self.control()])
+
+  def test_CheckLineTargets_TreeWalk_OncePerCallAndOnlyWhenNeeded(self) -> None:
+    with self._fresh(2) as repo:
+      self._promote(repo, "S01", "- `go test -run TestNew ./internal/cli` passes.",
+                    Failing_tests="- `TestNew`: fails first.")
+      self._promote(repo, "S02", "- `go test -run TestNew ./internal/cli` passes.",
+                    Failing_tests="- `TestNew`: fails first.")
+      state = repo.state()
+      ids = [item.id for item in state.index.items]
+      with patch("slicer.refs.walk_files", wraps=refs.walk_files) as walk:
+        self.assertEqual(check.check_line_targets(state, ids), [])
+        self.assertEqual(walk.call_count, 0)
+        for item_id in ids:
+          state.slices[item_id].section("Failing tests").body = "- prose"
+        self.assertEqual(check.check_line_targets(state, ids), [
+          self.name_line(item_id, "TestNew", "-run", "go test -run TestNew ./internal/cli")
+          for item_id in ids
+        ])
+        self.assertEqual(walk.call_count, 1)
+
+  def test_Promote_MissingCheckPath_PrintsWarningJsonUnchanged(self) -> None:
+    with self._fresh(2) as repo:
+      line = self.path_line("S01", "./engine", "gofmt -l ./engine")
+      draft = self._draft(repo, "- `gofmt -l ./engine` prints nothing.")
+      code, out, err = repo.run("promote", "S01", "--file", draft)
+      self.assertEqual(code, 0, err)
+      self.assertEqual(out.rstrip("\n").split("\n")[-1], f"warn: {line}")
+      code, out, err = repo.run("promote", "S02", "--file", draft, "--json")
+      self.assertEqual(code, 0, err)
+      self.assertNotIn("warn:", out)
+      payload = json.loads(out)
+      self.assertEqual(payload, repo.state().slices["S02"].to_dict())
 
 
 class UnspecifiedWarningTests(unittest.TestCase):

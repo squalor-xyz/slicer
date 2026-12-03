@@ -19840,7 +19840,7 @@
       "id": "s479",
       "title": "flag Check lines whose path argument does not exist in the tree",
       "short_title": "flag Check lines whose path argument does not exist in the tree",
-      "status": "open",
+      "status": "review",
       "has_slice": true,
       "depends_on": [],
       "note_records": [
@@ -19850,6 +19850,20 @@
           "text": "**2026-12-03** — **2026-12-03** — merged in s481, s482, s488 (owner decision): flag Check lines whose path arguments do not exist in the worktree, before round 1; and a test-runner Check line (e.g. `go test -run NAME`, unittest -k) that names no existing test, since it exits 0 with nothing run.",
           "created_at": "2026-12-03T16:59:27Z",
           "attempt": 0,
+          "by": "Jon Robbins",
+          "verified_by": "",
+          "verified_at": "",
+          "stale_after": "",
+          "retracted_by": "",
+          "retracted_at": "",
+          "retracted_reason": ""
+        },
+        {
+          "id": "75740d82-a770-4f03-b7a5-0bd8780079c1",
+          "kind": "",
+          "text": "**2026-12-03** — check and promote now warn when a live slice's Check command names a project path that does not exist in the checkout, or a literal -run / -k test name that no file in the tree holds. Paths named in the files_section and names in Failing tests are exempt. The warning is advisory: exit status and JSON shapes are unchanged. Full suite: 3545 tests pass.",
+          "created_at": "2026-12-03T18:43:10Z",
+          "attempt": 1,
           "by": "Jon Robbins",
           "verified_by": "",
           "verified_at": "",
@@ -19876,7 +19890,7 @@
         "importance": 2,
         "urgency": 2,
         "effort": null,
-        "attempts": 0
+        "attempts": 1
       }
     },
     {

@@ -191,6 +191,24 @@ class Finding:
   lines: list[int] = field(default_factory=list)
 
 
+def walk_files(root: Path) -> list[str]:
+  """Root-relative paths of the files under `root`, in a fixed order.
+
+  Skips what `store.discover_all` skips: dot-directories, `node_modules` and
+  symlinks. The order is the walk's: a directory's files by name, then each of
+  its subdirectories by name, so the same tree always gives the same list.
+  """
+  found: list[str] = []
+  for here, dirnames, filenames in os.walk(root, followlinks=False):
+    dirnames[:] = sorted(n for n in dirnames if not n.startswith(".") and n != "node_modules")
+    for name in sorted(filenames):
+      full = Path(here) / name
+      if full.is_symlink():
+        continue
+      found.append(full.relative_to(root).as_posix())
+  return found
+
+
 class Checker:
   """Resolves references against the files under a project root.
 
@@ -204,16 +222,10 @@ class Checker:
     self._files: dict[str, list[str] | None] = {}
 
   def _walk(self) -> dict[str, list[str]]:
-    """Basename -> root-relative paths. Skips what `store.discover_all` skips:
-    dot-directories, `node_modules` and symlinks."""
+    """Basename -> root-relative paths, from `walk_files`."""
     index: dict[str, list[str]] = {}
-    for here, dirnames, filenames in os.walk(self.root, followlinks=False):
-      dirnames[:] = sorted(n for n in dirnames if not n.startswith(".") and n != "node_modules")
-      for name in sorted(filenames):
-        full = Path(here) / name
-        if full.is_symlink():
-          continue
-        index.setdefault(name, []).append(full.relative_to(self.root).as_posix())
+    for rel in walk_files(self.root):
+      index.setdefault(rel.rsplit("/", 1)[-1], []).append(rel)
     return index
 
   def resolve(self, path: str) -> tuple[str | None, list[str]]:
