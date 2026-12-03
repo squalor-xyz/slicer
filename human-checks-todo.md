@@ -15,3 +15,7 @@ Tick a box when the check is done, or delete the line. Write `-> SNNN` after a c
 ## s451 (run ork-20261111-213809-6e14, 2026-11-12)
 
 - [ ] [AFTER LAND] In a scratch clone with the driver configured, edit different sections of one slice on two branches with `slicer edit`, merge, and see no conflict and `slicer check` pass.
+
+## s518 (run ork-20261203-172910-2cd6a582, 2026-12-03)
+
+- [ ] Run `PYTHONPATH=src python3 -m slicer relay-run stats --json` on this repo's

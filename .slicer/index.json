@@ -21038,7 +21038,7 @@
       "id": "s518",
       "title": "relay-run stats --json: add a by_model aggregate (role, vendor, model)",
       "short_title": "relay-run stats --json: add a by_model aggregate (role, vendor, model)",
-      "status": "review",
+      "status": "done",
       "has_slice": true,
       "depends_on": [],
       "note_records": [
