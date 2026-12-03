@@ -1,0 +1,39 @@
+{
+  "id": "s520",
+  "title": "have promote print render output before the advisory warn lines so the warnings end the text output",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261203-182253-9c64ceca, project slicer, item s479:\n\nhave promote print render output before the advisory warn lines so the warnings end the text output\n\nEvidence: with --render, promote text ends with \"rendered 3 file(s)\" after the warn: lines, so a reader scanning the tail misses the warnings"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

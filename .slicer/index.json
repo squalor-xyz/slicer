@@ -2,7 +2,7 @@
   "version": 11,
   "id_prefix": "s",
   "id_width": 2,
-  "next_id": 520,
+  "next_id": 521,
   "preamble": "",
   "passes": [
     {
@@ -21153,6 +21153,34 @@
         "parent": "",
         "cites": [],
         "key": "tool-feedback-slicer-40648d98",
+        "pass": "",
+        "group": "",
+        "reason": "",
+        "importance": 2,
+        "urgency": 2,
+        "effort": null,
+        "attempts": 0
+      }
+    },
+    {
+      "id": "s520",
+      "title": "have promote print render output before the advisory warn lines so the warnings end the text output",
+      "short_title": "have promote print render output before the advisory warn lines so the warnings end the text output",
+      "status": "open",
+      "has_slice": true,
+      "depends_on": [],
+      "note_records": [],
+      "claim": null,
+      "fields": {
+        "size": "",
+        "flags": [],
+        "trees": [],
+        "trees_literal": false,
+        "findings": "",
+        "discovered_from": "s479",
+        "parent": "",
+        "cites": [],
+        "key": "tool-feedback-slicer-0dc99bd9",
         "pass": "",
         "group": "",
         "reason": "",
