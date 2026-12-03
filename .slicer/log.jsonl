@@ -3112,3 +3112,47 @@
 {"when": "2026-12-03T17:37:58Z", "item": "s518", "action": "note", "from": "", "to": "", "note": "Human checks at approval (s518):", "by": "Jon Robbins"}
 {"when": "2026-12-03T17:37:59Z", "item": "s518", "action": "note", "from": "", "to": "", "note": "`relay-run stats --json` ends in a `by_model` array: one row", "by": "Jon Robbins"}
 {"when": "2026-12-03T17:37:59Z", "item": "s518", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
+{"when": "2026-12-03T16:59:18Z", "item": "s494", "action": "retire", "from": "open", "to": "retired", "note": "already done: `slicer changelog add --stdin` reads the entry text from stdin (owner decision 2026-12-03)"}
+{"when": "2026-12-03T16:59:18Z", "item": "s498", "action": "retire", "from": "open", "to": "retired", "note": "already done: `slicer edit --file FILE` and `--stdin` read the section body (owner decision 2026-12-03)"}
+{"when": "2026-12-03T16:59:18Z", "item": "s509", "action": "retire", "from": "open", "to": "retired", "note": "already done: `slicer edit --file FILE` and `--stdin` read the section body (owner decision 2026-12-03)"}
+{"when": "2026-12-03T16:59:18Z", "item": "s516", "action": "retire", "from": "open", "to": "retired", "note": "already done: `slicer edit --file FILE` and `--stdin` read the section body (owner decision 2026-12-03)"}
+{"when": "2026-12-03T16:59:18Z", "item": "s517", "action": "retire", "from": "open", "to": "retired", "note": "already done: `slicer edit --file FILE` and `--stdin` read the section body (owner decision 2026-12-03)"}
+{"when": "2026-12-03T16:59:18Z", "item": "s489", "action": "retire", "from": "open", "to": "retired", "note": "already done: `slicer edit --file FILE` and `--stdin` read the section body (owner decision 2026-12-03)"}
+{"when": "2026-12-03T16:59:19Z", "item": "s491", "action": "retire", "from": "open", "to": "retired", "note": "filed in the wrong project: about an ork item, not slicer (owner decision 2026-12-03)"}
+{"when": "2026-12-03T16:59:19Z", "item": "s492", "action": "retire", "from": "open", "to": "retired", "note": "filed in the wrong project: about an ork item, not slicer (owner decision 2026-12-03)"}
+{"when": "2026-12-03T16:59:19Z", "item": "s495", "action": "retire", "from": "open", "to": "retired", "note": "filed in the wrong project: about an ork item, not slicer (owner decision 2026-12-03)"}
+{"when": "2026-12-03T16:59:19Z", "item": "s474", "action": "retire", "from": "open", "to": "retired", "note": "duplicate, merged into s473 (owner decision 2026-12-03)"}
+{"when": "2026-12-03T16:59:19Z", "item": "s475", "action": "retire", "from": "open", "to": "retired", "note": "duplicate, merged into s473 (owner decision 2026-12-03)"}
+{"when": "2026-12-03T16:59:19Z", "item": "s477", "action": "retire", "from": "open", "to": "retired", "note": "duplicate, merged into s473 (owner decision 2026-12-03)"}
+{"when": "2026-12-03T16:59:20Z", "item": "s478", "action": "retire", "from": "open", "to": "retired", "note": "duplicate, merged into s473 (owner decision 2026-12-03)"}
+{"when": "2026-12-03T16:59:20Z", "item": "s486", "action": "retire", "from": "open", "to": "retired", "note": "duplicate, merged into s473 (owner decision 2026-12-03)"}
+{"when": "2026-12-03T16:59:20Z", "item": "s504", "action": "retire", "from": "open", "to": "retired", "note": "duplicate, merged into s473 (owner decision 2026-12-03)"}
+{"when": "2026-12-03T16:59:20Z", "item": "s481", "action": "retire", "from": "open", "to": "retired", "note": "duplicate, merged into s479 (owner decision 2026-12-03)"}
+{"when": "2026-12-03T16:59:20Z", "item": "s482", "action": "retire", "from": "open", "to": "retired", "note": "duplicate, merged into s479 (owner decision 2026-12-03)"}
+{"when": "2026-12-03T16:59:20Z", "item": "s488", "action": "retire", "from": "open", "to": "retired", "note": "duplicate, merged into s479 (owner decision 2026-12-03)"}
+{"when": "2026-12-03T16:59:20Z", "item": "s501", "action": "retire", "from": "open", "to": "retired", "note": "duplicate, merged into s500 (owner decision 2026-12-03)"}
+{"when": "2026-12-03T16:59:21Z", "item": "s502", "action": "retire", "from": "open", "to": "retired", "note": "duplicate, merged into s500 (owner decision 2026-12-03)"}
+{"when": "2026-12-03T16:59:21Z", "item": "s505", "action": "retire", "from": "open", "to": "retired", "note": "duplicate, merged into s500 (owner decision 2026-12-03)"}
+{"when": "2026-12-03T16:59:21Z", "item": "s506", "action": "retire", "from": "open", "to": "retired", "note": "duplicate, merged into s500 (owner decision 2026-12-03)"}
+{"when": "2026-12-03T16:59:26Z", "item": "s473", "action": "note", "from": "", "to": "", "note": "**2026-12-03** — merged in s474, s475, s477, s478, s486, s50", "by": "Jon Robbins"}
+{"when": "2026-12-03T16:59:27Z", "item": "s479", "action": "note", "from": "", "to": "", "note": "**2026-12-03** — merged in s481, s482, s488 (owner decision)", "by": "Jon Robbins"}
+{"when": "2026-12-03T16:59:27Z", "item": "s500", "action": "note", "from": "", "to": "", "note": "**2026-12-03** — merged in s501, s502, s505, s506 (owner dec", "by": "Jon Robbins"}
+{"when": "2026-12-03T16:59:27Z", "item": "s473", "action": "set", "from": "", "to": "", "note": "pass_key -→v1.23"}
+{"when": "2026-12-03T16:59:27Z", "item": "s479", "action": "set", "from": "", "to": "", "note": "pass_key -→v1.23"}
+{"when": "2026-12-03T16:59:27Z", "item": "s500", "action": "set", "from": "", "to": "", "note": "pass_key -→v1.23"}
+{"when": "2026-12-03T16:59:27Z", "item": "s464", "action": "set", "from": "", "to": "", "note": "pass_key -→v1.23"}
+{"when": "2026-12-03T16:59:28Z", "item": "s496", "action": "set", "from": "", "to": "", "note": "pass_key -→v1.23"}
+{"when": "2026-12-03T16:59:28Z", "item": "s497", "action": "set", "from": "", "to": "", "note": "pass_key -→v1.23"}
+{"when": "2026-12-03T16:59:28Z", "item": "s499", "action": "set", "from": "", "to": "", "note": "pass_key -→v1.23"}
+{"when": "2026-12-03T16:59:28Z", "item": "s493", "action": "set", "from": "", "to": "", "note": "pass_key -→v1.23"}
+{"when": "2026-12-03T16:59:36Z", "item": "pass.v1.23", "action": "prose", "from": "", "to": "v1.23", "note": "add-pass"}
+{"when": "2026-12-03T17:05:10Z", "item": "s464", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-03T17:05:10Z", "item": "s496", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-03T17:05:11Z", "item": "s500", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-03T17:05:18Z", "item": "s500", "action": "edit", "from": "", "to": "", "note": "Why"}
+{"when": "2026-12-03T17:11:38Z", "item": "s499", "action": "retire", "from": "open", "to": "retired", "note": "invalid (owner decision 2026-12-03): start changes the item's status, which ROADMAP shows, so 2 lines change by design; render already skips byte-identical files (render.py:751-761); a large diff means the committed render was already stale"}
+{"when": "2026-12-03T17:11:49Z", "item": "s473", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-03T17:11:49Z", "item": "s479", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-03T17:11:50Z", "item": "s497", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-03T17:11:51Z", "item": "s493", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-03T17:11:56Z", "item": "s493", "action": "edit", "from": "", "to": "", "note": "Implement"}
