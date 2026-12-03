@@ -704,7 +704,7 @@ def promote(
   item = state.index.get(item_id)
   if item is None:
     raise StateError(f"no such item: {item_id}", code="no_such_item")
-  if item.has_slice and not force:
+  if item.has_slice and not force and state.find_slice_file(item_id) is not None:
     raise StateError(f"{item_id} already has a slice; pass --force to overwrite it")
   if source is not None:
     sl = _slice_from_source(source, item, cfg, source_path)

@@ -19361,10 +19361,25 @@
       "id": "s464",
       "title": "when has_slice is set and the slice file is absent, promote should write the file instead of requiring --force",
       "short_title": "when has_slice is set and the slice file is absent, promote should write the file instead of requiring --force",
-      "status": "open",
+      "status": "review",
       "has_slice": true,
       "depends_on": [],
-      "note_records": [],
+      "note_records": [
+        {
+          "id": "c339a7a5-72e3-4dfc-b9a0-2c6d0d1c47a8",
+          "kind": "",
+          "text": "**2026-12-03** — promote now refuses without --force only when a slice file is on disk; an item marked has_slice whose file is missing is promoted (seeded or from --file) without --force, and check then reports no problem for it.",
+          "created_at": "2026-12-03T18:07:29Z",
+          "attempt": 1,
+          "by": "Jon Robbins",
+          "verified_by": "",
+          "verified_at": "",
+          "stale_after": "",
+          "retracted_by": "",
+          "retracted_at": "",
+          "retracted_reason": ""
+        }
+      ],
       "claim": null,
       "fields": {
         "size": "S",
@@ -19382,7 +19397,7 @@
         "importance": 2,
         "urgency": 2,
         "effort": 1,
-        "attempts": 0
+        "attempts": 1
       }
     },
     {

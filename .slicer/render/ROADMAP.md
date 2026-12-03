@@ -27,13 +27,13 @@
 - No canonical database or home-directory state store: `~/.slicer/` is not a canonical
   state directory; canonical state stays in git-tracked JSON inside the checkout.
 
-505 items · — 28 · done 436 · retired 41
+505 items · — 27 · done 436 · retired 41 · review 1
 
 ## v1.23
 
 | # | Slice | Title | Size | Effort | Trees | Findings | Status |
 |---|---|---|---|---|---|---|---|
-| 1 | [s464](slices/s464.md) | when has_slice is set and the slice file is absent, promote should write the file instead of requiring --force | S | 1 |  | ork tool feedback, run ork-20261117-215053-c643 (S402); merged with s465 | — |
+| 1 | [s464](slices/s464.md) | when has_slice is set and the slice file is absent, promote should write the file instead of requiring --force | S | 1 |  | ork tool feedback, run ork-20261117-215053-c643 (S402); merged with s465 | review |
 | 2 | [s473](slices/s473.md) | warn at spec time when a slice has a title and notes but empty Files, Failing tests, Implement and Check sections |  | - |  |  | — |
 | 3 | [s479](slices/s479.md) | flag Check lines whose path argument does not exist in the tree |  | - |  |  | — |
 | 4 | [s493](slices/s493.md) | Accept the shared feedback entry in slicer feedback and dedupe by its key | S | - |  |  | — |
