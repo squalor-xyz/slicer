@@ -683,6 +683,18 @@ def spec_gaps(state: State, item: Item) -> tuple[list[str], list[str]]:
   return empty, placeholder_sections(sl)
 
 
+def live_spec_gaps(state: State, item: Item) -> tuple[list[str], list[str]]:
+  """`spec_gaps` for an open or started item, the pool `next` draws from; none otherwise.
+
+  `check` and `show` report a gap only where it still holds work back: a done, parked or
+  retired stub keeps its history as written.
+  """
+  cfg = state.config
+  if item.status not in {cfg.open_status, cfg.started_status} - {""}:
+    return [], []
+  return spec_gaps(state, item)
+
+
 def _missing_spec(state: State, item: Item) -> list[str]:
   """Empty required headings, then placeholder headings. A row with no slice is not this case."""
   empty, placeholders = spec_gaps(state, item)

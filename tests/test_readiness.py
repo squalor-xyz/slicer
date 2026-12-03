@@ -292,6 +292,84 @@ class ReadinessTests(unittest.TestCase):
       repo.run("edit", "S01", "--section", "Check", "--text", "changed")
       self.assertRegex(repo.run("show", "S01")[1], r"Ready: stale \(Ada, ")
 
+  def stub(self, repo: support.TempRepo, item_id: str = "S02") -> None:
+    """Add a slice whose required sections are all empty, as `promote` writes it."""
+    repo.run("add", "a stub")
+    code, _, err = repo.run("promote", item_id)
+    self.assertEqual(code, 0, err)
+
+  def test_Ready_EmptyRequiredSection_IsUnspecifiedAndWritesNothing(self) -> None:
+    with self.repo() as repo:
+      self.stub(repo)
+      before = repo.read(".slicer/index.json"), repo.read(".slicer/log.jsonl")
+      code, out, _ = repo.run("ready", "S02", "--by", "Ada", "--json")
+      self.assertEqual(code, 2, out)
+      self.assertEqual(self.error_code(out), "unspecified")
+      self.assertIn("missing Implement, Check", out)
+      self.assertIn("slicer edit S02 --section NAME", out)
+      self.assertEqual((repo.read(".slicer/index.json"), repo.read(".slicer/log.jsonl")), before)
+      self.assertIs(self.ready_of(repo, "S02"), False)
+
+  def test_Ready_DoneStub_IsStillUnspecified(self) -> None:
+    with self.repo() as repo:
+      self.stub(repo)
+      self.assertEqual(repo.run("set", "S02", "--status", "done")[0], 0)
+      code, out, _ = repo.run("ready", "S02", "--by", "Ada", "--json")
+      self.assertEqual(code, 2, out)
+      self.assertEqual(self.error_code(out), "unspecified")
+
+  def test_Ready_PlaceholderFailingTests_IsUnspecified(self) -> None:
+    with self.repo() as repo:
+      code, _, err = repo.run("edit", "S01", "--section", "Failing tests", "--text", "add tests later")
+      self.assertEqual(code, 0, err)
+      code, out, _ = repo.run("ready", "S01", "--by", "Ada", "--json")
+      self.assertEqual(code, 2, out)
+      self.assertEqual(self.error_code(out), "unspecified")
+      self.assertIn("missing Failing tests", out)
+      self.assertIs(self.ready_of(repo), False)
+
+  def test_Show_UnspecifiedSlice_JsonListsMissingHeadings(self) -> None:
+    with self.repo() as repo:
+      self.stub(repo)
+      repo.run("edit", "S02", "--section", "Failing tests", "--text", "add tests later")
+      for lean in ((), ("--lean",)):
+        with self.subTest(lean=lean):
+          code, out, err = repo.run("show", "S02", "--json", *lean)
+          self.assertEqual(code, 0, err)
+          payload = json.loads(out)
+          self.assertEqual(payload["unspecified"], ["Implement", "Check", "Failing tests"])
+          keys = list(payload)
+          self.assertEqual(keys[keys.index("ready") + 1], "unspecified")
+
+  def test_Show_SpecifiedSlice_JsonOmitsUnspecified(self) -> None:
+    with self.repo() as repo:
+      self.stub(repo)
+      self.assertEqual(json.loads(repo.run("show", "S02", "--json")[1])["unspecified"],
+                       ["Implement", "Check"])
+      repo.run("edit", "S02", "--section", "Implement", "--text", "Do the thing.")
+      repo.run("edit", "S02", "--section", "Check", "--text", "The thing works.")
+      self.assertNotIn("unspecified", json.loads(repo.run("show", "S02", "--json")[1]))
+
+  def test_Show_UnspecifiedSlice_TextAddsLineWithEditHints(self) -> None:
+    with self.repo() as repo:
+      self.stub(repo)
+      code, out, err = repo.run("show", "S02")
+      self.assertEqual(code, 0, err)
+      self.assertEqual(
+        out.rstrip("\n").split("\n")[-1],
+        "S02 is unspecified: Implement and Check are empty; fill with "
+        "`slicer edit S02 --section Implement` and `slicer edit S02 --section Check`",
+      )
+      self.assertNotIn("is unspecified", repo.run("show", "S01")[1])
+
+  def test_Show_DoneStub_ReportsNoUnspecified(self) -> None:
+    with self.repo() as repo:
+      self.stub(repo)
+      self.assertIn("unspecified", json.loads(repo.run("show", "S02", "--json")[1]))
+      self.assertEqual(repo.run("set", "S02", "--status", "done")[0], 0)
+      self.assertNotIn("unspecified", json.loads(repo.run("show", "S02", "--json")[1]))
+      self.assertNotIn("is unspecified", repo.run("show", "S02")[1])
+
 
 class DigestTests(unittest.TestCase):
   def slice(self, **kw: object) -> model.Slice:

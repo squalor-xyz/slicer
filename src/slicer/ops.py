@@ -2113,7 +2113,8 @@ def mark_ready(state: State, item_id: str, *, by: str, note: str = "") -> Item:
 
   The record is a verdict, not a gate: nothing refuses an item for lacking one.
   Running it again refreshes the record, which is also how a stale one is renewed.
-  `by` and `note` are one line each, so the history entry stays one line.
+  `by` and `note` are one line each, so the history entry stays one line. An unspecified
+  slice, by the test `next` skips on, has nothing to check and is refused whatever its status.
   """
   item = state.index.require(item_id)
   by, note = (by or "").strip(), (note or "").strip()
@@ -2124,6 +2125,13 @@ def mark_ready(state: State, item_id: str, *, by: str, note: str = "") -> Item:
   sl = state.slices.get(item_id)
   if sl is None:
     raise StateError(f"{item_id} has no slice; run `slicer promote {item_id}` first", code="no_slice")
+  missing = _missing_spec(state, item)
+  if missing:
+    raise StateError(
+      f"{item_id} is unspecified: missing {', '.join(missing)}; fill them with "
+      f"slicer edit {item_id} --section NAME before recording a spec check",
+      code="unspecified",
+    )
   item.readiness = Readiness(by=by, at=_now(), note=note, digest=spec_digest(sl))
   state.save_index()
   _record(state, item_id, "ready", note=note, by=by)

@@ -215,6 +215,9 @@ class VagueAcceptanceTests(unittest.TestCase):
     return repo
 
   def _promote(self, repo: support.TempRepo, item_id: str, **sections: str) -> None:
+    # Fill the required sections a case leaves out, so only the vague line under test warns.
+    sections.setdefault("Implement", "Do the thing.")
+    sections.setdefault("Check", "- `true` exits 0.")
     body = "".join(f"### {name.replace('_', ' ')}\n{text}\n\n" for name, text in sections.items())
     repo.write("draft.md", f"## a thing\n\n{body}")
     code, _, err = repo.run("promote", item_id, "--file", str(repo.root / "draft.md"), "--render")
@@ -310,6 +313,110 @@ class VagueAcceptanceTests(unittest.TestCase):
           self.assertEqual(flagged, expected)
       sl.sections = [s for s in sl.sections if s.heading != "Failing tests"]
       self.assertEqual(queries.placeholder_sections(sl), [])
+
+
+class UnspecifiedWarningTests(unittest.TestCase):
+  """An open or started slice with an empty required section gets one `check` warning (s473)."""
+
+  @staticmethod
+  def line(item_id: str, headings: str) -> str:
+    return (
+      f"{item_id} / {headings}: empty; next skips it as unspecified until filled with "
+      f"slicer edit {item_id} --section NAME"
+    )
+
+  def _fresh(self, count: int) -> support.TempRepo:
+    repo = support.TempRepo()
+    repo.run("init")
+    for n in range(1, count + 1):
+      repo.run("add", f"thing {n}")
+    return repo
+
+  def _stub(self, repo: support.TempRepo, item_id: str) -> None:
+    code, _, err = repo.run("promote", item_id, "--render")
+    self.assertEqual(code, 0, err)
+
+  def _fill(self, repo: support.TempRepo, item_id: str, heading: str, text: str) -> None:
+    code, _, err = repo.run("edit", item_id, "--section", heading, "--text", text, "--render")
+    self.assertEqual(code, 0, err)
+
+  def _warnings(self, repo: support.TempRepo) -> list[str]:
+    code, out, err = repo.run("check", "--json")
+    self.assertEqual(code, 0, out + err)
+    return json.loads(out)["warnings"]
+
+  def test_Check_EmptyRequiredSections_WarnsOncePerItemInIndexOrder(self) -> None:
+    with self._fresh(3) as repo:
+      for item_id in ("S01", "S02", "S03"):
+        self._stub(repo, item_id)
+      self._fill(repo, "S03", "Implement", "Do the thing.")
+      self._fill(repo, "S02", "Implement", "Do the thing.")
+      self._fill(repo, "S02", "Check", "- `true` exits 0.")
+      self.assertEqual(self._warnings(repo), [
+        self.line("S01", "Implement, Check"),
+        self.line("S03", "Check"),
+      ])
+
+  def test_Check_StartedStub_Warns(self) -> None:
+    with self._fresh(1) as repo:
+      self._stub(repo, "S01")
+      code, _, err = repo.run("set", "S01", "--status", "started", "--render")
+      self.assertEqual(code, 0, err)
+      self.assertEqual(self._warnings(repo), [self.line("S01", "Implement, Check")])
+
+  def test_Check_SpecifiedSlice_HasNoUnspecifiedWarning(self) -> None:
+    with self._fresh(1) as repo:
+      self._stub(repo, "S01")
+      self._fill(repo, "S01", "Implement", "Do the thing.")
+      self.assertEqual(self._warnings(repo), [self.line("S01", "Check")])
+      self._fill(repo, "S01", "Check", "- `true` exits 0.")
+      self.assertEqual(self._warnings(repo), [])
+
+  def test_Check_DoneParkedOrRetiredStub_DoesNotWarn(self) -> None:
+    with self._fresh(4) as repo:
+      for item_id in ("S01", "S02", "S03", "S04"):
+        self._stub(repo, item_id)
+      for item_id, status in (("S01", "done"), ("S02", "parked"), ("S03", "retired")):
+        code, _, err = repo.run("set", item_id, "--status", status, "--render")
+        self.assertEqual(code, 0, err)
+      self.assertEqual(self._warnings(repo), [self.line("S04", "Implement, Check")])
+
+  def test_Check_PlaceholderFailingTestsOnly_WarnsOnlyTheVagueLine(self) -> None:
+    with self._fresh(1) as repo:
+      self._stub(repo, "S01")
+      self._fill(repo, "S01", "Failing tests", "- add tests for the new flag")
+      self.assertEqual(self._warnings(repo), [
+        "S01 / Failing tests: no backticked test name",
+        self.line("S01", "Implement, Check"),
+      ])
+      self._fill(repo, "S01", "Implement", "Do the thing.")
+      self._fill(repo, "S01", "Check", "- `true` exits 0.")
+      self.assertEqual(self._warnings(repo), ["S01 / Failing tests: no backticked test name"])
+
+  def test_Check_EmptyRequiredSectionsConfig_DoesNotWarn(self) -> None:
+    with self._fresh(1) as repo:
+      self._stub(repo, "S01")
+      self.assertEqual(self._warnings(repo), [self.line("S01", "Implement, Check")])
+      code, _, err = repo.run("config", "required_sections", "[]")
+      self.assertEqual(code, 0, err)
+      self.assertEqual(self._warnings(repo), [])
+
+  def test_Check_UnspecifiedStub_StaysOkAndExitsZero(self) -> None:
+    with self._fresh(1) as repo:
+      self._stub(repo, "S01")
+      code, out, err = repo.run("check")
+      self.assertEqual(code, 0, out + err)
+      self.assertIn(f"warn: {self.line('S01', 'Implement, Check')}", out)
+      code, out, err = repo.run("check", "--json")
+      self.assertEqual(code, 0, out + err)
+      report = json.loads(out)
+      self.assertIs(report["ok"], True)
+      self.assertIn(self.line("S01", "Implement, Check"), report["warnings"])
+
+  def test_Check_RowWithoutSlice_DoesNotWarn(self) -> None:
+    with self._fresh(2) as repo:
+      self._stub(repo, "S02")
+      self.assertEqual(self._warnings(repo), [self.line("S02", "Implement, Check")])
 
 
 if __name__ == "__main__":

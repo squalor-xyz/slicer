@@ -982,11 +982,19 @@ def cmd_show(args: argparse.Namespace) -> int:
   text = render.render_slice(
     sl, state.config, state.template("slice.md"), item.rendered_notes, header,
   ).decode("utf-8")
+  # The gap `next` skips on, for an open or started slice; the key and line are absent without one.
+  empty, placeholders = queries.live_spec_gaps(state, item)
+  missing = empty + [heading for heading in placeholders if heading not in empty]
+  gap: dict[str, object] = {"unspecified": missing} if missing else {}
+  gap_lines = []
+  if missing:
+    what, edits = cli_common._spec_gap_words(item.id, missing, placeholders)
+    gap_lines.append(f"{item.id} is unspecified: {what}; fill with {edits}")
   _emit(args, item.to_dict() | _note_fields(item, manifest) | {
-    "ready": queries.ready_state(state, item),
+    "ready": queries.ready_state(state, item), **gap,
     "slice": sl.to_dict(), "paths": queries.item_file_paths(state, item.id),
     "citations": resolved, "slivers": sliver_rows,
-  }, "\n".join([text, *sliver_lines, *_ready_line(state, item),
+  }, "\n".join([text, *sliver_lines, *gap_lines, *_ready_line(state, item),
                 *_pack_text(item, sl, manifest, notes=False)]))
   return OK
 

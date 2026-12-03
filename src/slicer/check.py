@@ -122,6 +122,7 @@ def run(state: State) -> tuple[CheckReport, dict[str, bytes], render.RenderDiff]
   report.warnings.extend(_gitignore_lines(state))
   report.warnings.extend(_prompt_warnings(state))
   report.warnings.extend(_vague_acceptance_warnings(state))
+  report.warnings.extend(unspecified_warnings(state))
   pin = ai.pin_mismatch(state.config.relay_contract)
   if pin is not None:
     report.warnings.append(pin)
@@ -162,6 +163,23 @@ def vague_acceptance(state: State, item_id: str) -> list[str]:
 
 def _vague_acceptance_warnings(state: State) -> list[str]:
   return [line for item in state.index.items for line in vague_acceptance(state, item.id)]
+
+
+def unspecified_warnings(state: State) -> list[str]:
+  """One advisory line per open or started slice with an empty required section.
+
+  The test is `queries.live_spec_gaps`, the one `next` skips on. A placeholder Failing
+  tests section is left to `vague_acceptance`, so one gap never gets two lines.
+  """
+  lines: list[str] = []
+  for item in state.index.items:
+    empty, _ = queries.live_spec_gaps(state, item)
+    if empty:
+      lines.append(
+        f"{item.id} / {', '.join(empty)}: empty; next skips it as unspecified until filled "
+        f"with slicer edit {item.id} --section NAME"
+      )
+  return lines
 
 
 def _prompt_warnings(state: State) -> list[str]:
