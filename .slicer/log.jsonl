@@ -3166,3 +3166,4 @@
 {"when": "2026-12-03T18:10:32Z", "item": "s473", "action": "status", "from": "open", "to": "started", "note": "", "by": "Jon Robbins"}
 {"when": "2026-12-03T18:21:27Z", "item": "s473", "action": "note", "from": "", "to": "", "note": "check warns once per open or started slice with an empty req", "by": "Jon Robbins"}
 {"when": "2026-12-03T18:21:27Z", "item": "s473", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
+{"when": "2026-12-03T18:21:27Z", "item": "s473", "action": "status", "from": "review", "to": "done", "note": "Landed s473", "by": "Jon Robbins"}

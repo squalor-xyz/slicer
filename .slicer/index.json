@@ -19628,7 +19628,7 @@
       "id": "s473",
       "title": "warn at spec time when a slice has a title and notes but empty Files, Failing tests, Implement and Check sections",
       "short_title": "warn at spec time when a slice has a title and notes but empty Files, Failing tests, Implement and Check sections",
-      "status": "review",
+      "status": "done",
       "has_slice": true,
       "depends_on": [],
       "note_records": [
