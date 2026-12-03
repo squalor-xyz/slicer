@@ -1,0 +1,39 @@
+{
+  "id": "s508",
+  "title": "a merge that brings in a retired slice should leave that slice file in the retired folder",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261202-122416-5d5967f3, project ork, item S834:\n\na merge that brings in a retired slice should leave that slice file in the retired folder\n\nEvidence: after merging main, slicer check reported S828 slice file is in the wrong folder for status retired; slicer retire moved .slicer/slices/S828.json to .slicer/slices/retired/S828.json and check then passed"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

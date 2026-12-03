@@ -1,0 +1,39 @@
+{
+  "id": "s511",
+  "title": "re-anchor Files line ranges when a dependency lands",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The spec-check reported this as tool feedback (friction) on slicer in spec check of S835, project ork, item S835:\n\nre-anchor Files line ranges when a dependency lands\n\nEvidence: S835 cites api_test.go:592-624 for TestAPISpecKeepsSectionsWhenAKeyCannotBeRead (now :779), docs/guide.md:1445-1448 (paragraph now :1499) and docs/design.md:2980-2984 (now :3082); the symbols still exist"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

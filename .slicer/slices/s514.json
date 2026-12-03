@@ -1,0 +1,39 @@
+{
+  "id": "s514",
+  "title": "warn when a spec's Implement step says \"CHANGELOG.md: one bullet\" or its Files list CHANGELOG.md, since AGENTS.md maps that to slicer changelog add",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The spec-check reported this as tool feedback (deterministic-check) on slicer in spec check of S385, project ork, item S385:\n\nwarn when a spec's Implement step says \"CHANGELOG.md: one bullet\" or its Files list CHANGELOG.md, since AGENTS.md maps that to slicer changelog add\n\nEvidence: S385 Files lists `CHANGELOG.md` and step 4 says \"CHANGELOG.md: one bullet\", while AGENTS.md Editing says never edit CHANGELOG.md"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

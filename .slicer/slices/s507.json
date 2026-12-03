@@ -1,0 +1,39 @@
+{
+  "id": "s507",
+  "title": "retire of an already-retired slice should record the folder move in git so the retired path is tracked",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261202-123136-aff658a4, project ork, item S855:\n\nretire of an already-retired slice should record the folder move in git so the retired path is tracked\n\nEvidence: slicer retire S828 left D .slicer/slices/S828.json and ?? .slicer/slices/retired/S828.json; git mv -f failed with fatal: bad source"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

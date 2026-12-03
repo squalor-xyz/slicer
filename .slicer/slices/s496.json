@@ -1,0 +1,39 @@
+{
+  "id": "s496",
+  "title": "Report which check failed and offer a one-step fix when `slicer check` stops on a stale render of a slice other than the one being checked",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The spec-check reported this as tool feedback (friction) on slicer in spec check of S722, project ork, item S722:\n\nReport which check failed and offer a one-step fix when `slicer check` stops on a stale render of a slice other than the one being checked\n\nEvidence: `slicer check --root /home/jon/code/squalor-xyz/ork` exited 1 with \"stale render: slices/S714.md: content differs from state at the same render format; run `slicer render`\". The stale slice is S714, not S722, so the Check line `slicer check` fails before the S722 work starts."
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

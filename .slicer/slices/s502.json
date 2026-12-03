@@ -1,0 +1,39 @@
+{
+  "id": "s502",
+  "title": "accept --render --strict on slicer show the same way slicer start does",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261201-145515-2408f80a, project ork, item S812:\n\naccept --render --strict on slicer show the same way slicer start does\n\nEvidence: slicer show S812 --render --strict exits 2 with unrecognized arguments; slicer start S812 --render --strict succeeds"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

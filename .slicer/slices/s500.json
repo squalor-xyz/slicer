@@ -1,0 +1,39 @@
+{
+  "id": "s500",
+  "title": "Say in the relay prompt that slicer show does not accept --render or --strict, since those flags belong on start and edit",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261201-095958-c83bb0ee, project ork, item S806:\n\nSay in the relay prompt that slicer show does not accept --render or --strict, since those flags belong on start and edit\n\nEvidence: slicer show S806 --render --strict exited 2 with unrecognized arguments"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

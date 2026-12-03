@@ -1,0 +1,39 @@
+{
+  "id": "s506",
+  "title": "accept show --render --strict or say those flags are start-only",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261202-122416-5d5967f3, project ork, item S834:\n\naccept show --render --strict or say those flags are start-only\n\nEvidence: slicer show S834 --render --strict failed with unrecognized arguments; slicer start S834 --render --strict succeeded"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

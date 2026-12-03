@@ -1,0 +1,39 @@
+{
+  "id": "s501",
+  "title": "accept show --render --strict or say show does not take those flags",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261201-100712-a4a0da9f, project ork, item S810:\n\naccept show --render --strict or say show does not take those flags\n\nEvidence: slicer show S810 --render --strict failed with unrecognized arguments; start and edit accept them"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

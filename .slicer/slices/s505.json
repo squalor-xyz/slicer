@@ -1,0 +1,39 @@
+{
+  "id": "s505",
+  "title": "Accept --render and --strict on slicer show, or drop those flags from the implementer show step",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261202-123136-aff658a4, project ork, item S855:\n\nAccept --render and --strict on slicer show, or drop those flags from the implementer show step\n\nEvidence: slicer show S855 --render --strict exited 2 with unrecognized arguments; slicer show S855 --root DIR printed the slice"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

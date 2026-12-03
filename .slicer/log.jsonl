@@ -3050,3 +3050,58 @@
 {"when": "2026-11-30T03:45:34Z", "item": "s492", "action": "promote", "from": "", "to": "", "note": ""}
 {"when": "2026-11-30T04:02:53Z", "item": "s493", "action": "add", "from": "", "to": "open", "note": "Accept the shared feedback entry in slicer feedback and dedupe by its key"}
 {"when": "2026-11-30T04:02:53Z", "item": "s493", "action": "note", "from": "", "to": "", "note": "slicer feedback today takes --kind friction|bug|feature, --i", "by": "Jon Robbins"}
+{"when": "2026-11-30T05:17:58Z", "item": "s494", "action": "add", "from": "", "to": "open", "note": "let changelog add read the text from a file or stdin so backticks in the text do not trip shell command-substitution checks"}
+{"when": "2026-11-30T05:17:58Z", "item": "s494", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-30T06:23:08Z", "item": "s495", "action": "add", "from": "", "to": "open", "note": "record S741 as depending on S729 so the order is enforced and not left to the Why text"}
+{"when": "2026-11-30T06:23:09Z", "item": "s495", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-30T06:44:30Z", "item": "s496", "action": "add", "from": "", "to": "open", "note": "Report which check failed and offer a one-step fix when `slicer check` stops on a stale render of a slice other than the one being checked"}
+{"when": "2026-11-30T06:44:31Z", "item": "s496", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-30T16:06:34Z", "item": "s497", "action": "add", "from": "", "to": "open", "note": "show why `ready` is false, or say it is the slice's own readiness flag."}
+{"when": "2026-11-30T16:06:34Z", "item": "s497", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-11-30T16:18:30Z", "item": "s498", "action": "add", "from": "", "to": "open", "note": "let `slicer edit --text` take the body from a file or stdin, so a section with an apostrophe needs no reword"}
+{"when": "2026-11-30T16:18:31Z", "item": "s498", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-01T03:16:07Z", "item": "s499", "action": "add", "from": "", "to": "open", "note": "slicer start --render should not rewrite ROADMAP when the slice does not change the roadmap"}
+{"when": "2026-12-01T03:16:07Z", "item": "s499", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-01T10:25:04Z", "item": "s500", "action": "add", "from": "", "to": "open", "note": "Say in the relay prompt that slicer show does not accept --render or --strict, since those flags belong on start and edit"}
+{"when": "2026-12-01T10:25:04Z", "item": "s500", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-01T10:35:21Z", "item": "s501", "action": "add", "from": "", "to": "open", "note": "accept show --render --strict or say show does not take those flags"}
+{"when": "2026-12-01T10:35:22Z", "item": "s501", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-01T10:35:22Z", "item": "s501", "action": "note", "from": "", "to": "", "note": "possible duplicate of s500", "by": "Jon Robbins"}
+{"when": "2026-12-01T15:36:58Z", "item": "s502", "action": "add", "from": "", "to": "open", "note": "accept --render --strict on slicer show the same way slicer start does"}
+{"when": "2026-12-01T15:36:58Z", "item": "s502", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-02T01:44:17Z", "item": "s503", "action": "add", "from": "", "to": "open", "note": "let `slicer edit --section` work on an item that has no slice yet, or let `slicer add` take a Why body"}
+{"when": "2026-12-02T01:44:17Z", "item": "s503", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-02T12:22:53Z", "item": "s504", "action": "add", "from": "", "to": "open", "note": "have `slicer check` or `slicer show` flag a slice whose Why, Files, Failing tests, Implement and Check sections are all empty, so a stub does not reach spec-check"}
+{"when": "2026-12-02T12:22:53Z", "item": "s504", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-02T12:22:53Z", "item": "s504", "action": "note", "from": "", "to": "", "note": "possible duplicate of s477, s478", "by": "Jon Robbins"}
+{"when": "2026-12-02T12:52:45Z", "item": "s505", "action": "add", "from": "", "to": "open", "note": "Accept --render and --strict on slicer show, or drop those flags from the implementer show step"}
+{"when": "2026-12-02T12:52:45Z", "item": "s505", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-02T12:53:46Z", "item": "s506", "action": "add", "from": "", "to": "open", "note": "accept show --render --strict or say those flags are start-only"}
+{"when": "2026-12-02T12:53:47Z", "item": "s506", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-02T12:53:47Z", "item": "s506", "action": "note", "from": "", "to": "", "note": "possible duplicate of s500, s501", "by": "Jon Robbins"}
+{"when": "2026-12-02T13:21:53Z", "item": "s507", "action": "add", "from": "", "to": "open", "note": "retire of an already-retired slice should record the folder move in git so the retired path is tracked"}
+{"when": "2026-12-02T13:21:53Z", "item": "s507", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-02T13:22:01Z", "item": "s508", "action": "add", "from": "", "to": "open", "note": "a merge that brings in a retired slice should leave that slice file in the retired folder"}
+{"when": "2026-12-02T13:22:02Z", "item": "s508", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-02T21:10:21Z", "item": "s509", "action": "add", "from": "", "to": "open", "note": "let slicer edit read the section body from a file or stdin so text with both backticks and an apostrophe can be written without shell quoting"}
+{"when": "2026-12-02T21:10:21Z", "item": "s509", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-02T21:10:22Z", "item": "s509", "action": "note", "from": "", "to": "", "note": "possible duplicate of s498", "by": "Jon Robbins"}
+{"when": "2026-12-02T23:16:12Z", "item": "s510", "action": "add", "from": "", "to": "open", "note": "Flag spec text that quotes a list's last element when the cited file shows a later element"}
+{"when": "2026-12-02T23:16:12Z", "item": "s510", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-03T02:57:13Z", "item": "s511", "action": "add", "from": "", "to": "open", "note": "re-anchor Files line ranges when a dependency lands"}
+{"when": "2026-12-03T02:57:13Z", "item": "s511", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-03T06:30:43Z", "item": "s512", "action": "add", "from": "", "to": "open", "note": "when a slice's dependency has landed, flag Files line anchors that the dependency's own changes moved, so specs written before the dependency landed get refreshed anchors"}
+{"when": "2026-12-03T06:30:43Z", "item": "s512", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-03T08:18:41Z", "item": "s513", "action": "add", "from": "", "to": "open", "note": "allow the read-only `slicer refs ID --root DIR` in spec-check sessions so anchor drift is resolved by the tool instead of by hand"}
+{"when": "2026-12-03T08:18:41Z", "item": "s513", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-03T08:36:48Z", "item": "s514", "action": "add", "from": "", "to": "open", "note": "warn when a spec's Implement step says \"CHANGELOG.md: one bullet\" or its Files list CHANGELOG.md, since AGENTS.md maps that to slicer changelog add"}
+{"when": "2026-12-03T08:36:48Z", "item": "s514", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-03T10:00:14Z", "item": "s515", "action": "add", "from": "", "to": "open", "note": "allow read-only slicer refs in the spec-check sandbox, since S859 Implement step 1 depends on it for drifted anchors"}
+{"when": "2026-12-03T10:00:14Z", "item": "s515", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-03T11:43:20Z", "item": "s516", "action": "add", "from": "", "to": "open", "note": "let slicer edit read a section body from a file or stdin so a section with both single quotes and backticks can be re-anchored under a no-heredoc allowlist"}
+{"when": "2026-12-03T11:43:20Z", "item": "s516", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-03T12:01:52Z", "item": "s517", "action": "add", "from": "", "to": "open", "note": "accept the section body from a file or stdin for slicer edit so a body with backticks needs no shell quoting"}
+{"when": "2026-12-03T12:01:52Z", "item": "s517", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-03T12:01:53Z", "item": "s517", "action": "note", "from": "", "to": "", "note": "possible duplicate of s509", "by": "Jon Robbins"}
+{"when": "2026-12-03T12:23:24Z", "item": "s518", "action": "add", "from": "", "to": "open", "note": "relay-run stats --json: add a by_model aggregate (role, vendor, model)"}
+{"when": "2026-12-03T12:23:29Z", "item": "s518", "action": "note", "from": "", "to": "", "note": "ork's relay report (ork S839/S916, ork adj 825) needs per-mo", "by": "Jon Robbins"}

@@ -1,0 +1,39 @@
+{
+  "id": "s498",
+  "title": "let `slicer edit --text` take the body from a file or stdin, so a section with an apostrophe needs no reword",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261130-161047-4422b102, project ork, item S737:\n\nlet `slicer edit --text` take the body from a file or stdin, so a section with an apostrophe needs no reword\n\nEvidence: the Failing tests body had \"ork's table\", and a single-quoted --text cannot hold an apostrophe, so I changed it to \"the table of ork\"."
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

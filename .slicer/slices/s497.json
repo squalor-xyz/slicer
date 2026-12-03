@@ -1,0 +1,39 @@
+{
+  "id": "s497",
+  "title": "show why `ready` is false, or say it is the slice's own readiness flag.",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The spec-check reported this as tool feedback (friction) on slicer in spec check of S746, project ork, item S746:\n\nshow why `ready` is false, or say it is the slice's own readiness flag.\n\nEvidence: `slicer show S746 --json --lean` returns `\"ready\":false`. `slicer check` fails with `stale render: slices/S746.md: content differs from state at the same render format; run slicer render`. The `Not in this slice` boundary has no body, and the Why section holds the exclusions (adj 786 and S757)."
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}
