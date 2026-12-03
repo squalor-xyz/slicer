@@ -3160,3 +3160,5 @@
 {"when": "2026-12-03T18:01:14Z", "item": "s464", "action": "status", "from": "open", "to": "started", "note": "", "by": "Jon Robbins"}
 {"when": "2026-12-03T18:07:29Z", "item": "s464", "action": "note", "from": "", "to": "", "note": "promote now refuses without --force only when a slice file i", "by": "Jon Robbins"}
 {"when": "2026-12-03T18:07:29Z", "item": "s464", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
+{"when": "2026-12-03T18:04:03Z", "item": "s519", "action": "add", "from": "", "to": "open", "note": "slice specs that tell the implementer to run `slicer changelog add` should use single-quoted text with no apostrophe, so the relay rule and the spec agree"}
+{"when": "2026-12-03T18:04:03Z", "item": "s519", "action": "promote", "from": "", "to": "", "note": ""}
