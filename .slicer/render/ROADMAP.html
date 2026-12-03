@@ -44,7 +44,7 @@
   happens through git, not a live shared service.<br>
 - No canonical database or home-directory state store: `~/.slicer/` is not a canonical<br>
   state directory; canonical state stays in git-tracked JSON inside the checkout.</p></div></section>
-<p class="summary">505 items · — 52 · done 435 · retired 18</p>
+<p class="summary">505 items · — 51 · done 435 · retired 18 · review 1</p>
 <h2>v1.22</h2>
 <table><thead><tr><th>#</th><th>ID</th><th>Title</th><th>Size</th><th>Effort</th><th>Trees</th><th>Findings</th><th>Status</th></tr></thead><tbody>
 <tr class="done"><td>1</td><td>s450</td><td>Keyed lookup for Index.get and CatalogRecord.get</td><td>S</td><td>1</td><td></td><td>s370&#x27;s reviewer: Index.get is a linear scan per miss, and CatalogRecord.get the same; left out of s370 (owner note 2026-11-03). Change: build a dict keyed by item id once per Index/CatalogRecord (invalidated when items change) and use it in get. Acceptance: (1) get returns the same item or None as before for every existing caller, with a test for hit, miss and an id added after the first get; (2) a test shows a miss no longer scans all items (counts comparisons or accesses); (3) the lazy-load behavior of s312 and s361 is unchanged and their tests pass; (4) python3 -m unittest discover -s tests -t tests and slicer check pass. · discovered from s370</td><td class="status">done</td></tr>
@@ -517,7 +517,7 @@
 <tr class="open"><td>397</td><td>s515</td><td>allow read-only slicer refs in the spec-check sandbox, since S859 Implement step 1 depends on it for drifted anchors</td><td></td><td>-</td><td></td><td></td><td class="status">—</td></tr>
 <tr class="open"><td>398</td><td>s516</td><td>let slicer edit read a section body from a file or stdin so a section with both single quotes and backticks can be re-anchored under a no-heredoc allowlist</td><td></td><td>-</td><td></td><td></td><td class="status">—</td></tr>
 <tr class="open"><td>399</td><td>s517</td><td>accept the section body from a file or stdin for slicer edit so a body with backticks needs no shell quoting</td><td></td><td>-</td><td></td><td></td><td class="status">—</td></tr>
-<tr class="open"><td>400</td><td>s518</td><td>relay-run stats --json: add a by_model aggregate (role, vendor, model)</td><td>S</td><td>-</td><td></td><td></td><td class="status">—</td></tr>
+<tr class="other"><td>400</td><td>s518</td><td>relay-run stats --json: add a by_model aggregate (role, vendor, model)</td><td>S</td><td>-</td><td></td><td></td><td class="status">review</td></tr>
 </tbody></table>
 <table><thead><tr><th>#</th><th>ID</th><th>Title</th><th>Size</th><th>Effort</th><th>Trees</th><th>Findings</th><th>Status</th></tr></thead><tbody>
 <tr class="done"><td>401</td><td>S36</td><td>No single where-am-I overview</td><td>M</td><td>-</td><td>slicer</td><td>review; ergonomics</td><td class="status">done</td></tr>

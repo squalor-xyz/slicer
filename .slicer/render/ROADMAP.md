@@ -27,7 +27,7 @@
 - No canonical database or home-directory state store: `~/.slicer/` is not a canonical
   state directory; canonical state stays in git-tracked JSON inside the checkout.
 
-505 items · — 52 · done 435 · retired 18
+505 items · — 51 · done 435 · retired 18 · review 1
 
 ## v1.22
 
@@ -598,7 +598,7 @@ Later (revisit after orchestrator use)
 | 397 | [s515](slices/s515.md) | allow read-only slicer refs in the spec-check sandbox, since S859 Implement step 1 depends on it for drifted anchors |  | - |  |  | — |
 | 398 | [s516](slices/s516.md) | let slicer edit read a section body from a file or stdin so a section with both single quotes and backticks can be re-anchored under a no-heredoc allowlist |  | - |  |  | — |
 | 399 | [s517](slices/s517.md) | accept the section body from a file or stdin for slicer edit so a body with backticks needs no shell quoting |  | - |  |  | — |
-| 400 | [s518](slices/s518.md) | relay-run stats --json: add a by_model aggregate (role, vendor, model) | S | - |  |  | — |
+| 400 | [s518](slices/s518.md) | relay-run stats --json: add a by_model aggregate (role, vendor, model) | S | - |  |  | review |
 
 ---
 

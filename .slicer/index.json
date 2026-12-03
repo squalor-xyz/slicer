@@ -20987,7 +20987,7 @@
       "id": "s518",
       "title": "relay-run stats --json: add a by_model aggregate (role, vendor, model)",
       "short_title": "relay-run stats --json: add a by_model aggregate (role, vendor, model)",
-      "status": "open",
+      "status": "review",
       "has_slice": true,
       "depends_on": [],
       "note_records": [
@@ -20997,6 +20997,34 @@
           "text": "**2026-12-03** — ork's relay report (ork S839/S916, ork adj 825) needs per-model work and effectiveness from the ledger, which already records each step's role, vendor, model, phase and gate verdict. Add to `slicer relay-run stats --json` a `by_model` array, one entry per (role, vendor, model) over the selected runs (honouring --since): steps, done (phase done), fail (phase fail), gate_pass and gate_fail (gate steps by recorded verdict, proxy as the existing gate counts), runs (distinct runs), and for implementer rows first_pass (runs with outcome pass, implementer_rounds >= 1 and fix_rounds 0 where this model ran round 1) and fix_rounds (implementer steps after round 1). Plain text output unchanged; --lean omits empty fields. Size S.\n\nThen S916 gets a spec: record `testdata/cli/slicer/relay-run-stats-by-model.json`, decode `by_model` in `internal/slicercli/types.go` (RelayReportStats), add `model` and `model_total` rows in `internal/relayreport/report.go` (fields per the hand page: role, vendor, name, attempts, ok, fail, slices, landed, first_pass, fix_rounds; model_total per vendor/model with attempts, ok, ok_pct, roles), clear `models_unavailable`, and replace the page note at `internal/relayreport/report.html:42`; `TestReportWithoutByModelOmitsModelRows` (report_test.go:120) stays for the old recording.\n\nSuggested S916 tracking: keep release v1.3, add a note naming the slicer item once filed, flag held (or depends on the slicer item if cross-project deps are used).",
           "created_at": "2026-12-03T12:23:29Z",
           "attempt": 0,
+          "by": "Jon Robbins",
+          "verified_by": "",
+          "verified_at": "",
+          "stale_after": "",
+          "retracted_by": "",
+          "retracted_at": "",
+          "retracted_reason": ""
+        },
+        {
+          "id": "6b01c8e9-fe45-49f4-8c66-6508615bacb9",
+          "kind": "",
+          "text": "**2026-12-03** — Human checks at approval (s518):\n- later: Run `PYTHONPATH=src python3 -m slicer relay-run stats --json` on this repo's",
+          "created_at": "2026-12-03T17:37:58Z",
+          "attempt": 1,
+          "by": "Jon Robbins",
+          "verified_by": "",
+          "verified_at": "",
+          "stale_after": "",
+          "retracted_by": "",
+          "retracted_at": "",
+          "retracted_reason": ""
+        },
+        {
+          "id": "0e537b57-2ecc-4e9f-b85f-445bab1d21b2",
+          "kind": "",
+          "text": "**2026-12-03** — `relay-run stats --json` ends in a `by_model` array: one row per lane (role, vendor, model) over the measured runs, holding {role, vendor, model, steps, done, fail, gate_pass, gate_fail, runs, first_pass, fix_rounds}. Gate and fix-round counts follow the existing rules, and summed over the rows they match `gates.fails` and `fix_rounds.total`. The text output is unchanged, and docs/commands.md, docs/agents.md and the changelog entry are updated.",
+          "created_at": "2026-12-03T17:37:59Z",
+          "attempt": 1,
           "by": "Jon Robbins",
           "verified_by": "",
           "verified_at": "",
@@ -21023,7 +21051,7 @@
         "importance": 2,
         "urgency": 2,
         "effort": null,
-        "attempts": 0
+        "attempts": 1
       }
     }
   ],

@@ -3247,6 +3247,109 @@ class StatsTests(RelayRunCase):
   def row(self, payload, run) -> dict:
     return next(row for row in payload["per_run"] if row["id"] == run)
 
+  def test_RelayRunStats_ByModel_EmptyLedger_IsEmptyList(self) -> None:
+    self.assertEqual(self.stats(self.project())["by_model"], [])
+
+  def test_RelayRunStats_ByModel_RowPerRoleVendorModel_SortedAndCounted(self) -> None:
+    repo = self.project()
+    self.chain(repo, 0, [
+      ("gate", {"vendor": "z", "model": "b", "phase": "fail"}),
+      ("implementer", {"vendor": "z", "model": "b"}),
+      ("implementer", {"vendor": "a", "model": "z"}),
+      ("implementer", {"vendor": "a", "model": "a"}),
+      "reviewer", "reviewer",
+    ], outcome="fail")
+    run = self.chain(repo, 30, ["implementer", "reviewer"], outcome=None)
+    self.add(repo, run, "reviewer", 35, None)  # never closed: neither done nor fail
+    ops.relay_run_end(repo.root, run, "fail", now=minutes(36))
+    got = self.stats(repo)["by_model"]
+    keys = ["role", "vendor", "model", "steps", "done", "fail", "gate_pass", "gate_fail",
+            "runs", "first_pass", "fix_rounds"]
+    self.assertEqual(([list(row) for row in got], [list(row.values()) for row in got]), (
+      [keys] * 6, [
+        ["implementer", "", "", 1, 1, 0, 0, 0, 1, 0, 0],
+        ["implementer", "a", "a", 1, 1, 0, 0, 0, 1, 0, 1],
+        ["implementer", "a", "z", 1, 1, 0, 0, 0, 1, 0, 1],
+        ["implementer", "z", "b", 1, 1, 0, 0, 0, 1, 0, 1],
+        ["reviewer", "", "", 4, 3, 0, 0, 0, 2, 0, 0],
+        ["gate", "z", "b", 1, 0, 1, 0, 1, 1, 0, 0],
+      ],
+    ))
+
+  def test_RelayRunStats_ByModel_GatePassAndFail_FollowTheGateRule(self) -> None:
+    cases = [
+      ({"verdict": "pass"}, True, (1, 0)),
+      ({"verdict": "fail"}, False, (0, 1)),
+      ({"phase": "fail"}, False, (0, 1)),
+      ({"phase": "fail", "reason": "vendor limit"}, True, (0, 0)),
+      ({}, True, (0, 1)), ({}, False, (1, 0)),
+    ]
+    for extra, fix, expected in cases:
+      with self.subTest(extra=extra, fix=fix):
+        repo = self.project()
+        rounds = ["implementer", ("gate", {"model": "g", **extra})]
+        if fix:
+          rounds += ["implementer", "reviewer"]
+        self.chain(repo, 0, rounds)
+        got = self.stats(repo)
+        gate = next(row for row in got["by_model"] if row["role"] == "gate")
+        self.assertEqual((gate["gate_pass"], gate["gate_fail"], got["gates"]["fails"]),
+                         (*expected, expected[1]))
+
+  def test_RelayRunStats_ByModel_FirstPass_CountsTheModelThatRanRoundOne(self) -> None:
+    repo = self.project()
+    self.chain(repo, 0, [
+      ("implementer", {"model": "limited", "phase": "fail", "reason": "limit"}),
+      ("implementer", {"model": "finished"}), "gate",
+      ("implementer", {"model": "closing"}),
+    ])
+    self.chain(repo, 30, [("implementer", {"model": "failed"})], outcome="fail")
+    self.chain(repo, 40, [("implementer", {"model": "stopped"})], outcome="stopped")
+    self.assertEqual([(r["role"], r["model"], r["first_pass"]) for r in self.stats(repo)["by_model"]], [
+      ("implementer", "closing", 0), ("implementer", "failed", 0),
+      ("implementer", "finished", 1), ("implementer", "limited", 0),
+      ("implementer", "stopped", 0), ("gate", "", 0),
+    ])
+
+  def test_RelayRunStats_ByModel_FixRounds_AttributedToTheModelThatRanThem(self) -> None:
+    repo = self.project()
+    self.chain(repo, 0, [
+      ("implementer", {"model": "opening"}), "reviewer",
+      ("implementer", {"model": "limited", "phase": "fail", "reason": "limit"}),
+      ("implementer", {"model": "finished"}), "gate",
+      ("implementer", {"model": "finished"}), "gate",
+      ("implementer", {"model": "closing"}),
+    ])
+    got = self.stats(repo)
+    self.assertEqual(([(r["model"], r["fix_rounds"], r["first_pass"])
+                       for r in got["by_model"] if r["role"] == "implementer"],
+                      sum(r["fix_rounds"] for r in got["by_model"]), got["fix_rounds"]["total"]),
+                     ([("closing", 0, 0), ("finished", 2, 0), ("limited", 0, 0),
+                       ("opening", 0, 0)], 2, 2))
+
+  def test_RelayRunStats_ByModel_Since_OnlyMeasuredRunsKept(self) -> None:
+    repo = self.project()
+    self.chain(repo, 0, [("implementer", {"model": "old"})])
+    self.chain(repo, 10, [("implementer", {"model": "open"})], outcome=None)
+    self.chain(repo, 20, [("reviewer", {"model": "unmeasured"})])
+    run = ops.relay_run_begin(repo.root, ["s1"], now=minutes(30)).id
+    parent = self.add(repo, run, "implementer", 31, 32, model="kept")
+    self.add(repo, run, "reviewer", 33, 34, parent=parent, model="subagent")
+    ops.relay_run_end(repo.root, run, "pass", now=minutes(35))
+    got = self.stats(repo, "--since", relayrun.stamp(minutes(10)))["by_model"]
+    self.assertEqual([(r["role"], r["model"], r["runs"]) for r in got],
+                     [("implementer", "kept", 1)])
+
+  def test_RelayRunStats_ByModel_Text_Unchanged(self) -> None:
+    repo = self.project()
+    self.chain(repo, 0, ["implementer", "gate"])
+    from slicer.cli_relay import _stats_text
+    got = self.stats(repo)
+    by_model = got.pop("by_model")
+    self.assertEqual((repo.run("relay-run", "stats")[1],
+                      self.stats(repo, "--lean")["by_model"]),
+                     (_stats_text(got) + "\n", by_model))
+
   def test_RelayRunStats_EmptyLedger_ZerosAndNulls(self) -> None:
     repo = self.project()
     self.assertEqual(self.stats(repo), {
@@ -3262,6 +3365,7 @@ class StatsTests(RelayRunCase):
         "by_waiting_on": {"approval": 0, "owner": 0},
       },
       "per_run": [],
+      "by_model": [],
     })
     code, out, err = repo.run("relay-run", "stats")
     self.assertEqual((code, err), (0, ""))
@@ -3499,7 +3603,7 @@ class StatsTests(RelayRunCase):
     got = self.stats(repo)
     self.assertEqual(list(got), [
       "since", "runs", "measured", "wall_seconds", "fix_rounds", "gates", "roles", "owner_wait",
-      "per_run",
+      "per_run", "by_model",
     ])
     self.assertEqual(list(got["runs"]), ["total", "pass", "fail", "stopped", "unended"])
     self.assertEqual(list(got["wall_seconds"]), ["median", "max"])
