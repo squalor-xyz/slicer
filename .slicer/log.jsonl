@@ -3142,3 +3142,13 @@
 {"when": "2026-12-03T16:59:28Z", "item": "s499", "action": "set", "from": "", "to": "", "note": "pass_key -→v1.23"}
 {"when": "2026-12-03T16:59:28Z", "item": "s493", "action": "set", "from": "", "to": "", "note": "pass_key -→v1.23"}
 {"when": "2026-12-03T16:59:36Z", "item": "pass.v1.23", "action": "prose", "from": "", "to": "v1.23", "note": "add-pass"}
+{"when": "2026-12-03T17:05:10Z", "item": "s464", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-03T17:05:10Z", "item": "s496", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-03T17:05:11Z", "item": "s500", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-03T17:05:18Z", "item": "s500", "action": "edit", "from": "", "to": "", "note": "Why"}
+{"when": "2026-12-03T17:11:38Z", "item": "s499", "action": "retire", "from": "open", "to": "retired", "note": "invalid (owner decision 2026-12-03): start changes the item's status, which ROADMAP shows, so 2 lines change by design; render already skips byte-identical files (render.py:751-761); a large diff means the committed render was already stale"}
+{"when": "2026-12-03T17:11:49Z", "item": "s473", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-03T17:11:49Z", "item": "s479", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-03T17:11:50Z", "item": "s497", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-03T17:11:51Z", "item": "s493", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-03T17:11:56Z", "item": "s493", "action": "edit", "from": "", "to": "", "note": "Implement"}

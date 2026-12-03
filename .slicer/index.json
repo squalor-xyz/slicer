@@ -20234,7 +20234,7 @@
       "title": "Accept the shared feedback entry in slicer feedback and dedupe by its key",
       "short_title": "Accept the shared feedback entry in slicer feedback and dedupe by its key",
       "status": "open",
-      "has_slice": false,
+      "has_slice": true,
       "depends_on": [],
       "note_records": [
         {
@@ -20416,7 +20416,7 @@
       "id": "s499",
       "title": "slicer start --render should not rewrite ROADMAP when the slice does not change the roadmap",
       "short_title": "slicer start --render should not rewrite ROADMAP when the slice does not change the roadmap",
-      "status": "open",
+      "status": "retired",
       "has_slice": true,
       "depends_on": [],
       "note_records": [],
@@ -20433,7 +20433,7 @@
         "key": "tool-feedback-slicer-4c7317c6",
         "pass": "v1.23",
         "group": "",
-        "reason": "",
+        "reason": "invalid (owner decision 2026-12-03): start changes the item's status, which ROADMAP shows, so 2 lines change by design; render already skips byte-identical files (render.py:751-761); a large diff means the committed render was already stale",
         "importance": 2,
         "urgency": 2,
         "effort": null,
