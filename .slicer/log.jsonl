@@ -3157,3 +3157,5 @@
 {"when": "2026-12-03T17:11:51Z", "item": "s493", "action": "promote", "from": "", "to": "", "note": ""}
 {"when": "2026-12-03T17:11:56Z", "item": "s493", "action": "edit", "from": "", "to": "", "note": "Implement"}
 {"when": "2026-12-03T17:40:30Z", "item": "s518", "action": "status", "from": "review", "to": "done", "note": "Landed s518", "by": "Jon Robbins"}
+{"when": "2026-12-03T18:04:03Z", "item": "s519", "action": "add", "from": "", "to": "open", "note": "slice specs that tell the implementer to run `slicer changelog add` should use single-quoted text with no apostrophe, so the relay rule and the spec agree"}
+{"when": "2026-12-03T18:04:03Z", "item": "s519", "action": "promote", "from": "", "to": "", "note": ""}

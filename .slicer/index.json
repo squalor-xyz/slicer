@@ -2,7 +2,7 @@
   "version": 11,
   "id_prefix": "s",
   "id_width": 2,
-  "next_id": 519,
+  "next_id": 520,
   "preamble": "",
   "passes": [
     {
@@ -21103,6 +21103,34 @@
         "urgency": 2,
         "effort": null,
         "attempts": 1
+      }
+    },
+    {
+      "id": "s519",
+      "title": "slice specs that tell the implementer to run `slicer changelog add` should use single-quoted text with no apostrophe, so the relay rule and the spec agree",
+      "short_title": "slice specs that tell the implementer to run `slicer changelog add` should use single-quoted text with no apostrophe, so the relay rule and the spec agree",
+      "status": "open",
+      "has_slice": true,
+      "depends_on": [],
+      "note_records": [],
+      "claim": null,
+      "fields": {
+        "size": "",
+        "flags": [],
+        "trees": [],
+        "trees_literal": false,
+        "findings": "",
+        "discovered_from": "s464",
+        "parent": "",
+        "cites": [],
+        "key": "tool-feedback-slicer-40648d98",
+        "pass": "",
+        "group": "",
+        "reason": "",
+        "importance": 2,
+        "urgency": 2,
+        "effort": null,
+        "attempts": 0
       }
     }
   ],
