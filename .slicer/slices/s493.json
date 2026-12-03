@@ -30,7 +30,7 @@
     },
     {
       "heading": "Check",
-      "body": "- `python3 -m unittest discover -s tests -t tests -k '*Feedback*'` passes.\n- `python3 -m unittest discover -s tests -t tests -k '*EntryKey*'` passes.\n- `python3 tests/affected.py --run` passes.\n- `python3 -m unittest discover -s tests -t tests` passes.\n- `PYTHONPATH=src python3 -m slicer ai relay --json` prints JSON whose `contract` is `relay v13`.\n- `PYTHONPATH=src python3 -m slicer ai instructions` prints a Local feedback section that names `--proposal` and `deterministic-check`.\n- `PYTHONPATH=src python3 -m slicer check` exits 0.\n- `git diff --check` prints nothing."
+      "body": "\n- `python3 -m unittest discover -s tests -t tests -k '*Feedback*'` passes.\n- `python3 -m unittest discover -s tests -t tests -k '*EntryKey*'` passes.\n- `python3 tests/affected.py --run` passes.\n- `python3 -m unittest discover -s tests -t tests` passes.\n- `PYTHONPATH=src python3 -m slicer ai relay --json` prints JSON whose contract field is relay v13 (unchanged).\n- `PYTHONPATH=src python3 -m slicer ai instructions` prints a Local feedback section that names `--proposal` and `deterministic-check`.\n- `PYTHONPATH=src python3 -m slicer check` exits 0.\n- `git diff --check` prints nothing."
     },
     {
       "heading": "Git",
