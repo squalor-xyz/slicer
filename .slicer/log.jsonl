@@ -3162,3 +3162,4 @@
 {"when": "2026-12-03T18:07:29Z", "item": "s464", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
 {"when": "2026-12-03T18:04:03Z", "item": "s519", "action": "add", "from": "", "to": "open", "note": "slice specs that tell the implementer to run `slicer changelog add` should use single-quoted text with no apostrophe, so the relay rule and the spec agree"}
 {"when": "2026-12-03T18:04:03Z", "item": "s519", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-03T18:09:55Z", "item": "s464", "action": "status", "from": "review", "to": "done", "note": "Landed s464", "by": "Jon Robbins"}

@@ -19361,7 +19361,7 @@
       "id": "s464",
       "title": "when has_slice is set and the slice file is absent, promote should write the file instead of requiring --force",
       "short_title": "when has_slice is set and the slice file is absent, promote should write the file instead of requiring --force",
-      "status": "review",
+      "status": "done",
       "has_slice": true,
       "depends_on": [],
       "note_records": [
