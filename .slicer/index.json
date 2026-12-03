@@ -19840,7 +19840,7 @@
       "id": "s479",
       "title": "flag Check lines whose path argument does not exist in the tree",
       "short_title": "flag Check lines whose path argument does not exist in the tree",
-      "status": "review",
+      "status": "done",
       "has_slice": true,
       "depends_on": [],
       "note_records": [
