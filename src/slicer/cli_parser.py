@@ -22,9 +22,10 @@ from slicer.cli_args import (
 from slicer.vocab import PARTS, PROMPT_NAMES, TRUST
 
 
-def _lazy(ref: str, *, mutates: bool = False) -> LazyHandler:
-  """A handler that `main` imports when the command runs. `mutates`: it carries `.mutates` itself."""
-  return LazyHandler("slicer." + ref, mutates=mutates)
+def _lazy(ref: str, *, mutates: bool = False, reads_only: bool = False) -> LazyHandler:
+  """A handler that `main` imports when the command runs. `mutates`: it carries `.mutates` itself.
+  `reads_only`: the command never writes (see `LazyHandler`)."""
+  return LazyHandler("slicer." + ref, mutates=mutates, reads_only=reads_only)
 
 
 def _mutating(handler: LazyHandler) -> LazyHandler:
@@ -64,19 +65,19 @@ cmd_prose_drop_pass = _lazy("cli_prose:cmd_prose_drop_pass")
 cmd_prose_edit = _lazy("cli_prose:cmd_prose_edit")
 cmd_prose_list = _lazy("cli_prose:cmd_prose_list")
 cmd_prose_show = _lazy("cli_prose:cmd_prose_show")
-cmd_sections = _lazy("cli_prose:cmd_sections")
+cmd_sections = _lazy("cli_prose:cmd_sections", reads_only=True)
 cmd_template_list = _lazy("cli_prose:cmd_template_list")
 cmd_template_reset = _lazy("cli_prose:cmd_template_reset")
 cmd_template_set = _lazy("cli_prose:cmd_template_set")
 cmd_template_show = _lazy("cli_prose:cmd_template_show")
 
-cmd_deps = _lazy("cli_queue:cmd_deps")
-cmd_find = _lazy("cli_queue:cmd_find")
-cmd_list = _lazy("cli_queue:cmd_list")
+cmd_deps = _lazy("cli_queue:cmd_deps", reads_only=True)
+cmd_find = _lazy("cli_queue:cmd_find", reads_only=True)
+cmd_list = _lazy("cli_queue:cmd_list", reads_only=True)
 cmd_next = _lazy("cli_queue:cmd_next")
-cmd_plan_parallel = _lazy("cli_queue:cmd_plan_parallel")
-cmd_show = _lazy("cli_queue:cmd_show")
-cmd_status = _lazy("cli_queue:cmd_status")
+cmd_plan_parallel = _lazy("cli_queue:cmd_plan_parallel", reads_only=True)
+cmd_show = _lazy("cli_queue:cmd_show", reads_only=True)
+cmd_status = _lazy("cli_queue:cmd_status", reads_only=True)
 
 cmd_ai_relay_roles = _lazy("cli_relay:cmd_ai_relay_roles")
 cmd_relay_roles_add = _lazy("cli_relay:cmd_relay_roles_add")
@@ -99,11 +100,11 @@ cmd_relay_run_stats = _lazy("cli_relay:cmd_relay_run_stats")
 cmd_relay_run_step = _lazy("cli_relay:cmd_relay_run_step")
 
 cmd_check = _lazy("cli_report:cmd_check")
-cmd_log = _lazy("cli_report:cmd_log")
+cmd_log = _lazy("cli_report:cmd_log", reads_only=True)
 cmd_refs = _lazy("cli_report:cmd_refs")
 cmd_render = _lazy("cli_report:cmd_render")
 cmd_snapshot = _lazy("cli_report:cmd_snapshot")
-cmd_stats = _lazy("cli_report:cmd_stats")
+cmd_stats = _lazy("cli_report:cmd_stats", reads_only=True)
 cmd_sync = _lazy("cli_report:cmd_sync")
 cmd_tui = _lazy("cli_report:cmd_tui")
 cmd_verify = _lazy("cli_report:cmd_verify")

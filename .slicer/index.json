@@ -20517,7 +20517,7 @@
       "id": "s500",
       "title": "Say in the relay prompt that slicer show does not accept --render or --strict, since those flags belong on start and edit",
       "short_title": "Say in the relay prompt that slicer show does not accept --render or --strict, since those flags belong on start and edit",
-      "status": "open",
+      "status": "review",
       "has_slice": true,
       "depends_on": [],
       "note_records": [
@@ -20527,6 +20527,34 @@
           "text": "**2026-12-03** — **2026-12-03** — merged in s501, s502, s505, s506 (owner decision): either accept --render/--strict on `slicer show` or reject them with a message naming start/edit, and make the relay prompt's show step match.",
           "created_at": "2026-12-03T16:59:27Z",
           "attempt": 0,
+          "by": "Jon Robbins",
+          "verified_by": "",
+          "verified_at": "",
+          "stale_after": "",
+          "retracted_by": "",
+          "retracted_at": "",
+          "retracted_reason": ""
+        },
+        {
+          "id": "22c040ab-7bb7-49c6-b454-8b3a27c61d28",
+          "kind": "",
+          "text": "**2026-12-04** — Human checks at approval (s500):\n- later: Run slicer show s500 with --render --strict --json: it exits 2 with a usage error envelope whose message names slicer start and slicer edit.",
+          "created_at": "2026-12-04T14:01:35Z",
+          "attempt": 1,
+          "by": "Jon Robbins",
+          "verified_by": "",
+          "verified_at": "",
+          "stale_after": "",
+          "retracted_by": "",
+          "retracted_at": "",
+          "retracted_reason": ""
+        },
+        {
+          "id": "5fdb4d57-6cb4-4bbb-9c4d-de37a78f984b",
+          "kind": "",
+          "text": "**2026-12-04** — A command explicitly marked read-only (show, list, find, deps, status, plan-parallel, stats, log, sections) given `--render` or `--strict` still exits 2 with code `usage`, and its stderr diagnostic and `--json` envelope now add that it only reads and name `slicer start` and `slicer edit`. Writers without the `mutates` marker (render, sync, feedback, init, setup-git, relay-run) keep the plain argparse message. No change to `src/slicer/ai.py`, `src/slicer/templates/relay-brief.md` or `RELAY_CONTRACT` (still 13).",
+          "created_at": "2026-12-04T14:01:35Z",
+          "attempt": 1,
           "by": "Jon Robbins",
           "verified_by": "",
           "verified_at": "",
@@ -20553,7 +20581,7 @@
         "importance": 2,
         "urgency": 2,
         "effort": null,
-        "attempts": 0
+        "attempts": 1
       }
     },
     {

@@ -866,7 +866,9 @@ $ slicer show S99 --json
 Argument-parser failures also return exit 2 and this envelope with `code="usage"`,
 while retaining argparse’s usage text and diagnostic on stderr. This covers missing
 arguments, unknown options, invalid values and conflicting options, including nested
-commands. `command` is the recognized top-level command (`"prose"` for nested prose
+commands. When a read-only command gets `--render` or `--strict`, the message adds that
+the command only reads and names `slicer start` and `slicer edit` as where those flags
+belong. `command` is the recognized top-level command (`"prose"` for nested prose
 commands), or `null` when none was recognized.
 
 For parser failures, an exact `--json` token anywhere before the first `--` requests

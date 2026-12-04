@@ -184,6 +184,35 @@ def _changes_state(args: argparse.Namespace) -> bool:
   return not (args.command == "import" and args.skeleton)
 
 
+_UNRECOGNIZED = "unrecognized arguments:"
+_READ_ONLY_FLAG_HINT = (
+  "; this command only reads and does not render: --render and --strict belong on commands"
+  " that change state, such as `slicer start` and `slicer edit`"
+)
+
+
+def _read_only_flag_hint(args: argparse.Namespace, message: str) -> str:
+  """Say why `--render`/`--strict` fail on a read-only command, and where they belong.
+
+  Agents keep running `slicer show ID --render --strict`; the bare argparse message
+  does not tell them the flags are for writes. Only a handler marked `reads_only` gets
+  the hint: a command that writes without the lock (`render`, `sync`, `init`) is not
+  `mutates` either, and must not be told it only reads. No I/O, no state: this runs
+  on a parser failure, before anything loads.
+  """
+  if not message.startswith(_UNRECOGNIZED):
+    return message
+  tokens = message[len(_UNRECOGNIZED):].split()
+  if not any(
+    token in ("--render", "--strict") or token.startswith(("--render=", "--strict="))
+    for token in tokens
+  ):
+    return message
+  if not getattr(getattr(args, "func", None), "reads_only", False):
+    return message
+  return message + _READ_ONLY_FLAG_HINT
+
+
 def main(argv: list[str] | None = None) -> int:
   parser = _cached_parser()
   argv = list(sys.argv[1:] if argv is None else argv)
@@ -247,9 +276,10 @@ def main(argv: list[str] | None = None) -> int:
     # Inspect only explicit option tokens; data after '--' cannot opt into JSON.
     options = argv[:argv.index("--")] if "--" in argv else argv
     args.json = "--json" in options
-    _error_envelope(args, StateError(str(exc), code="usage"))
+    message = _read_only_flag_hint(args, str(exc))
+    _error_envelope(args, StateError(message, code="usage"))
     exc.parser.print_usage(sys.stderr)
-    print(f"{exc.parser.prog}: error: {exc}", file=sys.stderr)
+    print(f"{exc.parser.prog}: error: {message}", file=sys.stderr)
     return USAGE
   except SlicerError as exc:
     return _fail(args, exc)

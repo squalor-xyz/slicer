@@ -18,7 +18,7 @@
     },
     {
       "heading": "Files",
-      "body": "- `src/slicer/cli.py` — the `except _ParserError` branch of `main` (`src/slicer/cli.py:246-253`). Before it builds the envelope and prints the diagnostic, it passes the message through a new helper, `_read_only_flag_hint(args, message)`, defined in the same module. The envelope and the `slicer: error:` line both print the result.\n- `tests/test_errors.py` — new tests in `ParserErrorTests` (`tests/test_errors.py:186`).\n- `docs/agents.md` — the paragraph on argument-parser failures (`docs/agents.md:865-869`) gains one sentence about the hint.\n- `docs/commands.md` — the `show` row (`docs/commands.md:46`) gains a clause: `show` takes no `--render` or `--strict`.\n- `changelog/` entry file — added with `slicer changelog add s500` (see Implement)."
+      "body": "- `src/slicer/cli.py` — the `except _ParserError` branch of `main` (`src/slicer/cli.py:246-253`). Before it builds the envelope and prints the diagnostic, it passes the message through a new helper, `_read_only_flag_hint(args, message)`, defined in the same module. The envelope and the `slicer: error:` line both print the result.\n- `tests/test_errors.py` — new tests in `ParserErrorTests` (`tests/test_errors.py:186`).\n- `docs/agents.md` — the paragraph on argument-parser failures (`docs/agents.md:866-870`) gains one sentence about the hint.\n- `docs/commands.md` — the `show` row (`docs/commands.md:46`) gains a clause: `show` takes no `--render` or `--strict`.\n- `changelog/` entry file — added with `slicer changelog add s500` (see Implement)."
     },
     {
       "heading": "Failing tests",

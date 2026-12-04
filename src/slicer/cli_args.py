@@ -37,11 +37,17 @@ class LazyHandler:
   module. `mutates` is known up front, because `main` asks it before the handler is
   imported: it says the command takes the project lock. `wrap` is for a handler that the
   parser wrapped in `cli_common._mutating`: the wrapper is applied on first use.
+  `reads_only` marks a command that never writes, so a parser failure on `--render` or
+  `--strict` can say the command only reads. Not `mutates` does not mean that: `render`,
+  `sync` and `init` write without the lock.
   """
 
-  def __init__(self, ref: str, *, mutates: bool = False, wrap: bool = False) -> None:
+  def __init__(
+    self, ref: str, *, mutates: bool = False, wrap: bool = False, reads_only: bool = False,
+  ) -> None:
     self.ref = ref
     self.mutates = mutates or wrap
+    self.reads_only = reads_only
     self._wrap = wrap
     self._resolved: Callable[[argparse.Namespace], int] | None = None
 
