@@ -15,7 +15,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import support
-from slicer import ai, cli, cli_common, config, ops, relayrun, roles, store, templates
+from slicer import ai, cli, cli_common, config, feedback, ops, relayrun, roles, store, templates
 
 
 class AiPromptTests(unittest.TestCase):
@@ -659,8 +659,10 @@ class AiInstructionsTests(unittest.TestCase):
       self.assertIn(heading, text)
     self.assertIn("Do not combine `--ready` and `--show`.", text)
 
-  def test_Instructions_Rest_IsSmallerThanHalfOfTheFullText(self) -> None:
-    self.assertLess(len(ai.rest_text()), len(ai.INSTRUCTIONS) * 0.6)
+  def test_Instructions_Rest_StaysUnderItsShareOfTheFullText(self) -> None:
+    # A size budget: the rest text stays under 61% of the full guide. It was 60% until
+    # s493 grew the Local feedback section, which both texts carry (owner, 2026-12-03).
+    self.assertLess(len(ai.rest_text()), len(ai.INSTRUCTIONS) * 0.61)
 
   def test_Instructions_Full_IsUnchangedByTheSplit(self) -> None:
     expected = (
@@ -682,6 +684,23 @@ class AiInstructionsTests(unittest.TestCase):
     self.assertIn("slicer issues-pull", ai.FEEDBACK)
     self.assertIn("pull only when the owner\nasks", ai.FEEDBACK)
     self.assertNotIn("issues-pull", ai.skill_text())
+
+  def test_Instructions_Feedback_NameTheSharedEntryAndKeepTheContract(self) -> None:
+    flat = " ".join(ai.FEEDBACK.split())
+    for phrase in ("--proposal", "--evidence", "--tool", "--by", "`deterministic-check`",
+                   "The same tool, kind and proposal is stored once.", "`ork ai feedback`"):
+      self.assertIn(phrase, flat)
+    self.assertEqual(ai.RELAY_CONTRACT, 13)
+    with support.TempRepo() as repo, support.isolated_discovery(repo.root):
+      for argv in (("relay",), ("relay-orchestrator",), ("relay-orchestrator", "--session")):
+        with self.subTest(argv=argv):
+          code, text, err = repo.run("ai", *argv)
+          self.assertEqual(code, 0, err)
+          self.assertNotIn("--proposal", text)
+          self.assertNotIn(flat, " ".join(text.split()))
+
+  def test_FeedbackEntryKinds_MatchRelayToolFeedbackKinds(self) -> None:
+    self.assertEqual(feedback.ENTRY_KINDS, ai.RELAY_TOOL_FEEDBACK_KINDS)
 
   def test_Instructions_RestFlag_TextAndJson(self) -> None:
     with support.TempRepo() as repo, support.isolated_discovery(repo.root):
