@@ -648,6 +648,62 @@ class CheckLineTargetsTests(unittest.TestCase):
       payload = json.loads(out)
       self.assertEqual(payload, repo.state().slices["S02"].to_dict())
 
+  def _assert_render_warn_order(self, *flags: str) -> None:
+    with self._fresh() as repo:
+      line = self.path_line("S01", "./engine", "gofmt -l ./engine")
+      draft = self._draft(repo, "- `gofmt -l ./engine` prints nothing.")
+      code, out, err = repo.run("promote", "S01", "--file", draft, *flags)
+      self.assertEqual(code, 0, err)
+      lines = out.rstrip("\n").split("\n")
+      self.assertEqual(len(lines), 3, out)
+      self.assertTrue(lines[0].startswith("promoted S01 -> "), out)
+      self.assertRegex(lines[1], r"^rendered \d+ file\(s\)$")
+      self.assertEqual(lines[2], f"warn: {line}")
+
+  def test_Promote_RenderWithWarnings_WarnLinesEndTheOutput(self) -> None:
+    self._assert_render_warn_order("--render")
+
+  def test_Promote_RenderStrictWithWarnings_WarnLinesEndTheOutput(self) -> None:
+    self._assert_render_warn_order("--render", "--strict")
+
+  def test_Promote_RenderFailsAfterSave_StillPrintsWarnLines(self) -> None:
+    from slicer.errors import StateError
+
+    with self._fresh() as repo:
+      line = self.path_line("S01", "./engine", "gofmt -l ./engine")
+      draft = self._draft(repo, "- `gofmt -l ./engine` prints nothing.")
+      with patch("slicer.cli_common._render_after_mutation", side_effect=StateError("boom")):
+        code, out, err = repo.run("promote", "S01", "--file", draft, "--render")
+      self.assertEqual(code, 1, err)
+      self.assertIn("saved, but render failed", err)
+      self.assertEqual(out.rstrip("\n").split("\n")[-1], f"warn: {line}")
+
+  def _wrapped_held_output(self, code: int, no_change: bool) -> str:
+    import argparse
+    import io
+    from contextlib import redirect_stdout
+
+    from slicer import cli_common
+
+    def handler(args: argparse.Namespace) -> int:
+      print("refused")
+      cli_common._write_last(args, "warn: held")
+      args._no_change = no_change
+      return code
+
+    args = argparse.Namespace(command="promote", render=True, strict=False, check=False,
+                              dry_run=False, json=False)
+    out = io.StringIO()
+    with redirect_stdout(out):
+      self.assertEqual(cli_common._mutating(handler)(args), code)
+    return out.getvalue()
+
+  def test_RenderWrapper_HandlerReturnsNonOk_PrintsHeldLines(self) -> None:
+    self.assertEqual(self._wrapped_held_output(2, False), "refused\nwarn: held\n")
+
+  def test_RenderWrapper_HandlerSetsNoChange_PrintsHeldLines(self) -> None:
+    self.assertEqual(self._wrapped_held_output(0, True), "refused\nwarn: held\n")
+
 
 class CheckLineCommandsTests(unittest.TestCase):
   """A live slice's Check span or code line starting with a key, flag or file name warns (s528).

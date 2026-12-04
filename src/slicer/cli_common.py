@@ -89,6 +89,31 @@ def _write_err(args: argparse.Namespace, line: str) -> None:
   _defer(args, "_deferred_err", line, sys.stderr)
 
 
+def _write_last(args: argparse.Namespace, line: str) -> None:
+  """Print a line that must end the text output, after any `--render` summary.
+
+  A warning a reader must not miss belongs at the tail, where a reader scanning the
+  output looks; printed by the handler, it would sit above the `rendered N file(s)`
+  line the render wrapper prints after the handler returns. Under `--render` the line
+  is held for the wrapper to print last; otherwise it is `_write_out`, `--strict`
+  deferral included.
+  """
+  if getattr(args, "_render_follows", False):
+    trailing = getattr(args, "_trailing", None)
+    if trailing is None:
+      trailing = []
+      args._trailing = trailing
+    trailing.append(line)
+  else:
+    _write_out(args, line)
+
+
+def _print_trailing(args: argparse.Namespace) -> None:
+  """Print the lines `_write_last` held for the end of the output."""
+  for line in getattr(args, "_trailing", []):
+    print(line)
+
+
 def _defer(args: argparse.Namespace, attr: str, line: str, stream: object) -> None:
   if getattr(args, "_defer_output", False):
     buf = getattr(args, attr, None)
@@ -175,21 +200,28 @@ def _mutating(fn):
       raise StateError("--check has no effect without --render", code="usage")
     if not render_on:
       return fn(args)
+    if getattr(args, "strict", False) and args.command == "migrate":
+      return _migrate_strict(fn, args)
+    # Lines a handler passes to `_write_last` wait until the render summary has printed.
+    args._render_follows = True
     if getattr(args, "strict", False):
-      if args.command == "migrate":
-        return _migrate_strict(fn, args)
       code = _mutate_strict(fn, args)
+      _print_trailing(args)
     else:
       code = fn(args)
       if code != OK or getattr(args, "_no_change", False):
+        _print_trailing(args)
         return code
       try:
         written = _render_after_mutation(args)
       except (SlicerError, OSError) as exc:
         print(f"slicer: saved, but render failed: {exc}; run `slicer render`", file=sys.stderr)
+        # The change landed, so its warnings still apply.
+        _print_trailing(args)
         return DRIFT
       if not getattr(args, "json", False):
         _print_render_summary(args, written)
+      _print_trailing(args)
     if code == OK and getattr(args, "check", False):
       return _post_check(args, args.command)
     return code

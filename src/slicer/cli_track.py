@@ -330,11 +330,15 @@ def cmd_promote(args: argparse.Namespace) -> int:
     source_path = "<stdin>"
   sl = ops.promote(state, args.id, force=args.force, source=source, source_path=source_path, boundary=args.boundary)
   text = f"promoted {sl.id} -> {state.slice_path(sl.id)}"
-  # Advisory, and only in the text: the JSON stays the slice object.
-  vague = [f"warn: {line}" for line in check_mod.vague_acceptance(state, sl.id)]
-  targets = [f"warn: {line}" for line in check_mod.check_line_targets(state, [sl.id])]
-  commands = [f"warn: {line}" for line in check_mod.check_line_commands(state, [sl.id])]
-  _emit(args, sl.to_dict(), "\n".join([text, *vague, *targets, *commands]))
+  _emit(args, sl.to_dict(), text)
+  if not args.json:
+    # Advisory, and only in the text: the JSON stays the slice object. Under
+    # `--render` the warnings follow the rendered file count, so they end the output.
+    vague = [f"warn: {line}" for line in check_mod.vague_acceptance(state, sl.id)]
+    targets = [f"warn: {line}" for line in check_mod.check_line_targets(state, [sl.id])]
+    commands = [f"warn: {line}" for line in check_mod.check_line_commands(state, [sl.id])]
+    for line in [*vague, *targets, *commands]:
+      cli_common._write_last(args, line)
   return OK
 
 

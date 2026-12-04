@@ -3314,3 +3314,7 @@
 {"when": "2026-12-04T22:40:45Z", "item": "s507", "action": "note", "from": "", "to": "", "note": "retire in a git checkout now writes one stderr line naming t", "by": "Jon Robbins"}
 {"when": "2026-12-04T22:40:46Z", "item": "s507", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
 {"when": "2026-12-04T22:40:46Z", "item": "s507", "action": "status", "from": "review", "to": "done", "note": "Landed s507", "by": "Jon Robbins"}
+{"when": "2026-12-04T22:41:08Z", "item": "s520", "action": "status", "from": "open", "to": "started", "note": "", "by": "Jon Robbins"}
+{"when": "2026-12-04T22:41:58Z", "item": "s520", "action": "edit", "from": "", "to": "", "note": "Files"}
+{"when": "2026-12-04T22:47:49Z", "item": "s520", "action": "note", "from": "", "to": "", "note": "promote with --render (and --render --strict) now prints the", "by": "Jon Robbins"}
+{"when": "2026-12-04T22:47:50Z", "item": "s520", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
