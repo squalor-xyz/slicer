@@ -2,7 +2,7 @@
   "version": 11,
   "id_prefix": "s",
   "id_width": 2,
-  "next_id": 527,
+  "next_id": 528,
   "preamble": "",
   "passes": [
     {
@@ -21423,6 +21423,34 @@
         "parent": "",
         "cites": [],
         "key": "tool-feedback-slicer-3adccbc9",
+        "pass": "",
+        "group": "",
+        "reason": "",
+        "importance": 2,
+        "urgency": 2,
+        "effort": null,
+        "attempts": 0
+      }
+    },
+    {
+      "id": "s527",
+      "title": "when a slice's Files or paths names a changelog directory, check it against the configured changelog_entries_dir",
+      "short_title": "when a slice's Files or paths names a changelog directory, check it against the configured changelog_entries_dir",
+      "status": "open",
+      "has_slice": true,
+      "depends_on": [],
+      "note_records": [],
+      "claim": null,
+      "fields": {
+        "size": "",
+        "flags": [],
+        "trees": [],
+        "trees_literal": false,
+        "findings": "",
+        "discovered_from": "s500",
+        "parent": "",
+        "cites": [],
+        "key": "tool-feedback-slicer-69bbd49b",
         "pass": "",
         "group": "",
         "reason": "",

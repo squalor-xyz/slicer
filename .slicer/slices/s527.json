@@ -1,0 +1,39 @@
+{
+  "id": "s527",
+  "title": "when a slice's Files or paths names a changelog directory, check it against the configured changelog_entries_dir",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The spec-check reported this as tool feedback (deterministic-check) on slicer in spec check of s500, project slicer, item s500:\n\nwhen a slice's Files or paths names a changelog directory, check it against the configured changelog_entries_dir\n\nEvidence: s500 Files names `changelog/`, but the entries live in `landed-changed/` and no `changelog/` directory exists"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}
