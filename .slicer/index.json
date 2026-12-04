@@ -20276,7 +20276,7 @@
       "id": "s493",
       "title": "Accept the shared feedback entry in slicer feedback and dedupe by its key",
       "short_title": "Accept the shared feedback entry in slicer feedback and dedupe by its key",
-      "status": "review",
+      "status": "done",
       "has_slice": true,
       "depends_on": [],
       "note_records": [

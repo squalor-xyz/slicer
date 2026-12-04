@@ -27,7 +27,7 @@
 - No canonical database or home-directory state store: `~/.slicer/` is not a canonical
   state directory; canonical state stays in git-tracked JSON inside the checkout.
 
-514 items · — 31 · done 441 · retired 41 · review 1
+514 items · — 31 · done 442 · retired 41
 
 ## v1.23
 
@@ -36,7 +36,7 @@
 | 1 | [s464](slices/s464.md) | when has_slice is set and the slice file is absent, promote should write the file instead of requiring --force | S | 1 |  | ork tool feedback, run ork-20261117-215053-c643 (S402); merged with s465 | done |
 | 2 | [s473](slices/s473.md) | warn at spec time when a slice has a title and notes but empty Files, Failing tests, Implement and Check sections |  | - |  |  | done |
 | 3 | [s479](slices/s479.md) | flag Check lines whose path argument does not exist in the tree |  | - |  |  | done |
-| 4 | [s493](slices/s493.md) | Accept the shared feedback entry in slicer feedback and dedupe by its key | S | - |  |  | review |
+| 4 | [s493](slices/s493.md) | Accept the shared feedback entry in slicer feedback and dedupe by its key | S | - |  |  | done |
 | 5 | [s496](slices/s496.md) | Report which check failed and offer a one-step fix when `slicer check` stops on a stale render of a slice other than the one being checked |  | - |  |  | done |
 | 6 | [s497](slices/s497.md) | show why `ready` is false, or say it is the slice's own readiness flag. |  | - |  |  | done |
 | 7 | [s499](slices/s499.md) | slicer start --render should not rewrite ROADMAP when the slice does not change the roadmap |  | - |  | invalid (owner decision 2026-12-03): start changes the item's status, which ROADMAP shows, so 2 lines change by design; render already skips byte-identical files (render.py:751-761); a large diff means the committed render was already stale | retired |
