@@ -20,7 +20,7 @@ from typing import TYPE_CHECKING, Callable, Mapping
 from slicer import graph, ids, paths, vcs
 from slicer.config import Config
 from slicer.errors import StateError
-from slicer.model import Item, Slice, readiness_of
+from slicer.model import Item, Slice, readiness_of, readiness_reason
 
 if TYPE_CHECKING:
   from slicer.store import State
@@ -707,6 +707,14 @@ def ready_state(state: State, item: Item) -> bool | str:
   if item.readiness is None:
     return False
   return readiness_of(item, state.slices.get(item.id))
+
+
+def ready_reason(state: State, item: Item) -> str:
+  """Why `ready_state` says what it says (`model.readiness_reason`). Like `ready_state`,
+  it loads the slice only when a record exists."""
+  if item.readiness is None:
+    return readiness_reason(item, None)
+  return readiness_reason(item, state.slices.get(item.id))
 
 
 def dependents(state: State, item_id: str) -> list[str]:

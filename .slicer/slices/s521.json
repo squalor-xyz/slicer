@@ -1,0 +1,39 @@
+{
+  "id": "s521",
+  "title": "Let affected.py --run print only the unittest summary unless asked for the selected test list",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261203-184729-d9e2c242, project slicer, item s493:\n\nLet affected.py --run print only the unittest summary unless asked for the selected test list\n\nEvidence: python3 tests/affected.py --run printed 2829 lines of selected test names (224 KB) before the Ran/OK lines, so the result had to be grepped out of a saved file."
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

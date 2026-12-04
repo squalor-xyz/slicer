@@ -286,6 +286,16 @@ def readiness_of(item: "Item", sl: Slice | None) -> bool | str:
   return True if item.readiness.digest == spec_digest(sl) else "stale"
 
 
+def readiness_reason(item: "Item", sl: Slice | None) -> str:
+  """Why `readiness_of` gives what it gives: `"no_slice"` or `"not_checked"` (`False`),
+  `"checked"` (`True`), `"spec_changed"` or `"slice_missing"` (`"stale"`)."""
+  if item.readiness is None:
+    return "not_checked" if item.has_slice else "no_slice"
+  if sl is None:
+    return "slice_missing"
+  return "checked" if item.readiness.digest == spec_digest(sl) else "spec_changed"
+
+
 @dataclass
 class Item:
   """One roadmap entry. May exist with no slice file (`has_slice=False`).

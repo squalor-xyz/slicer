@@ -3180,3 +3180,34 @@
 {"when": "2026-12-03T19:59:53Z", "item": "s493", "action": "edit", "from": "", "to": "", "note": "Check"}
 {"when": "2026-12-04T13:56:29Z", "item": "s493", "action": "note", "from": "", "to": "", "note": "slicer feedback now accepts the shared tool feedback entry (", "by": "Jon Robbins"}
 {"when": "2026-12-04T13:56:29Z", "item": "s493", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
+{"when": "2026-12-03T19:01:39Z", "item": "s521", "action": "add", "from": "", "to": "open", "note": "Let affected.py --run print only the unittest summary unless asked for the selected test list"}
+{"when": "2026-12-03T19:01:39Z", "item": "s521", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-03T19:59:53Z", "item": "s493", "action": "edit", "from": "", "to": "", "note": "Check"}
+{"when": "2026-12-04T12:19:39Z", "item": "s496", "action": "status", "from": "open", "to": "started", "note": "", "by": "Jon Robbins"}
+{"when": "2026-12-04T12:19:56Z", "item": "s496", "action": "edit", "from": "", "to": "", "note": "Files"}
+{"when": "2026-12-04T12:37:10Z", "item": "s496", "action": "note", "from": "", "to": "", "note": "When `slicer check` fails, its last line now names each fail", "by": "Jon Robbins"}
+{"when": "2026-12-04T12:37:11Z", "item": "s496", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
+{"when": "2026-12-03T23:11:53Z", "item": "s522", "action": "add", "from": "", "to": "open", "note": "name in the slice spec the tests that hold literal copies of a list the slice changes, or have the spec checker flag them"}
+{"when": "2026-12-03T23:11:54Z", "item": "s522", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-04T12:15:16Z", "item": "s523", "action": "add", "from": "", "to": "open", "note": "Make ork read slicer's stored `key` (and `tool`) from `feedback --json` instead of recomputing it as tool `slicer`."}
+{"when": "2026-12-04T12:15:16Z", "item": "s523", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-04T12:15:16Z", "item": "s523", "action": "set", "from": "", "to": "", "note": "urgency 2→1; effort -→1"}
+{"when": "2026-12-04T12:23:41Z", "item": "s524", "action": "add", "from": "", "to": "open", "note": "when a slice Check line asserts a test count for a -k pattern, have check or spec-check count the existing matches in the tree and warn when the count differs"}
+{"when": "2026-12-04T12:23:41Z", "item": "s524", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-04T12:25:39Z", "item": "s525", "action": "add", "from": "", "to": "open", "note": "warn when a spec Check line states a test count for a -k pattern that matches more test names in the tree than the count"}
+{"when": "2026-12-04T12:25:39Z", "item": "s525", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-04T12:25:40Z", "item": "s525", "action": "note", "from": "", "to": "", "note": "possible duplicate of s524", "by": "Jon Robbins"}
+{"when": "2026-12-04T12:37:09Z", "item": "s526", "action": "add", "from": "", "to": "open", "note": "warn when a spec Check line states a test count for a -k pattern that matches a different number of test names in the tree"}
+{"when": "2026-12-04T12:37:09Z", "item": "s526", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-04T12:37:10Z", "item": "s526", "action": "note", "from": "", "to": "", "note": "possible duplicate of s524, s525", "by": "Jon Robbins"}
+{"when": "2026-12-04T12:39:43Z", "item": "s496", "action": "status", "from": "review", "to": "done", "note": "Landed s496", "by": "Jon Robbins"}
+{"when": "2026-12-04T12:41:20Z", "item": "s497", "action": "edit", "from": "", "to": "", "note": "Check"}
+{"when": "2026-12-04T12:41:20Z", "item": "s500", "action": "edit", "from": "", "to": "", "note": "Check"}
+{"when": "2026-12-04T12:42:12Z", "item": "s497", "action": "status", "from": "open", "to": "started", "note": "", "by": "Jon Robbins"}
+{"when": "2026-12-04T12:42:48Z", "item": "s497", "action": "edit", "from": "", "to": "", "note": "Files"}
+{"when": "2026-12-04T12:42:49Z", "item": "s497", "action": "edit", "from": "", "to": "", "note": "Failing tests"}
+{"when": "2026-12-04T12:54:10Z", "item": "s497", "action": "note", "from": "", "to": "", "note": "`show`, `list`, plain `next`, `next --ready` (single and bat", "by": "Jon Robbins"}
+{"when": "2026-12-04T12:54:10Z", "item": "s497", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
+{"when": "2026-12-04T12:54:10Z", "item": "s497", "action": "status", "from": "review", "to": "done", "note": "Landed s497", "by": "Jon Robbins"}
+{"when": "2026-12-04T12:54:53Z", "item": "s527", "action": "add", "from": "", "to": "open", "note": "when a slice's Files or paths names a changelog directory, check it against the configured changelog_entries_dir"}
+{"when": "2026-12-04T12:54:53Z", "item": "s527", "action": "promote", "from": "", "to": "", "note": ""}

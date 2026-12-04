@@ -198,6 +198,92 @@ class CheckTests(unittest.TestCase):
       self.assertIn("orphan render: slices/S99.md", out)
       self.assertNotIn("only the roadmap render is stale", out)
 
+  def _last_line(self, repo: support.TempRepo) -> str:
+    code, out, _ = repo.run("check")
+    self.assertEqual(code, 1, out)
+    return out.rstrip("\n").split("\n")[-1]
+
+  def test_Check_OnlySliceRenderStale_LastLineNamesItAndOnlyRender(self) -> None:
+    with self.repo() as repo:
+      self._tamper(repo, "slices/S01.md")
+      self.assertEqual(
+        self._last_line(repo),
+        "check failed: 1 stale render; run `slicer render`, then re-run",
+      )
+
+  def test_Check_TwoStaleRendersAndAnOrphan_LastLineCountsEach(self) -> None:
+    with self.repo() as repo:
+      self._tamper(repo, "ROADMAP.md", "slices/S01.md")
+      repo.write(".slicer/render/slices/S99.md", render.banner("x") + "\n\nstale\n")
+      self.assertEqual(
+        self._last_line(repo),
+        "check failed: 2 stale renders, 1 orphan render; run `slicer render`, then re-run",
+      )
+
+  def test_Check_StaleSyncOnly_LastLineNamesSync(self) -> None:
+    with self.repo() as repo:
+      drift = [sync.SyncFinding("docs", "README.md", True, "line is stale")]
+      with patch("slicer.sync.apply", return_value=drift):
+        self.assertEqual(
+          self._last_line(repo),
+          "check failed: 1 stale sync; run `slicer sync`, then re-run",
+        )
+
+  def test_Check_StaleRenderAndProblem_LastLineSaysFixTheProblems(self) -> None:
+    with self.repo() as repo:
+      self._tamper(repo, "slices/S01.md")
+      forced = verify.VerifyReport(findings=[verify.Finding("error", "S01", "forced problem")])
+      with patch("slicer.verify.offline", return_value=forced):
+        self.assertEqual(
+          self._last_line(repo),
+          "check failed: 1 stale render, 1 problem; run `slicer render`, "
+          "fix each problem line above, then re-run",
+        )
+
+  def test_Check_OnlyOrphan_ClosingLineRunsRender(self) -> None:
+    with self.repo() as repo:
+      repo.write(".slicer/render/slices/S99.md", render.banner("x") + "\n\nstale\n")
+      self.assertEqual(
+        self._last_line(repo),
+        "check failed: 1 orphan render; run `slicer render`, then re-run",
+      )
+
+  def test_Check_StaleRenderAndTwoStaleSyncs_ClosingLineRunsBoth(self) -> None:
+    with self.repo() as repo:
+      self._tamper(repo, "slices/S01.md")
+      drift = [
+        sync.SyncFinding("docs", "README.md", True, "line is stale"),
+        sync.SyncFinding("docs", "CHANGES.md", True, "line is stale"),
+      ]
+      with patch("slicer.sync.apply", return_value=drift):
+        self.assertEqual(
+          self._last_line(repo),
+          "check failed: 1 stale render, 2 stale syncs; "
+          "run `slicer render` and `slicer sync`, then re-run",
+        )
+
+  def test_CheckJson_StaleSliceRender_PayloadUnchanged(self) -> None:
+    # Passes on the base by design: s496 changes only the text closing line.
+    with self.repo() as repo:
+      self._tamper(repo, "slices/S01.md")
+      code, report = self._json(repo)
+      self.assertEqual(code, 1)
+      detail = "content differs from state at the same render format; run `slicer render`"
+      self.assertEqual(list(report), [
+        "ok", "stale_render", "stale_render_details", "stale_render_kind",
+        "orphan_render", "stale_sync", "problems", "warnings",
+      ])
+      self.assertEqual({k: v for k, v in report.items() if k != "warnings"}, {
+        "ok": False,
+        "stale_render": ["slices/S01.md"],
+        "stale_render_details": [{"file": "slices/S01.md", "cause": "content", "detail": detail}],
+        "stale_render_kind": "mixed",
+        "orphan_render": [],
+        "stale_sync": [],
+        "problems": [],
+      })
+      self.assertNotIn("check failed", json.dumps(report))
+
 
 class VagueAcceptanceTests(unittest.TestCase):
   """A Check with no command or `[HUMAN CHECK]`, or Failing tests with no backticked test, warns."""

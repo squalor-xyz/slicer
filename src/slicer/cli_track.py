@@ -384,7 +384,8 @@ def cmd_ready(args: argparse.Namespace) -> int:
   state = _state(args)
   with _item_lookup(state, [args.id]):
     item = ops.mark_ready(state, args.id, by=args.by, note=args.note or "")
-  _emit(args, item.to_dict() | {"ready": True}, f"{item.id} ready, recorded by {item.readiness.by}")
+  _emit(args, item.to_dict() | {"ready": True, "ready_reason": "checked"},
+        f"{item.id} ready, recorded by {item.readiness.by}")
   return OK
 
 
