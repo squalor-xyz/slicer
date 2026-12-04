@@ -3275,3 +3275,9 @@
 {"when": "2026-12-04T17:18:40Z", "item": "s533", "action": "add", "from": "", "to": "open", "note": "affected.py could skip a borrowed map when the file it lacks is unchanged by this worktree's own diff, rather than exiting 2"}
 {"when": "2026-12-04T17:18:40Z", "item": "s533", "action": "promote", "from": "", "to": "", "note": ""}
 {"when": "2026-12-04T17:25:38Z", "item": "s469", "action": "status", "from": "review", "to": "done", "note": "Landed s469", "by": "Jon Robbins"}
+{"when": "2026-12-04T17:42:26Z", "item": "s534", "action": "add", "from": "", "to": "open", "note": "flag a slice whose Failing tests names a test missing from the Files test file at review time"}
+{"when": "2026-12-04T17:42:27Z", "item": "s534", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-04T17:49:25Z", "item": "s535", "action": "add", "from": "", "to": "open", "note": "When a spec tells a test to join argparse help on whitespace, also warn that argparse breaks lines after hyphens, or have tests pin COLUMNS"}
+{"when": "2026-12-04T17:49:25Z", "item": "s535", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-04T17:52:10Z", "item": "s536", "action": "add", "from": "", "to": "open", "note": "give relay-roles rule-edit a --file option, as slicer edit has, so a rule text with an apostrophe can be passed without double quotes"}
+{"when": "2026-12-04T17:52:10Z", "item": "s536", "action": "promote", "from": "", "to": "", "note": ""}
