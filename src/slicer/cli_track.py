@@ -311,7 +311,8 @@ def cmd_promote(args: argparse.Namespace) -> int:
   # Advisory, and only in the text: the JSON stays the slice object.
   vague = [f"warn: {line}" for line in check_mod.vague_acceptance(state, sl.id)]
   targets = [f"warn: {line}" for line in check_mod.check_line_targets(state, [sl.id])]
-  _emit(args, sl.to_dict(), "\n".join([text, *vague, *targets]))
+  commands = [f"warn: {line}" for line in check_mod.check_line_commands(state, [sl.id])]
+  _emit(args, sl.to_dict(), "\n".join([text, *vague, *targets, *commands]))
   return OK
 
 

@@ -1030,6 +1030,14 @@ or passes a literal `-run` / `-k` test name no file in the tree holds, since suc
 with nothing run; a path the `files_section` names (or a directory above or below one) and a name
 in Failing tests are what the slice creates and are exempt, `[AFTER LAND]` lines are not checked,
 a regex or spaced pattern is not judged, and the exit status is unchanged.
+They also warn when a backticked span or fenced code line in a live slice's Check starts (after
+any NAME=value words) with a key, flag, file name or placeholder rather than a command, since a
+relay runs each one as a command: a first word starting with a dash, or one holding an underscore,
+a dot before a non-numeric suffix, a character outside letters, digits and `._+-`, or letters with
+no lowercase one (`ready_reason`, `--json`, `README.md`, `TMPDIR`). PATH only withholds the warning
+for such a word; a plain lowercase word, a word with a slash and a shell builtin are not judged.
+`[HUMAN CHECK]` and `[AFTER LAND]` lines and fenced code lines are read, a `#` comment line is
+skipped, and the exit status is unchanged.
 
 **Create a dependent item in one call.** For example,
 `slicer add "Implement the new loader" --short-title "New loader" --importance 3 --urgency 2 --effort 2 --depends-on S01 --render`.

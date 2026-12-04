@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import re
 import shlex
+import shutil
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -24,6 +25,14 @@ _REDIRECT_CHARS = frozenset("<>")
 # one project: a filter that matches no test makes the runner exit 0 with nothing run.
 _TEST_NAME_FLAGS = ("-run", "-k")
 _TEST_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
+# Shell builtins and keywords that run but are not on PATH, so they are never judged.
+_SHELL_WORDS = frozenset({
+  "!", ".", ":", "[", "[[", "{", "(", "cd", "echo", "printf", "test", "true", "false",
+  "export", "set", "unset", "source", "eval", "exec", "command", "env", "time", "if",
+  "then", "else", "elif", "fi", "for", "while", "until", "do", "done", "case", "esac",
+})
+_ASSIGNMENT = re.compile(r"[A-Za-z_][A-Za-z0-9_]*=")
+_COMMAND_CHARS = re.compile(r"[A-Za-z0-9._+-]+")
 
 
 def fence_lines(body: str) -> list[tuple[str, str]]:
@@ -153,6 +162,7 @@ def run(state: State) -> tuple[CheckReport, dict[str, bytes], render.RenderDiff]
   report.warnings.extend(_prompt_warnings(state))
   report.warnings.extend(_vague_acceptance_warnings(state))
   report.warnings.extend(check_line_targets(state, [item.id for item in state.index.items]))
+  report.warnings.extend(check_line_commands(state, [item.id for item in state.index.items]))
   report.warnings.extend(unspecified_warnings(state))
   pin = ai.pin_mismatch(state.config.relay_contract)
   if pin is not None:
@@ -263,11 +273,14 @@ def check_line_targets(state: State, item_ids: list[str]) -> list[str]:
   return lines
 
 
-def _check_commands(body: str) -> list[str]:
-  """Command texts in a Check body: each backticked span on a text line, each code line."""
+def _check_commands(body: str, *, after_land: bool = False) -> list[str]:
+  """Command texts in a Check body: each backticked span on a text line, each code line.
+
+  A line marked `[AFTER LAND]` is left out unless `after_land` is true.
+  """
   out: list[str] = []
   for line, kind in fence_lines(body):
-    if _AFTER_LAND in line:
+    if not after_land and _AFTER_LAND in line:
       continue  # needs what main does not have yet
     if kind == "code" and line.strip():
       out.append(line.strip())
@@ -360,6 +373,79 @@ def _held_in_tree(root: Path, names: set[str]) -> set[str]:
         held.add(name)
         del missing[name]
   return held
+
+
+def check_line_commands(state: State, item_ids: list[str]) -> list[str]:
+  """Advisory lines for live slices whose Check commands start with something no shell runs.
+
+  A relay runs each backticked span and each code line of Check as a command, so a span
+  that quotes a key, flag, file name or placeholder holds or fails the run. Every line is
+  read, `[HUMAN CHECK]` and `[AFTER LAND]` included; a code line starting with `#` is a
+  shell comment and is skipped, and a text with unbalanced quotes is not judged. Leading
+  NAME=value words are skipped; the next word is judged by `_not_a_command`. Lines come
+  in item order, then command and word order, once per item and word.
+  """
+  cfg = state.config
+  skip = {cfg.done_status}
+  if cfg.retired_status:
+    skip.add(cfg.retired_status)
+  lines: list[str] = []
+  for item_id in item_ids:
+    item = state.index.get(item_id)
+    sl = state.slices.get(item_id)
+    check = sl.section("Check") if sl is not None else None
+    if item is None or item.status in skip or check is None:
+      continue
+    comments = {
+      line.strip() for line, kind in fence_lines(check.body)
+      if kind == "code" and line.strip().startswith("#")
+    }
+    seen: set[str] = set()
+    for command in _check_commands(check.body, after_land=True):
+      if command in comments:
+        continue
+      try:
+        commands = shell_commands(command)
+      except ValueError:
+        continue  # unbalanced quotes: not a command to read
+      for words in commands:
+        at = 0
+        while at < len(words) and _ASSIGNMENT.match(words[at]):
+          at += 1
+        if at == len(words):
+          continue  # only assignments
+        word = words[at]
+        if word in seen or not _not_a_command(word):
+          continue
+        seen.add(word)
+        lines.append(
+          f"{item_id} / Check: {word} is not a command (in `{command}`); each backticked "
+          "span and code line in Check is run as a command, so write keys, flags and file "
+          "names in plain words"
+        )
+  return lines
+
+
+def _not_a_command(word: str) -> bool:
+  """Whether `word`, the first word of a command, is shaped like a key, flag or file name.
+
+  A shell builtin or keyword and a word holding a slash are not judged; a word starting
+  with a dash always is. Any other word is flagged only when it has a non-command shape
+  (a character outside letters, digits and `._+-`, an underscore, a dot before a
+  non-numeric suffix, or letters with no lowercase one) and is not on PATH, so PATH can
+  only withhold the warning, never cause it.
+  """
+  if word in _SHELL_WORDS or "/" in word:
+    return False
+  if word.startswith("-"):
+    return True
+  shaped = (
+    not _COMMAND_CHARS.fullmatch(word)
+    or "_" in word
+    or ("." in word and not word.rsplit(".", 1)[1].isdigit())
+    or (any(char.isalpha() for char in word) and not any(char.islower() for char in word))
+  )
+  return shaped and shutil.which(word) is None
 
 
 def unspecified_warnings(state: State) -> list[str]:

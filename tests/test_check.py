@@ -8,7 +8,10 @@ until `render` runs. Only that exact shape gets the merge line and `roadmap_only
 from __future__ import annotations
 
 import json
+import os
+import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 import support
@@ -644,6 +647,168 @@ class CheckLineTargetsTests(unittest.TestCase):
       self.assertNotIn("warn:", out)
       payload = json.loads(out)
       self.assertEqual(payload, repo.state().slices["S02"].to_dict())
+
+
+class CheckLineCommandsTests(unittest.TestCase):
+  """A live slice's Check span or code line starting with a key, flag or file name warns (s528).
+
+  Every test runs with PATH set to an empty temporary bin directory, so no command on
+  the host decides the result.
+  """
+
+  # Every no-warning case also carries this line, so a test that sees no warning at all
+  # (the check not running) fails rather than passes.
+  CONTROL = "- `--control` is accepted."
+
+  @staticmethod
+  def line(item_id: str, word: str, command: str) -> str:
+    return (
+      f"{item_id} / Check: {word} is not a command (in `{command}`); each backticked span "
+      "and code line in Check is run as a command, so write keys, flags and file names in "
+      "plain words"
+    )
+
+  def control(self, item_id: str = "S01") -> str:
+    return self.line(item_id, "--control", "--control")
+
+  def setUp(self) -> None:
+    self.bin = Path(self.enterContext(tempfile.TemporaryDirectory()))
+    self.enterContext(patch.dict(os.environ, {"PATH": str(self.bin)}))
+
+  @staticmethod
+  def _executable(directory: Path, name: str) -> None:
+    path = directory / name
+    path.write_text("#!/bin/sh\n")
+    path.chmod(0o755)
+
+  def _fresh(self, count: int = 1) -> support.TempRepo:
+    repo = support.TempRepo()
+    repo.run("init")
+    for n in range(1, count + 1):
+      repo.run("add", f"thing {n}")
+    return repo
+
+  def _draft(self, repo: support.TempRepo, check: str) -> str:
+    body = f"### Implement\nDo the thing.\n\n### Check\n{check}\n\n"
+    return str(repo.write(".drafts/draft.md", f"## a thing\n\n{body}"))
+
+  def _promote(self, repo: support.TempRepo, item_id: str, check: str) -> None:
+    code, _, err = repo.run("promote", item_id, "--file", self._draft(repo, check), "--render")
+    self.assertEqual(code, 0, err)
+
+  def _warnings(self, repo: support.TempRepo) -> list[str]:
+    code, out, err = repo.run("check", "--json")
+    self.assertEqual(code, 0, out + err)
+    return json.loads(out)["warnings"]
+
+  def test_CheckLineCommands_KeyFlagFileAndPlaceholderSpans_Warn(self) -> None:
+    with self._fresh() as repo:
+      repo.write("README.md", "# readme\n")
+      self._promote(repo, "S01", "\n".join([
+        "- `ready_reason` is set.",
+        "- Pass `--json`.",
+        "- `README.md` names it.",
+        "- `TMPDIR` holds it.",
+        '- `"ready_reason": "x"` is printed.',
+        "- `...` follows.",
+      ]))
+      expected = [
+        self.line("S01", "ready_reason", "ready_reason"),
+        self.line("S01", "--json", "--json"),
+        self.line("S01", "README.md", "README.md"),
+        self.line("S01", "TMPDIR", "TMPDIR"),
+        self.line("S01", "ready_reason:", '"ready_reason": "x"'),
+        self.line("S01", "...", "..."),
+      ]
+      self.assertEqual(self._warnings(repo), expected)
+      code, out, _ = repo.run("check")
+      self.assertEqual(code, 0, out)
+      self.assertIn(f"warn: {expected[0]}\n", out)
+
+  def test_CheckLineCommands_RealCommandLines_NoWarning(self) -> None:
+    with self._fresh() as repo:
+      repo.write("run.sh", "#!/bin/sh\n")
+      repo.write("x", "")
+      repo.write("sub/Makefile", "all:\n")
+      repo.write("x.c", "int main(void) { return 0; }\n")
+      self._promote(repo, "S01", "\n".join([
+        "- `g++ -o x x.c` builds it.",
+        "- `clang-format --dry-run x.c` prints nothing.",
+        "- `git diff --check` prints nothing.",
+        "- `PYTHONPATH=src python3 -m slicer check` exits 0.",
+        "- `python3.12 -m unittest` passes.",
+        "- `./run.sh` exits 0.",
+        "- `slicer show S01 --json | jq .fields` prints them.",
+        "- `[ -f x ]` exits 0.",
+        "- `cd sub && make` builds it.",
+        self.CONTROL,
+      ]))
+      self.assertEqual(self._warnings(repo), [self.control()])
+
+  def test_CheckLineCommands_EachChainedCommandJudged(self) -> None:
+    with self._fresh() as repo:
+      self._promote(repo, "S01", "- `git status && --json` prints it.\n- `--json` again.")
+      self.assertEqual(
+        self._warnings(repo), [self.line("S01", "--json", "git status && --json")],
+      )
+
+  def test_CheckLineCommands_ShapeFlaggedWordOnPath_NoWarning(self) -> None:
+    with self._fresh() as repo:
+      self._executable(self.bin, "pg_dump")
+      self._executable(self.bin, "--version")
+      self._promote(repo, "S01", "- `pg_dump -l` lists it.\n- `--version` prints it.")
+      dash = self.line("S01", "--version", "--version")
+      self.assertEqual(self._warnings(repo), [dash])
+      empty = self.enterContext(tempfile.TemporaryDirectory())
+      with patch.dict(os.environ, {"PATH": empty}):
+        self.assertEqual(
+          self._warnings(repo), [self.line("S01", "pg_dump", "pg_dump -l"), dash],
+        )
+
+  def test_CheckLineCommands_HumanCheckAndAfterLandLines_Checked(self) -> None:
+    with self._fresh(2) as repo:
+      self._promote(repo, "S01", "- [HUMAN CHECK] Run `--version` and read it.")
+      self._promote(repo, "S02", "- [AFTER LAND] `--version` prints the new number.")
+      self.assertEqual(self._warnings(repo), [
+        self.line("S01", "--version", "--version"),
+        self.line("S02", "--version", "--version"),
+      ])
+
+  def test_CheckLineCommands_FencedLines_CheckedCommentsSkipped(self) -> None:
+    with self._fresh() as repo:
+      self._promote(repo, "S01", "Run:\n\n```sh\n  ready_reason\n  # ready_reason: a note\n\n```")
+      self.assertEqual(self._warnings(repo), [self.line("S01", "ready_reason", "ready_reason")])
+
+  def test_CheckLineCommands_OnlyAssignmentsOrUnbalancedQuotes_NotJudged(self) -> None:
+    with self._fresh() as repo:
+      self._promote(repo, "S01", "\n".join([
+        "- `FOO=1` is set.",
+        "- `cat 'oops` prints it.",
+        self.CONTROL,
+      ]))
+      self.assertEqual(self._warnings(repo), [self.control()])
+
+  def test_CheckLineCommands_DoneAndRetired_Skipped(self) -> None:
+    with self._fresh(3) as repo:
+      for item_id in ("S01", "S02", "S03"):
+        self._promote(repo, item_id, "- `--json` is set.")
+      for item_id, status in (("S01", "done"), ("S02", "retired")):
+        code, _, err = repo.run("set", item_id, "--status", status, "--render")
+        self.assertEqual(code, 0, err)
+      self.assertEqual(self._warnings(repo), [self.line("S03", "--json", "--json")])
+
+  def test_Promote_NonCommandSpan_PrintsWarningJsonUnchanged(self) -> None:
+    with self._fresh(2) as repo:
+      draft = self._draft(repo, "- `--json` is set.")
+      code, out, err = repo.run("promote", "S01", "--file", draft)
+      self.assertEqual(code, 0, err)
+      self.assertEqual(
+        out.rstrip("\n").split("\n")[-1], f"warn: {self.line('S01', '--json', '--json')}",
+      )
+      code, out, err = repo.run("promote", "S02", "--file", draft, "--json")
+      self.assertEqual(code, 0, err)
+      self.assertNotIn("warn:", out)
+      self.assertEqual(json.loads(out), repo.state().slices["S02"].to_dict())
 
 
 class UnspecifiedWarningTests(unittest.TestCase):

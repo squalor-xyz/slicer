@@ -3261,3 +3261,6 @@
 {"when": "2026-12-04T16:51:47Z", "item": "s520", "action": "edit", "from": "", "to": "", "note": "Check"}
 {"when": "2026-12-04T16:51:47Z", "item": "s530", "action": "add", "from": "", "to": "open", "note": "check's -k test-name warning mishandles a pattern with an inner wildcard"}
 {"when": "2026-12-04T16:52:04Z", "item": "s514", "action": "edit", "from": "", "to": "", "note": "Files"}
+{"when": "2026-12-04T16:57:54Z", "item": "s528", "action": "status", "from": "open", "to": "started", "note": "", "by": "Jon Robbins"}
+{"when": "2026-12-04T17:08:37Z", "item": "s528", "action": "note", "from": "", "to": "", "note": "check and promote (text) now warn when a live slice's Check ", "by": "Jon Robbins"}
+{"when": "2026-12-04T17:08:37Z", "item": "s528", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
