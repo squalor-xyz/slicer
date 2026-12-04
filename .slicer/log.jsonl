@@ -3269,3 +3269,5 @@
 {"when": "2026-12-04T17:10:04Z", "item": "s532", "action": "add", "from": "", "to": "open", "note": "flag a slice whose owner note decides a renamed test or a wider scope that its Failing tests or Implement text does not yet carry"}
 {"when": "2026-12-04T17:10:04Z", "item": "s532", "action": "promote", "from": "", "to": "", "note": ""}
 {"when": "2026-12-04T17:13:47Z", "item": "s528", "action": "status", "from": "review", "to": "done", "note": "Landed s528", "by": "Jon Robbins"}
+{"when": "2026-12-04T17:18:40Z", "item": "s533", "action": "add", "from": "", "to": "open", "note": "affected.py could skip a borrowed map when the file it lacks is unchanged by this worktree's own diff, rather than exiting 2"}
+{"when": "2026-12-04T17:18:40Z", "item": "s533", "action": "promote", "from": "", "to": "", "note": ""}

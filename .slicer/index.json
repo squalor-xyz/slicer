@@ -2,7 +2,7 @@
   "version": 11,
   "id_prefix": "s",
   "id_width": 2,
-  "next_id": 533,
+  "next_id": 534,
   "preamble": "",
   "passes": [
     {
@@ -21714,6 +21714,34 @@
         "parent": "",
         "cites": [],
         "key": "tool-feedback-slicer-90d36283",
+        "pass": "",
+        "group": "",
+        "reason": "",
+        "importance": 2,
+        "urgency": 2,
+        "effort": null,
+        "attempts": 0
+      }
+    },
+    {
+      "id": "s533",
+      "title": "affected.py could skip a borrowed map when the file it lacks is unchanged by this worktree's own diff, rather than exiting 2",
+      "short_title": "affected.py could skip a borrowed map when the file it lacks is unchanged by this worktree's own diff, rather than exiting 2",
+      "status": "open",
+      "has_slice": true,
+      "depends_on": [],
+      "note_records": [],
+      "claim": null,
+      "fields": {
+        "size": "",
+        "flags": [],
+        "trees": [],
+        "trees_literal": false,
+        "findings": "",
+        "discovered_from": "s469",
+        "parent": "",
+        "cites": [],
+        "key": "tool-feedback-slicer-d92d957f",
         "pass": "",
         "group": "",
         "reason": "",
