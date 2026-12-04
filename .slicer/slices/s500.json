@@ -30,7 +30,7 @@
     },
     {
       "heading": "Check",
-      "body": "- `python3 -m unittest discover -s tests -t tests -k '*ParserFailure*'` passes, including the four new tests.\n- `PYTHONPATH=src python3 -m slicer show s500 --render --strict --json` exits 2 and prints a `usage` envelope whose message contains `slicer start` and `slicer edit`.\n- `PYTHONPATH=src python3 -m slicer show s500 --json --lean` exits 0.\n- `PYTHONPATH=src python3 -m slicer ai relay` prints `Contract: relay v13` on its first line.\n- `git diff --stat -- src/slicer/ai.py src/slicer/templates` prints nothing.\n- `python3 tests/affected.py --run` passes.\n- `python3 -m unittest discover -s tests -t tests` passes.\n- `PYTHONPATH=src python3 -m slicer check` exits 0.\n- `git diff --check` prints nothing."
+      "body": "- `python3 -m unittest discover -s tests -t tests -k '*ParserFailure*'` passes, including the four new tests.\n- [HUMAN CHECK] Run slicer show s500 with --render --strict --json: it exits 2 with a usage error envelope whose message names slicer start and slicer edit.\n- `PYTHONPATH=src python3 -m slicer show s500 --json --lean` exits 0.\n- `PYTHONPATH=src python3 -m slicer ai relay` prints Contract: relay v13 on its first line.\n- `git diff --stat -- src/slicer/ai.py src/slicer/templates` prints nothing.\n- `python3 tests/affected.py --run` passes.\n- `python3 -m unittest discover -s tests -t tests` passes.\n- `PYTHONPATH=src python3 -m slicer check` exits 0.\n- `git diff --check` prints nothing."
     },
     {
       "heading": "Git",

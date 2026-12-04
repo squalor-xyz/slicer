@@ -30,7 +30,7 @@
     },
     {
       "heading": "Check",
-      "body": "- `python3 -m unittest discover -s tests -t tests -k '*ReadyReason*'` exits 0 and runs 7 tests.\n- `python3 -m unittest discover -s tests -t tests -k '*ReadinessReason*'` exits 0 and runs 1 test.\n- `python3 -m unittest discover -s tests -t tests -k 'test_readiness.*'` exits 0.\n- `python3 -m unittest discover -s tests -t tests` exits 0.\n- `PYTHONPATH=src python3 -m slicer show s497 --json --lean` prints JSON whose `ready_reason` key follows `ready`.\n- `PYTHONPATH=src python3 -m slicer check` exits 0.\n- `git diff --check` prints nothing."
+      "body": "- `python3 -m unittest discover -s tests -t tests -k '*ReadyReason*'` exits 0 and runs 7 tests.\n- `python3 -m unittest discover -s tests -t tests -k '*ReadinessReason*'` exits 0 and runs 1 test.\n- `python3 -m unittest discover -s tests -t tests -k 'test_readiness.*'` exits 0.\n- `python3 -m unittest discover -s tests -t tests` exits 0.\n- `PYTHONPATH=src python3 -m slicer show s497 --json --lean` prints JSON whose ready_reason key follows the ready key.\n- `PYTHONPATH=src python3 -m slicer check` exits 0.\n- `git diff --check` prints nothing."
     },
     {
       "heading": "Git",

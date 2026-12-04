@@ -3195,3 +3195,5 @@
 {"when": "2026-12-04T12:37:09Z", "item": "s526", "action": "promote", "from": "", "to": "", "note": ""}
 {"when": "2026-12-04T12:37:10Z", "item": "s526", "action": "note", "from": "", "to": "", "note": "possible duplicate of s524, s525", "by": "Jon Robbins"}
 {"when": "2026-12-04T12:39:43Z", "item": "s496", "action": "status", "from": "review", "to": "done", "note": "Landed s496", "by": "Jon Robbins"}
+{"when": "2026-12-04T12:41:20Z", "item": "s497", "action": "edit", "from": "", "to": "", "note": "Check"}
+{"when": "2026-12-04T12:41:20Z", "item": "s500", "action": "edit", "from": "", "to": "", "note": "Check"}
