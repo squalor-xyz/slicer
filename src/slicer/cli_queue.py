@@ -152,7 +152,7 @@ def _next_fields(
   inherited = "^" if eff > item.score else ""
   payload = item.to_dict() | {
     "path": str(path) if path else None, "effective_score": eff,
-    "ready": queries.ready_state(state, item),
+    "ready": queries.ready_state(state, item), "ready_reason": queries.ready_reason(state, item),
   }
   lines = [
     f"{item.id}  {item.display_title()}",
@@ -229,6 +229,7 @@ def _ready_entry(
       "title": item.title,
       "status": item.status,
       "ready": queries.ready_state(state, item),
+      "ready_reason": queries.ready_reason(state, item),
       "depends_on": list(item.depends_on),
       "attempts": item.attempts,
       **_note_fields(item, manifest),
@@ -725,7 +726,8 @@ def cmd_list(args: argparse.Namespace) -> int:
     lines.append(f"{hidden_count} {noun} hidden (done or retired); use --all to show them")
   lines.extend(_sibling_only_lines(only_sibling))
   rows = [
-    i.to_dict() | {"ready": queries.ready_state(state, i), "in_work_elsewhere": elsewhere.get(i.id, [])}
+    i.to_dict() | {"ready": queries.ready_state(state, i), "ready_reason": queries.ready_reason(state, i),
+                   "in_work_elsewhere": elsewhere.get(i.id, [])}
     for i in items
   ]
   if args.envelope:
@@ -974,7 +976,8 @@ def cmd_show(args: argparse.Namespace) -> int:
       lines.append(header)
     lines.append(f"(no slice yet; run `slicer promote {item.id}`)")
     _emit(args, item.to_dict() | _note_fields(item, manifest) | {
-            "ready": queries.ready_state(state, item), "paths": queries.item_file_paths(state, item.id),
+            "ready": queries.ready_state(state, item), "ready_reason": queries.ready_reason(state, item),
+            "paths": queries.item_file_paths(state, item.id),
             "citations": resolved, "slivers": sliver_rows},
           "\n".join(lines + sliver_lines + _ready_line(state, item)
                     + _pack_text(item, sl, manifest, notes=False)))
@@ -991,7 +994,7 @@ def cmd_show(args: argparse.Namespace) -> int:
     what, edits = cli_common._spec_gap_words(item.id, missing, placeholders)
     gap_lines.append(f"{item.id} is unspecified: {what}; fill with {edits}")
   _emit(args, item.to_dict() | _note_fields(item, manifest) | {
-    "ready": queries.ready_state(state, item), **gap,
+    "ready": queries.ready_state(state, item), "ready_reason": queries.ready_reason(state, item), **gap,
     "slice": sl.to_dict(), "paths": queries.item_file_paths(state, item.id),
     "citations": resolved, "slivers": sliver_rows,
   }, "\n".join([text, *sliver_lines, *gap_lines, *_ready_line(state, item),
@@ -1000,12 +1003,18 @@ def cmd_show(args: argparse.Namespace) -> int:
 
 
 def _ready_line(state: store.State, item: model.Item) -> list[str]:
-  """The one text line `show` adds once a check is recorded; none before that."""
-  if item.readiness is None:
+  """The one text line `show` adds for an item with a slice or a record, saying why it is not
+  ready; none for a row with no slice and no record, whose promote hint already explains it."""
+  reason = queries.ready_reason(state, item)
+  if reason == "no_slice":
     return []
+  if reason == "not_checked":
+    return [f"Ready: false (no spec check recorded; `slicer ready {item.id} --by NAME` records one)"]
   record = item.readiness
-  verdict = "true" if queries.ready_state(state, item) is True else "stale"
-  return [f"Ready: {verdict} ({record.by}, {record.at})"]
+  if reason == "checked":
+    return [f"Ready: true ({record.by}, {record.at})"]
+  why = "the spec changed since the check" if reason == "spec_changed" else "the slice file is missing"
+  return [f"Ready: stale ({record.by}, {record.at}; {why})"]
 
 
 def cmd_status(args: argparse.Namespace) -> int:
