@@ -3298,3 +3298,8 @@
 {"when": "2026-12-04T21:53:40Z", "item": "s539", "action": "add", "from": "", "to": "open", "note": "slicer edit should not regenerate unrelated stale ROADMAP renders inside a slice worktree, or should say how many lines it rewrote"}
 {"when": "2026-12-04T21:53:40Z", "item": "s539", "action": "promote", "from": "", "to": "", "note": ""}
 {"when": "2026-12-04T22:19:51Z", "item": "s521", "action": "status", "from": "review", "to": "done", "note": "Landed s521", "by": "Jon Robbins"}
+{"when": "2026-12-04T22:20:41Z", "item": "s476", "action": "status", "from": "open", "to": "started", "note": "", "by": "Jon Robbins"}
+{"when": "2026-12-04T22:23:47Z", "item": "s476", "action": "edit", "from": "", "to": "", "note": "Files"}
+{"when": "2026-12-04T22:23:52Z", "item": "s476", "action": "edit", "from": "", "to": "", "note": "Failing tests"}
+{"when": "2026-12-04T22:30:28Z", "item": "s476", "action": "note", "from": "", "to": "", "note": "slicer add takes --section NAME with one of --text, --file o", "by": "Jon Robbins"}
+{"when": "2026-12-04T22:30:28Z", "item": "s476", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}

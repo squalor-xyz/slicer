@@ -263,9 +263,29 @@ def cmd_id_prefix(args: argparse.Namespace) -> int:
   return OK
 
 
+def _add_section_body(args: argparse.Namespace) -> str | None:
+  """The body `add --section` fills, or None without it; refusals come before any load.
+
+  `add` never opens an editor, so `_body_from` is reached only with a source given.
+  """
+  given = sum((args.text is not None, args.file is not None, args.stdin))
+  if args.section is None:
+    if given:
+      raise StateError("--text, --file and --stdin need --section NAME", code="usage")
+    return None
+  if not args.section.strip() or "\n" in args.section:
+    raise StateError("--section needs a heading on one line, not empty", code="usage")
+  if not given:
+    raise StateError(
+      "--section needs --text, --file or --stdin; add does not open an editor", code="usage"
+    )
+  return _body_from(args, "")
+
+
 def cmd_add(args: argparse.Namespace) -> int:
   if args.print_id and args.json:
     raise StateError("--print-id cannot be combined with --json", code="usage")
+  body = _add_section_body(args)
   state = _state(args)
   key = ops.filing_key(args.key)
   existing = ops.keyed_item(state, key)
@@ -280,11 +300,13 @@ def cmd_add(args: argparse.Namespace) -> int:
     pass_key=args.pass_key, wave=args.wave, importance=args.importance, urgency=args.urgency,
     effort=args.effort, depends_on=args.depends_on, short_title=args.short_title, key=args.key,
     id_floor=_id_floor(state), discovered_from=args.discovered_from,
-    parent=args.parent,
+    parent=args.parent, section=args.section, body=body or "",
   )
   text = item.id if args.print_id else f"added {item.id}  {item.display_title()}"
   if item.pass_key and not args.print_id:
     text += f" (release target: {item.pass_key})"
+  if args.section is not None and not args.print_id:
+    text += f" (slice: {args.section})"
   _emit(args, item.to_dict() | {"existing": False}, text)
   if item.unscored and item.status in (state.config.open_status, state.config.started_status):
     _write_err(args, (

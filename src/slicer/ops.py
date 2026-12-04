@@ -388,9 +388,15 @@ def _refuse_id_taken_elsewhere(state: State, item_id: str) -> None:
 
 def add(
   state: State, title: str, *, item_id: str | None = None, id_floor: int = 0,
-  **fields: object,
+  section: str | None = None, body: str = "", **fields: object,
 ) -> Item:
-  """Append a roadmap entry. It has no slice file until it is promoted."""
+  """Append a roadmap entry. It has no slice file until it is promoted.
+
+  With `section`, the entry gets its slice in the same call: seeded as `promote`
+  seeds it, with `body` in that section, so a follow-up keeps its evidence. The
+  history is the add, promote and edit the three-command form leaves. A keyed
+  retry returns the existing item and ignores `section` and `body`.
+  """
   cfg = state.config
   key = filing_key(fields.get("key"))
   existing = keyed_item(state, key)
@@ -417,7 +423,7 @@ def add(
     title=title,
     short_title=str(fields.get("short_title") or title),
     status=str(fields.get("status") or cfg.open_status),
-    has_slice=False,
+    has_slice=section is not None,
     size=str(fields.get("size") or ""),
     trees=_clean(list(fields.get("trees") or [])),
     findings=str(fields.get("findings") or ""),
@@ -434,9 +440,22 @@ def add(
     raise StateError(f"unknown status {item.status!r}; known: {sorted(cfg.statuses)}")
   if item.depends_on:
     _check_depends(state, {item.id: item.depends_on}, new=item)
+  # In the index first: the slice's folder follows the item's status. The slice
+  # is written before the index, the order `promote` writes them in.
   state.index.items.append(item)
+  if section is not None:
+    sl = _seeded_slice(cfg, item)
+    filled = sl.section(section)
+    if filled is None:
+      sl.sections.append(Section(heading=section, body=body))
+    else:
+      filled.body = body
+    state.save_slice(sl)
   state.save_index()
   _record(state, item.id, "add", to=item.status, note=title)
+  if section is not None:
+    _record(state, item.id, "promote")
+    _record(state, item.id, "edit", note=section)
   return item
 
 
@@ -709,18 +728,7 @@ def promote(
   if source is not None:
     sl = _slice_from_source(source, item, cfg, source_path)
   else:
-    sections = [Section(heading=h, body="") for h in cfg.sections]
-    sl = Slice(
-      id=item.id,
-      title=item.title,
-      findings_note=item.findings,
-      size=item.size,
-      flags=list(item.flags),
-      trees_note=", ".join(item.trees),
-      trees_plural=len(item.trees) > 1,
-      sections=sections,
-      boundary=cfg.boundary,
-    )
+    sl = _seeded_slice(cfg, item)
   if boundary is not None:
     sl.boundary = boundary
   item.has_slice = True
@@ -728,6 +736,21 @@ def promote(
   state.save_index()
   _record(state, item.id, "promote")
   return sl
+
+
+def _seeded_slice(cfg: object, item: Item) -> Slice:
+  """The slice `promote` gives an item with no source: the configured sections, empty."""
+  return Slice(
+    id=item.id,
+    title=item.title,
+    findings_note=item.findings,
+    size=item.size,
+    flags=list(item.flags),
+    trees_note=", ".join(item.trees),
+    trees_plural=len(item.trees) > 1,
+    sections=[Section(heading=h, body="") for h in cfg.sections],
+    boundary=cfg.boundary,
+  )
 
 
 def _slice_from_source(source: str, item: Item, cfg: object, path: str) -> Slice:

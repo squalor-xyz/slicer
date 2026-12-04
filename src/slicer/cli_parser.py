@@ -562,6 +562,11 @@ def _add_item_writes(add) -> None:
   sp.add_argument("--importance", type=int, help="1-3; how important (default 2)")
   sp.add_argument("--urgency", type=int, help="1-3; how urgent (default 2)")
   sp.add_argument("--effort", type=int, help="1-3; optional estimate, omit to leave unset")
+  sp.add_argument("--section", metavar="NAME",
+                  help="also create the slice and fill this section; needs --text, --file or --stdin")
+  sp.add_argument("--text", help="the section body, exact; with --section")
+  sp.add_argument("--file", help="read the section body from this file; with --section")
+  sp.add_argument("--stdin", action="store_true", help="read the section body from stdin; with --section")
 
   sp = _strict_flag(_render_flag(add("promote", _mutating(cmd_promote), "give an item a slice file")))
   sp.add_argument("id")
