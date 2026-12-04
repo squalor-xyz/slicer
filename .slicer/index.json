@@ -21134,7 +21134,7 @@
       "id": "s514",
       "title": "warn when a spec's Implement step says \"CHANGELOG.md: one bullet\" or its Files list CHANGELOG.md, since AGENTS.md maps that to slicer changelog add",
       "short_title": "warn when a spec's Implement step says \"CHANGELOG.md: one bullet\" or its Files list CHANGELOG.md, since AGENTS.md maps that to slicer changelog add",
-      "status": "review",
+      "status": "done",
       "has_slice": true,
       "depends_on": [],
       "note_records": [
