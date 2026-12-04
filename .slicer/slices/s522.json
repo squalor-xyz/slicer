@@ -1,0 +1,39 @@
+{
+  "id": "s522",
+  "title": "name in the slice spec the tests that hold literal copies of a list the slice changes, or have the spec checker flag them",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261203-225633-011dc804, project ork, item S1011:\n\nname in the slice spec the tests that hold literal copies of a list the slice changes, or have the spec checker flag them\n\nEvidence: Implement step 4 changes defaultRenderFixtureNames, and internal/engine/brief_test.go lines 2390 and 2467 hold that list as literal strings, so go test ./internal/engine failed until they were updated; the slice Files did not name brief_test.go."
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

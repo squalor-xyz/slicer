@@ -2,7 +2,7 @@
   "version": 11,
   "id_prefix": "s",
   "id_width": 2,
-  "next_id": 522,
+  "next_id": 524,
   "preamble": "",
   "passes": [
     {
@@ -21229,6 +21229,62 @@
         "importance": 2,
         "urgency": 2,
         "effort": null,
+        "attempts": 0
+      }
+    },
+    {
+      "id": "s522",
+      "title": "name in the slice spec the tests that hold literal copies of a list the slice changes, or have the spec checker flag them",
+      "short_title": "name in the slice spec the tests that hold literal copies of a list the slice changes, or have the spec checker flag them",
+      "status": "open",
+      "has_slice": true,
+      "depends_on": [],
+      "note_records": [],
+      "claim": null,
+      "fields": {
+        "size": "",
+        "flags": [],
+        "trees": [],
+        "trees_literal": false,
+        "findings": "",
+        "discovered_from": "",
+        "parent": "",
+        "cites": [],
+        "key": "tool-feedback-slicer-526acdfb",
+        "pass": "",
+        "group": "",
+        "reason": "",
+        "importance": 2,
+        "urgency": 2,
+        "effort": null,
+        "attempts": 0
+      }
+    },
+    {
+      "id": "s523",
+      "title": "Make ork read slicer's stored `key` (and `tool`) from `feedback --json` instead of recomputing it as tool `slicer`.",
+      "short_title": "Make ork read slicer's stored `key` (and `tool`) from `feedback --json` instead of recomputing it as tool `slicer`.",
+      "status": "open",
+      "has_slice": true,
+      "depends_on": [],
+      "note_records": [],
+      "claim": null,
+      "fields": {
+        "size": "",
+        "flags": [],
+        "trees": [],
+        "trees_literal": false,
+        "findings": "",
+        "discovered_from": "s493",
+        "parent": "",
+        "cites": [],
+        "key": "ork-20261203-184729-d9e2c242-later-1",
+        "pass": "",
+        "group": "",
+        "reason": "",
+        "importance": 2,
+        "urgency": 1,
+        "effort": 1,
         "attempts": 0
       }
     }

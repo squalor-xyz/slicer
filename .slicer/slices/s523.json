@@ -1,0 +1,39 @@
+{
+  "id": "s523",
+  "title": "Make ork read slicer's stored `key` (and `tool`) from `feedback --json` instead of recomputing it as tool `slicer`.",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "Raised by the reviewer in round 1 of ork run ork-20261203-184729-d9e2c242 for s493 (discovered from s493):\n\nMake ork read slicer's stored `key` (and `tool`) from `feedback --json` instead of recomputing it as tool `slicer`.\nPLAUSIBLE, because I did not read ork's code; this rests on the spec's description of ork. ork keys every slicer log entry as tool `slicer` from its first line. An entry stored with `--tool ork` gets the key `tool-feedback-ork-…` in slicer (`feedback.py:166`) but `tool-feedback-slicer-…` in ork. \"slicer and ork give one entry the same key\" therefore holds only for tool `slicer`. The fix belongs in ork, which this slice's boundary excludes.\nImportance: 2\nUrgency: 1\nEffort: 1"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}
