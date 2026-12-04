@@ -7,6 +7,26 @@ and the release step `slicer changelog assemble` writes those entries under `[Un
 
 ## [Unreleased]
 
+## [1.23.0] - 2026-12-04
+
+### Added
+
+- `relay-run stats --json` ends in a `by_model` array: one row per recorded (role, vendor, model) over the measured runs, with steps, done, fail, gate PASS and FAIL counts, runs, and for implementers first passes and fix rounds, each credited to the model that finished the round.
+- `show`, `list` and `next` JSON add `ready_reason` after `ready` (`no_slice`, `not_checked`, `checked`, `spec_changed`, `slice_missing`), and `show` text says why a slice is not ready; `ready` is the spec-check record of the slice itself (s497).
+- `slicer feedback` accepts the tool feedback entry that ork, slicer and adj share: `--proposal` with `--evidence` (or `--file`/`--stdin`), `--tool`, `--by`, `--project` and `--run`, and the kind `deterministic-check`. Every entry has the key `tool-feedback-SLUG-HASH` that ork computes, older entries included, and an append whose key the log already holds writes nothing and reports the stored entry. `feedback --json` entries gain `key`, and an append returns `existing`. `slicer ai instructions` tells agents to file with the shared shape; the relay contract is unchanged at v13.
+- check and promote warn when a live slice Check line names a project path that does not exist, or a -run / -k test name no file in the tree holds; paths in the files section and names in Failing tests are exempt (s479).
+- `slicer check` warns (exit 0) once for each open or started slice with an empty required section, the same test `next` skips on. `slicer show` adds an `unspecified` JSON key and one text line naming the missing headings and the `slicer edit` commands that fill them. `slicer ready` refuses an unspecified slice with `unspecified` and records nothing. (s473)
+
+### Changed
+
+- The closing line of a failed `slicer check` names each failing check with its count and only the fix commands that apply, so a stale render ends with `run slicer render, then re-run` instead of also naming `slicer sync` (s496).
+- The relay contract is now relay v13: it says who runs the closing note and the finish step. An orchestrator that is a program may run both itself, after `VERDICT: PASS`, taking the note text from the `Outcome:` line of the implementer's last report and recording itself as the actor with `--owner`; the implementer then writes `Outcome:` (one line) in its report and runs neither command, and still runs both when the orchestrator is an agent. `slicer ai relay --json` and `slicer ai relay-orchestrator --json` carry the rule as the `finish_runner` conformance obligation after `finish_after_pass`, and Order's step 3 and the implementer's role say the same. A project pinned to relay v12 is refused the v13 text with the existing pin message.
+
+### Fixed
+
+- A read-only command such as `slicer show` given `--render` or `--strict` now says it only reads and names `slicer start` and `slicer edit` as where those flags belong, instead of a bare unrecognized-arguments error.
+- promote writes the slice file without --force when an item is marked as having a slice but its file is missing, as the advice from show says (s464).
+
 ## [1.22.1] - 2026-11-15
 
 ### Added
