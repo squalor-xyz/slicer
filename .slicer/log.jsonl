@@ -3324,3 +3324,5 @@
 {"when": "2026-12-04T23:04:56Z", "item": "s524", "action": "note", "from": "", "to": "", "note": "check and promote (text) now warn when a live slice's Check ", "by": "Jon Robbins"}
 {"when": "2026-12-04T23:04:57Z", "item": "s524", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
 {"when": "2026-12-04T23:04:57Z", "item": "s524", "action": "status", "from": "review", "to": "done", "note": "Landed s524", "by": "Jon Robbins"}
+{"when": "2026-12-04T23:06:31Z", "item": "s542", "action": "add", "from": "", "to": "open", "note": "allow read-only slicer config KEY and slicer show ID --json --lean in the spec-check shell allowlist so a checker can confirm changelog_path and a cited slice's status"}
+{"when": "2026-12-04T23:06:32Z", "item": "s542", "action": "promote", "from": "", "to": "", "note": ""}
