@@ -27,3 +27,7 @@ Tick a box when the check is done, or delete the line. Write `-> SNNN` after a c
 ## s521 (run ork-20261204-181131-2c0d7f01, 2026-12-04)
 
 - [ ] In the slice worktree with a map, run the affected script with --run after a one-line change under src: stdout has one selected line, then unittest's output; adding --list prints the ids first.
+
+## s507 (run ork-20261204-223345-43833175, 2026-12-04)
+
+- [ ] In a throwaway git project, retire a promoted item: stderr names the move and the git add command, and running it makes git status show one rename.

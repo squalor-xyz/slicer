@@ -20880,7 +20880,7 @@
       "id": "s507",
       "title": "retire of an already-retired slice should record the folder move in git so the retired path is tracked",
       "short_title": "retire of an already-retired slice should record the folder move in git so the retired path is tracked",
-      "status": "review",
+      "status": "done",
       "has_slice": true,
       "depends_on": [],
       "note_records": [

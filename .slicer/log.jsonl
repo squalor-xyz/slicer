@@ -3313,3 +3313,4 @@
 {"when": "2026-12-04T22:40:45Z", "item": "s507", "action": "note", "from": "", "to": "", "note": "Human checks at approval (s507):", "by": "Jon Robbins"}
 {"when": "2026-12-04T22:40:45Z", "item": "s507", "action": "note", "from": "", "to": "", "note": "retire in a git checkout now writes one stderr line naming t", "by": "Jon Robbins"}
 {"when": "2026-12-04T22:40:46Z", "item": "s507", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
+{"when": "2026-12-04T22:40:46Z", "item": "s507", "action": "status", "from": "review", "to": "done", "note": "Landed s507", "by": "Jon Robbins"}
