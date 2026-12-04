@@ -20144,10 +20144,25 @@
       "id": "s487",
       "title": "state in `slicer list --help` that the readiness tier sorts before the release target and wave",
       "short_title": "state in `slicer list --help` that the readiness tier sorts before the release target and wave",
-      "status": "open",
+      "status": "review",
       "has_slice": true,
       "depends_on": [],
-      "note_records": [],
+      "note_records": [
+        {
+          "id": "ffd50699-318b-4f0b-8b20-a019f99b06e0",
+          "kind": "",
+          "text": "**2026-12-04** — `slicer list --help` now has a description that names the readiness groups first, then release-target order, wave, effective score and queue order inside each group. The `slicer --help` row for `list` now says \"list by readiness group, then release target\". Two new tests cover this. The full suite passes: 3607 tests pass and 1 optional test is skipped.",
+          "created_at": "2026-12-04T18:07:20Z",
+          "attempt": 1,
+          "by": "Jon Robbins",
+          "verified_by": "",
+          "verified_at": "",
+          "stale_after": "",
+          "retracted_by": "",
+          "retracted_at": "",
+          "retracted_reason": ""
+        }
+      ],
       "claim": null,
       "fields": {
         "size": "",
@@ -20165,7 +20180,7 @@
         "importance": 2,
         "urgency": 2,
         "effort": null,
-        "attempts": 0
+        "attempts": 1
       }
     },
     {

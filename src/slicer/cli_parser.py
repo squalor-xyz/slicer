@@ -456,7 +456,17 @@ def _add_next(add) -> None:
 
 def _add_browse(add) -> None:
   """`list`, `deps`, `find`, `show`, `sections`, `config` and `recommended-workflow`."""
-  sp = _recursive_flag(add("list", cmd_list, "list by readiness, release target, wave and score; items with no release target merge by score; omit done and retired unless asked"))
+  sp = _recursive_flag(add("list", cmd_list, "list by readiness group, then release target, wave and score; items with no release target merge by score; omit done and retired unless asked"))
+  sp.description = (
+    "List items in queue order. Items are first grouped by readiness: unblocked in-work "
+    "items, then unblocked open items, then other visible rows (blocked or another "
+    "status), with parked items last. Inside each group: declared release-target order, "
+    "then the planned wave inside a release target (numbered waves ascending, no wave "
+    "last), then descending effective score, then stored queue order. Items with no "
+    "release target merge into that order by score. --sort score or --sort effort "
+    "replaces this order. Done and retired items are omitted unless --all or --status "
+    "names them."
+  )
   sp.add_argument("--envelope", action="store_true",
                   help="with --json, wrap items and sibling-only rows in an object")
   sp.add_argument("--all", action="store_true",
