@@ -2,7 +2,7 @@
   "version": 11,
   "id_prefix": "s",
   "id_width": 2,
-  "next_id": 541,
+  "next_id": 542,
   "preamble": "",
   "passes": [
     {
@@ -22026,6 +22026,34 @@
         "parent": "",
         "cites": [],
         "key": "tool-feedback-slicer-eff82ba7",
+        "pass": "",
+        "group": "",
+        "reason": "",
+        "importance": 2,
+        "urgency": 2,
+        "effort": null,
+        "attempts": 0
+      }
+    },
+    {
+      "id": "s541",
+      "title": "affected.py could fall back to the newest clean map at an ancestor that names every changed file instead of refusing on one unnamed __init__.py",
+      "short_title": "affected.py could fall back to the newest clean map at an ancestor that names every changed file instead of refusing on one unnamed __init__.py",
+      "status": "open",
+      "has_slice": true,
+      "depends_on": [],
+      "note_records": [],
+      "claim": null,
+      "fields": {
+        "size": "",
+        "flags": [],
+        "trees": [],
+        "trees_literal": false,
+        "findings": "",
+        "discovered_from": "s476",
+        "parent": "",
+        "cites": [],
+        "key": "tool-feedback-slicer-af489467",
         "pass": "",
         "group": "",
         "reason": "",

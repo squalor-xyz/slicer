@@ -3303,3 +3303,7 @@
 {"when": "2026-12-04T22:23:52Z", "item": "s476", "action": "edit", "from": "", "to": "", "note": "Failing tests"}
 {"when": "2026-12-04T22:30:28Z", "item": "s476", "action": "note", "from": "", "to": "", "note": "slicer add takes --section NAME with one of --text, --file o", "by": "Jon Robbins"}
 {"when": "2026-12-04T22:30:28Z", "item": "s476", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
+{"when": "2026-12-04T22:20:37Z", "item": "s540", "action": "add", "from": "", "to": "open", "note": "let `slicer log --item ID --json` take an oldest-first option, so tests and specs that check action order need not reverse the list"}
+{"when": "2026-12-04T22:20:37Z", "item": "s540", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-04T22:26:21Z", "item": "s541", "action": "add", "from": "", "to": "open", "note": "affected.py could fall back to the newest clean map at an ancestor that names every changed file instead of refusing on one unnamed __init__.py"}
+{"when": "2026-12-04T22:26:21Z", "item": "s541", "action": "promote", "from": "", "to": "", "note": ""}
