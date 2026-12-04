@@ -3285,3 +3285,10 @@
 {"when": "2026-12-04T17:52:10Z", "item": "s536", "action": "add", "from": "", "to": "open", "note": "give relay-roles rule-edit a --file option, as slicer edit has, so a rule text with an apostrophe can be passed without double quotes"}
 {"when": "2026-12-04T17:52:10Z", "item": "s536", "action": "promote", "from": "", "to": "", "note": ""}
 {"when": "2026-12-04T18:09:39Z", "item": "s487", "action": "status", "from": "review", "to": "done", "note": "Landed s487", "by": "Jon Robbins"}
+{"when": "2026-12-04T18:53:11Z", "item": "s537", "action": "add", "from": "", "to": "open", "note": "slicer edit should not re-render unrelated stale ROADMAP files into a slice worktree diff without saying so up front"}
+{"when": "2026-12-04T18:53:11Z", "item": "s537", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-04T21:05:05Z", "item": "s538", "action": "add", "from": "", "to": "open", "note": "add --file to slicer relay-roles rule-edit, as slicer edit has, so a rule text with an apostrophe need not be passed in double quotes"}
+{"when": "2026-12-04T21:05:05Z", "item": "s538", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-04T21:05:06Z", "item": "s538", "action": "note", "from": "", "to": "", "note": "possible duplicate of s536", "by": "Jon Robbins"}
+{"when": "2026-12-04T21:53:40Z", "item": "s539", "action": "add", "from": "", "to": "open", "note": "slicer edit should not regenerate unrelated stale ROADMAP renders inside a slice worktree, or should say how many lines it rewrote"}
+{"when": "2026-12-04T21:53:40Z", "item": "s539", "action": "promote", "from": "", "to": "", "note": ""}

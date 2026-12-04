@@ -1,0 +1,39 @@
+{
+  "id": "s537",
+  "title": "slicer edit should not re-render unrelated stale ROADMAP files into a slice worktree diff without saying so up front",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261204-184420-f478f0ee, project ork, item S1020:\n\nslicer edit should not re-render unrelated stale ROADMAP files into a slice worktree diff without saying so up front\n\nEvidence: slicer edit S1020 printed \"regenerated stale render files before this write: ROADMAP.html, ROADMAP.md\", adding about 4200 changed lines to the slice diff"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

@@ -1,0 +1,39 @@
+{
+  "id": "s538",
+  "title": "add --file to slicer relay-roles rule-edit, as slicer edit has, so a rule text with an apostrophe need not be passed in double quotes",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261204-205648-92107291, project ork, item S1099:\n\nadd --file to slicer relay-roles rule-edit, as slicer edit has, so a rule text with an apostrophe need not be passed in double quotes\n\nEvidence: rule u10 contains \"ork's\"; slicer relay-roles rule-edit --help lists only id and text positionals"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}
