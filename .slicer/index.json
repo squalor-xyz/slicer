@@ -2,7 +2,7 @@
   "version": 11,
   "id_prefix": "s",
   "id_width": 2,
-  "next_id": 540,
+  "next_id": 541,
   "preamble": "",
   "passes": [
     {
@@ -21984,6 +21984,34 @@
         "parent": "",
         "cites": [],
         "key": "tool-feedback-slicer-4aa404e9",
+        "pass": "",
+        "group": "",
+        "reason": "",
+        "importance": 2,
+        "urgency": 2,
+        "effort": null,
+        "attempts": 0
+      }
+    },
+    {
+      "id": "s540",
+      "title": "let `slicer log --item ID --json` take an oldest-first option, so tests and specs that check action order need not reverse the list",
+      "short_title": "let `slicer log --item ID --json` take an oldest-first option, so tests and specs that check action order need not reverse the list",
+      "status": "open",
+      "has_slice": true,
+      "depends_on": [],
+      "note_records": [],
+      "claim": null,
+      "fields": {
+        "size": "",
+        "flags": [],
+        "trees": [],
+        "trees_literal": false,
+        "findings": "",
+        "discovered_from": "s476",
+        "parent": "",
+        "cites": [],
+        "key": "tool-feedback-slicer-eff82ba7",
         "pass": "",
         "group": "",
         "reason": "",

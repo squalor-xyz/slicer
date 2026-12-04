@@ -1,0 +1,39 @@
+{
+  "id": "s540",
+  "title": "let `slicer log --item ID --json` take an oldest-first option, so tests and specs that check action order need not reverse the list",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The spec-check reported this as tool feedback (friction) on slicer in spec check of s476, project slicer, item s476:\n\nlet `slicer log --item ID --json` take an oldest-first option, so tests and specs that check action order need not reverse the list\n\nEvidence: s476's spec expects \"add, promote, edit in order\" but `log` prints newest first via model.newest_first"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}
