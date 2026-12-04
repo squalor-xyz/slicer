@@ -3285,3 +3285,8 @@
 {"when": "2026-12-04T17:52:10Z", "item": "s536", "action": "add", "from": "", "to": "open", "note": "give relay-roles rule-edit a --file option, as slicer edit has, so a rule text with an apostrophe can be passed without double quotes"}
 {"when": "2026-12-04T17:52:10Z", "item": "s536", "action": "promote", "from": "", "to": "", "note": ""}
 {"when": "2026-12-04T18:09:39Z", "item": "s487", "action": "status", "from": "review", "to": "done", "note": "Landed s487", "by": "Jon Robbins"}
+{"when": "2026-12-04T18:11:34Z", "item": "s521", "action": "status", "from": "open", "to": "started", "note": "", "by": "Jon Robbins"}
+{"when": "2026-12-04T18:11:47Z", "item": "s521", "action": "edit", "from": "", "to": "", "note": "Files"}
+{"when": "2026-12-04T22:17:23Z", "item": "s521", "action": "note", "from": "", "to": "", "note": "Human checks at approval (s521):", "by": "Jon Robbins"}
+{"when": "2026-12-04T22:17:24Z", "item": "s521", "action": "note", "from": "", "to": "", "note": "tests/affected.py --run now prints one line, selected N test", "by": "Jon Robbins"}
+{"when": "2026-12-04T22:17:24Z", "item": "s521", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}

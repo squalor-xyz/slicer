@@ -65,6 +65,8 @@ mkdir -p .worktrees/<id>/.venv/test-tmp
 TMPDIR="$PWD/.worktrees/<id>/.venv/test-tmp" python3 .worktrees/<id>/tests/affected.py --run
 ```
 
+With `--run` it prints the number of selected tests and then unittest's output;
+add `--list` to print the selected ids first.
 If it exits 2 (no usable map, or it cannot select tests reliably), run the full
 suite. Before completion, run the full suite when the diff touches `src/` or `tests/`:
 affected selection speeds feedback but does not replace regression coverage.

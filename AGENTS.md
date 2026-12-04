@@ -38,7 +38,8 @@ TMPDIR="$PWD/.venv/test-tmp" python3 -m unittest discover -s tests -t tests
 
 The full suite takes about one minute alone and longer under load. In an agent
 session, run it in the background or with a timeout over 180 s. While iterating,
-run `python3 tests/affected.py --run` first. In a new worktree with no map of its
+run `python3 tests/affected.py --run` first. It prints the number of selected tests
+and then unittest's output; `--list` prints the selected ids first. In a new worktree with no map of its
 own, `affected.py` uses a map that another worktree of the repository recorded at
 HEAD or, failing that, at the nearest ancestor of HEAD, when that map is `"clean": true`
 (its tree had no uncommitted changes under `src/` or `tests/` when its discover started;

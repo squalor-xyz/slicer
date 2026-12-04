@@ -21361,10 +21361,39 @@
       "id": "s521",
       "title": "Let affected.py --run print only the unittest summary unless asked for the selected test list",
       "short_title": "Let affected.py --run print only the unittest summary unless asked for the selected test list",
-      "status": "open",
+      "status": "review",
       "has_slice": true,
       "depends_on": [],
-      "note_records": [],
+      "note_records": [
+        {
+          "id": "33ac04c7-1b55-4913-aba8-e049ada008cd",
+          "kind": "",
+          "text": "**2026-12-04** — Human checks at approval (s521):\n- later: In the slice worktree with a map, run the affected script with --run after a one-line change under src: stdout has one selected line, then unittest's output; adding --list prints the ids first.",
+          "created_at": "2026-12-04T22:17:23Z",
+          "attempt": 1,
+          "by": "Jon Robbins",
+          "verified_by": "",
+          "verified_at": "",
+          "stale_after": "",
+          "retracted_by": "",
+          "retracted_at": "",
+          "retracted_reason": ""
+        },
+        {
+          "id": "e60db243-19e0-4d71-94a1-b8913448f21e",
+          "kind": "",
+          "text": "**2026-12-04** — tests/affected.py --run now prints one line, selected N test(s), on stdout instead of every selected id. The line is flushed before the run, so a merged capture shows it before the unittest output. The new --list flag prints the ids before the run, and record --list is refused. AGENTS.md, CONTRIBUTING.md and the changelog describe the change. The full suite passes: 3612 run, 1 skipped.",
+          "created_at": "2026-12-04T22:17:24Z",
+          "attempt": 1,
+          "by": "Jon Robbins",
+          "verified_by": "",
+          "verified_at": "",
+          "stale_after": "",
+          "retracted_by": "",
+          "retracted_at": "",
+          "retracted_reason": ""
+        }
+      ],
       "claim": null,
       "fields": {
         "size": "",
@@ -21382,7 +21411,7 @@
         "importance": 2,
         "urgency": 2,
         "effort": null,
-        "attempts": 0
+        "attempts": 1
       }
     },
     {
