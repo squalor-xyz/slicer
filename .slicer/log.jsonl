@@ -3268,3 +3268,4 @@
 {"when": "2026-12-04T17:04:36Z", "item": "s531", "action": "promote", "from": "", "to": "", "note": ""}
 {"when": "2026-12-04T17:10:04Z", "item": "s532", "action": "add", "from": "", "to": "open", "note": "flag a slice whose owner note decides a renamed test or a wider scope that its Failing tests or Implement text does not yet carry"}
 {"when": "2026-12-04T17:10:04Z", "item": "s532", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-04T17:13:47Z", "item": "s528", "action": "status", "from": "review", "to": "done", "note": "Landed s528", "by": "Jon Robbins"}

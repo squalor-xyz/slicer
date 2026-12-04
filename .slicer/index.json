@@ -21572,7 +21572,7 @@
       "id": "s528",
       "title": "warn when a backticked span in a Check line is not a runnable command",
       "short_title": "warn when a backticked span in a Check line is not a runnable command",
-      "status": "review",
+      "status": "done",
       "has_slice": true,
       "depends_on": [],
       "note_records": [
