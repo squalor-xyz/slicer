@@ -48,6 +48,15 @@ _UNITTEST_FLAGS = frozenset({
   "-v", "-q", "-f", "-c", "-b", "--verbose", "--quiet", "--failfast", "--catch", "--buffer",
   "--locals",
 })
+# What may come before a changelog path that leads a spec line: a list marker, a bold, a
+# backtick and a `./`, each optional, in that order.
+_LEAD_PREFIX = r"(?:(?:[-*+]|\d+[.)])\s*)?(?:\*\*)?`?(?:\./)?"
+_LEAD_SUFFIX = r"(?![\w/.-])"
+# `changelog add ID`, then the text flag of that command and where its value starts.
+_CHANGELOG_ADD = re.compile(r"\bchangelog\s+add\s+([A-Za-z0-9][A-Za-z0-9._-]*)")
+_TEXT_FLAG = re.compile(r"--text(?:=|\s+)")
+# One single-quoted string with no apostrophe inside, closing where a value ends.
+_SINGLE_QUOTED = re.compile(r"'[^']*'(?=[\s`.,;:)]|$)")
 
 
 def fence_lines(body: str) -> list[tuple[str, str]]:
@@ -177,6 +186,7 @@ def run(state: State) -> tuple[CheckReport, dict[str, bytes], render.RenderDiff]
   report.warnings.extend(_prompt_warnings(state))
   report.warnings.extend(_vague_acceptance_warnings(state))
   report.warnings.extend(check_line_targets(state, [item.id for item in state.index.items]))
+  report.warnings.extend(changelog_spec_warnings(state, [item.id for item in state.index.items]))
   report.warnings.extend(check_line_commands(state, [item.id for item in state.index.items]))
   report.warnings.extend(check_line_counts(state, [item.id for item in state.index.items]))
   report.warnings.extend(unspecified_warnings(state))
@@ -288,6 +298,111 @@ def check_line_targets(state: State, item_ids: list[str]) -> list[str]:
         "a runner that matches no test exits 0, so fix the name or name the test in Failing tests"
       )
   return lines
+
+
+def changelog_spec_warnings(state: State, item_ids: list[str]) -> list[str]:
+  """Advisory lines for live slices whose spec sends the changelog entry the wrong way.
+
+  Only while `changelog_path` is set, since then a slice writes its entry with
+  `slicer changelog add` instead of editing that file. Three kinds: a text line that
+  leads with `changelog_path` (a list marker, bold, backtick and `./` may come first);
+  a `files_section` path in a missing directory named for a changelog that is not
+  `changelog_entries_dir`; and a `changelog add` line for the slice's own id whose
+  `--text` value is double-quoted, or single-quoted with an apostrophe inside. A path
+  mid-line, another item's id and done or retired slices are not judged. Lines come
+  in item order, then section order, then kind order, once per item, section and kind
+  (the directory kind once per path). The project root is listed at most once.
+  """
+  cfg = state.config
+  if not cfg.changelog_path:
+    return []
+  skip = {cfg.done_status}
+  if cfg.retired_status:
+    skip.add(cfg.retired_status)
+  changelog = cfg.changelog_path.replace("\\", "/")
+  lead = re.compile(_LEAD_PREFIX + re.escape(changelog) + _LEAD_SUFFIX)
+  entries_dir = cfg.changelog_entries_dir.replace("\\", "/").strip("/")
+  root = state.root.resolve()
+  top_level: set[str] | None = None
+  lines: list[str] = []
+  for item_id in item_ids:
+    item = state.index.get(item_id)
+    sl = state.slices.get(item_id)
+    if item is None or sl is None or item.status in skip:
+      continue
+    entry = ops._entry_rel(cfg, item_id)
+    files = sl.section(cfg.files_section) if cfg.files_section else None
+    for section in sl.sections:
+      where = f"{item_id} / {section.heading}"
+      read = fence_lines(section.body)
+      if any(kind == "text" and lead.match(line) for line, kind in read):
+        lines.append(
+          f"{where}: a line starts with {changelog} as a file to edit; this project writes "
+          f"changelog entries one file per slice, so name {entry} (written by slicer "
+          f"changelog add {item_id}) instead"
+        )
+      if section is files:
+        if top_level is None:
+          top_level = {child.name for child in state.root.iterdir()}
+        for path in queries.item_paths(state, item_id, top_level=top_level):
+          if _other_changelog_dir(path, entries_dir) and not _exists(root, path):
+            lines.append(
+              f"{where}: {path} is not the changelog entries directory; entries live in "
+              f"{entries_dir}/, so name {entry}"
+            )
+      double, apostrophe = _changelog_add_quoting(
+        item_id, [line for line, kind in read if kind != "fence"],
+      )
+      if double:
+        lines.append(
+          f"{where}: the slicer changelog add {item_id} text is double-quoted, which the "
+          "shell expands; single-quote it with no apostrophe inside"
+        )
+      if apostrophe:
+        lines.append(
+          f"{where}: the slicer changelog add {item_id} text holds an apostrophe, which "
+          "ends the single-quoted string early; reword it without one"
+        )
+  return lines
+
+
+def _other_changelog_dir(path: str, entries_dir: str) -> bool:
+  """Whether a directory of `path` is named for a changelog and `path` is outside `entries_dir`.
+
+  The directories are every part of a path ending in a slash, else every part but the
+  last; the name matches case-insensitively.
+  """
+  bare = path.rstrip("/")
+  folders = bare.split("/") if path.endswith("/") else bare.split("/")[:-1]
+  if not any("changelog" in folder.casefold() for folder in folders):
+    return False
+  return bare != entries_dir and not bare.startswith(f"{entries_dir}/")
+
+
+def _changelog_add_quoting(item_id: str, lines: list[str]) -> tuple[bool, bool]:
+  """`(double-quoted, apostrophe)`: how the lines quote `changelog add ITEM_ID --text`.
+
+  The id must be the whole word after `changelog add`, in any case. Then the first
+  `--text` after it, with `=` or whitespace, is read: a double quote is the first kind;
+  a single quote not starting one apostrophe-free string that closes before whitespace,
+  a backtick, light punctuation or the line end is the second. Any other value is not
+  judged.
+  """
+  double = apostrophe = False
+  want = item_id.casefold()
+  for line in lines:
+    for add in _CHANGELOG_ADD.finditer(line):
+      if add.group(1).casefold() != want:
+        continue
+      flag = _TEXT_FLAG.search(line, add.end())
+      if flag is None:
+        continue
+      at = flag.end()
+      if line.startswith('"', at):
+        double = True
+      elif line.startswith("'", at) and not _SINGLE_QUOTED.match(line, at):
+        apostrophe = True
+  return double, apostrophe
 
 
 def _check_commands(body: str, *, after_land: bool = False) -> list[str]:

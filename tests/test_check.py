@@ -1057,6 +1057,254 @@ class CheckLineCountsTests(unittest.TestCase):
       self.assertEqual(json.loads(out), repo.state().slices["S02"].to_dict())
 
 
+class ChangelogSpecWarningTests(unittest.TestCase):
+  """A live spec that sends the implementer to the changelog file the wrong way warns (s514)."""
+
+  @staticmethod
+  def lead_line(item_id: str, heading: str, path: str = "CHANGELOG.md",
+                entries: str = "landed-changed") -> str:
+    return (
+      f"{item_id} / {heading}: a line starts with {path} as a file to edit; this project "
+      f"writes changelog entries one file per slice, so name {entries}/{item_id}.md "
+      f"(written by slicer changelog add {item_id}) instead"
+    )
+
+  @staticmethod
+  def dir_line(item_id: str, path: str, entries: str = "landed-changed") -> str:
+    return (
+      f"{item_id} / Files: {path} is not the changelog entries directory; entries live in "
+      f"{entries}/, so name {entries}/{item_id}.md"
+    )
+
+  @staticmethod
+  def double_line(item_id: str, heading: str) -> str:
+    return (
+      f"{item_id} / {heading}: the slicer changelog add {item_id} text is double-quoted, "
+      "which the shell expands; single-quote it with no apostrophe inside"
+    )
+
+  @staticmethod
+  def apostrophe_line(item_id: str, heading: str) -> str:
+    return (
+      f"{item_id} / {heading}: the slicer changelog add {item_id} text holds an apostrophe, "
+      "which ends the single-quoted string early; reword it without one"
+    )
+
+  @staticmethod
+  def every_shape(item_id: str) -> dict[str, str]:
+    """Each kind once, written out of kind order inside a section."""
+    return {
+      "Why": f"Run slicer changelog add {item_id} --text 'it's here' after.",
+      "Files": f"- `changelog/{item_id}.md`: the entry.\n- `CHANGELOG.md`: one bullet.",
+      "Implement": "\n".join([
+        f"1. `slicer changelog add {item_id} --text 'show's it'`",
+        f"2. `slicer changelog add {item_id} --text \"it works\"`",
+        "3. CHANGELOG.md: one bullet under Unreleased.",
+      ]),
+    }
+
+  def every_line(self, item_id: str) -> list[str]:
+    return [
+      self.apostrophe_line(item_id, "Why"),
+      self.lead_line(item_id, "Files"),
+      self.dir_line(item_id, f"changelog/{item_id}.md"),
+      self.lead_line(item_id, "Implement"),
+      self.double_line(item_id, "Implement"),
+      self.apostrophe_line(item_id, "Implement"),
+    ]
+
+  def _fresh(self, count: int = 1, changelog: str = "CHANGELOG.md") -> support.TempRepo:
+    repo = support.TempRepo()
+    repo.run("init")
+    repo.run("config", "files_section", "Files")
+    repo.write(changelog, "# Changelog\n\n## [Unreleased]\n")
+    code, _, err = repo.run("config", "changelog_path", changelog)
+    self.assertEqual(code, 0, err)
+    for n in range(1, count + 1):
+      repo.run("add", f"thing {n}")
+    return repo
+
+  def _draft(self, repo: support.TempRepo, **sections: str) -> str:
+    sections.setdefault("Implement", "Do the thing.")
+    sections["Check"] = "- `true` passes."
+    body = "".join(f"### {name.replace('_', ' ')}\n{text}\n\n" for name, text in sections.items())
+    return str(repo.write(".drafts/draft.md", f"## a thing\n\n{body}"))
+
+  def _promote(self, repo: support.TempRepo, item_id: str, **sections: str) -> None:
+    draft = self._draft(repo, **sections)
+    code, _, err = repo.run("promote", item_id, "--file", draft, "--render")
+    self.assertEqual(code, 0, err)
+
+  def _warnings(self, repo: support.TempRepo) -> list[str]:
+    code, out, err = repo.run("check", "--json")
+    self.assertEqual(code, 0, out + err)
+    return json.loads(out)["warnings"]
+
+  def test_ChangelogSpec_FilesLeadsWithChangelogPath_Warns(self) -> None:
+    with self._fresh() as repo:
+      self._promote(repo, "S01", Files="- `src/x.py`: the code.\n- `CHANGELOG.md`: one bullet.")
+      line = self.lead_line("S01", "Files")
+      self.assertEqual(self._warnings(repo), [line])
+      code, out, _ = repo.run("check")
+      self.assertEqual(code, 0, out)
+      self.assertIn(f"warn: {line}\n", out)
+
+  def test_ChangelogSpec_ImplementStepLeadsWithChangelogPath_Warns(self) -> None:
+    with self._fresh(3) as repo:
+      self._promote(repo, "S01", Implement="1. Write the code.\n2. CHANGELOG.md: one bullet.")
+      self._promote(repo, "S02", Implement="3) **CHANGELOG.md**: one bullet under Unreleased.")
+      self._promote(repo, "S03", Implement="* **`./CHANGELOG.md`** — one bullet.")
+      self.assertEqual(self._warnings(repo), [
+        self.lead_line(item_id, "Implement") for item_id in ("S01", "S02", "S03")
+      ])
+
+  def test_ChangelogSpec_ChangelogPathMidLine_NoWarning(self) -> None:
+    with self._fresh() as repo:
+      self._promote(
+        repo, "S01",
+        Why="\n".join([
+          'The spec said "CHANGELOG.md: one bullet" where an entry file belongs.',
+          "```text",
+          "CHANGELOG.md: a fenced quote of it",
+          "```",
+        ]),
+        Files="\n".join([
+          "- `landed-changed/S01.md` — the entry; `CHANGELOG.md` itself is not edited.",
+          "- `CHANGELOG.md.orig`: a backup, another file.",
+          "- CHANGELOG.mdx: another file.",
+        ]),
+        Implement="1. CHANGELOG.md: one bullet.",
+      )
+      self.assertEqual(self._warnings(repo), [self.lead_line("S01", "Implement")])
+
+  def test_ChangelogSpec_ConfiguredPath_FollowsConfig(self) -> None:
+    with self._fresh(2, changelog="docs/HISTORY.md") as repo:
+      self._promote(repo, "S01", Files="- `docs/HISTORY.md`: one bullet.")
+      self._promote(repo, "S02", Files="- `CHANGELOG.md`: one bullet.")
+      line = self.lead_line("S01", "Files", path="docs/HISTORY.md")
+      self.assertEqual(self._warnings(repo), [line])
+      code, _, err = repo.run("config", "changelog_path", "docs\\HISTORY.md")
+      self.assertEqual(code, 0, err)
+      self.assertEqual(self._warnings(repo), [line])
+
+  def test_ChangelogSpec_FilesNamesOtherChangelogDir_Warns(self) -> None:
+    with self._fresh() as repo:
+      self._promote(repo, "S01", Files="\n".join([
+        "- `changelog/`: the entries folder.",
+        "- `docs/Changelog/S01.md`: the entry.",
+        "- `changelog/`: named twice.",
+        "- `docs/changelog.md`: a file, not a directory.",
+      ]))
+      self.assertEqual(self._warnings(repo), [
+        self.dir_line("S01", "changelog/"),
+        self.dir_line("S01", "docs/Changelog/S01.md"),
+      ])
+
+  def test_ChangelogSpec_FilesUnderEntriesDir_NoWarning(self) -> None:
+    entries = "notes/changelog-entries"
+    with self._fresh() as repo:
+      code, _, err = repo.run("config", "changelog_entries_dir", f"{entries}/")
+      self.assertEqual(code, 0, err)
+      self._promote(repo, "S01", Files="\n".join([
+        f"- `{entries}/S01.md`: the entry.",
+        f"- `{entries}/`: the folder.",
+        f"- `{entries}-old/S01.md`: not the folder.",
+      ]))
+      self.assertEqual(self._warnings(repo), [
+        self.dir_line("S01", f"{entries}-old/S01.md", entries=entries),
+      ])
+
+  def test_ChangelogSpec_ExistingChangelogDir_NoWarning(self) -> None:
+    with self._fresh() as repo:
+      repo.write("docs/changelog/README.md", "kept by hand\n")
+      self._promote(repo, "S01", Files="\n".join([
+        "- `docs/changelog/README.md`: the notes.",
+        "- `docs/changelog/`: the folder.",
+        "- `changelog/S01.md`: the entry.",
+      ]))
+      self.assertEqual(self._warnings(repo), [self.dir_line("S01", "changelog/S01.md")])
+
+  def test_ChangelogSpec_DoubleQuotedText_Warns(self) -> None:
+    with self._fresh() as repo:
+      self._promote(
+        repo, "S01",
+        Why='Run slicer changelog add s01 --text="it works" on its own.',
+        Implement='7. `slicer changelog add S01 --category Added --text "it works"`',
+      )
+      self.assertEqual(self._warnings(repo), [
+        self.double_line("S01", "Why"), self.double_line("S01", "Implement"),
+      ])
+
+  def test_ChangelogSpec_ApostropheInSingleQuotes_Warns(self) -> None:
+    with self._fresh() as repo:
+      self._promote(
+        repo, "S01",
+        Why="Run:\n\n```sh\nslicer changelog add S01 --text 'it's done'\n```",
+        Implement="1. `slicer changelog add S01 --text 'check show's the count'`",
+      )
+      self.assertEqual(self._warnings(repo), [
+        self.apostrophe_line("S01", "Why"), self.apostrophe_line("S01", "Implement"),
+      ])
+
+  def test_ChangelogSpec_SingleQuotedPlainText_NoWarning(self) -> None:
+    with self._fresh() as repo:
+      self._promote(
+        repo, "S01",
+        Why='Control: slicer changelog add S01 --text "x".',
+        Implement="\n".join([
+          "1. Run `slicer changelog add S01 --text 'plain words'` once.",
+          "2. Or slicer changelog add S01 --text 'plain words'.",
+          "3. Or (slicer changelog add S01 --text 'plain words'), then commit.",
+          "4. Or slicer changelog add S01 --text 'plain words'",
+          "5. Or slicer changelog add S01 --stdin",
+          "6. Or slicer changelog add S01 --text plain",
+        ]),
+      )
+      self.assertEqual(self._warnings(repo), [self.double_line("S01", "Why")])
+
+  def test_ChangelogSpec_OtherItemId_NotJudged(self) -> None:
+    with self._fresh() as repo:
+      self._promote(
+        repo, "S01",
+        Failing_tests="\n".join([
+          '- `test_Add_Text_Writes` runs changelog add s02 --text "a b" and reads it back.',
+          '- `test_Add_Prefix` runs changelog add S011 --text "a b".',
+        ]),
+        Implement='1. `slicer changelog add S01 --text "it works"`',
+      )
+      self.assertEqual(self._warnings(repo), [self.double_line("S01", "Implement")])
+
+  def test_ChangelogSpec_ChangelogOff_NoWarnings(self) -> None:
+    with self._fresh() as repo:
+      self._promote(repo, "S01", **self.every_shape("S01"))
+      self.assertEqual(self._warnings(repo), self.every_line("S01"))
+      code, _, err = repo.run("config", "changelog_path", "")
+      self.assertEqual(code, 0, err)
+      self.assertEqual(self._warnings(repo), [])
+
+  def test_ChangelogSpec_DoneOrRetired_NoWarnings(self) -> None:
+    with self._fresh(3) as repo:
+      for item_id in ("S01", "S02", "S03"):
+        self._promote(repo, item_id, **self.every_shape(item_id))
+      for item_id, status in (("S01", "done"), ("S02", "retired")):
+        code, _, err = repo.run("set", item_id, "--status", status, "--render")
+        self.assertEqual(code, 0, err)
+      self.assertEqual(self._warnings(repo), self.every_line("S03"))
+
+  def test_Promote_ChangelogPathInFiles_PrintsWarningJsonUnchanged(self) -> None:
+    with self._fresh(2) as repo:
+      draft = self._draft(repo, Files="- `CHANGELOG.md`: one bullet.")
+      code, out, err = repo.run("promote", "S01", "--file", draft)
+      self.assertEqual(code, 0, err)
+      self.assertEqual(
+        out.rstrip("\n").split("\n")[-1], f"warn: {self.lead_line('S01', 'Files')}",
+      )
+      code, out, err = repo.run("promote", "S02", "--file", draft, "--json")
+      self.assertEqual(code, 0, err)
+      self.assertNotIn("warn:", out)
+      self.assertEqual(json.loads(out), repo.state().slices["S02"].to_dict())
+
+
 class UnspecifiedWarningTests(unittest.TestCase):
   """An open or started slice with an empty required section gets one `check` warning (s473)."""
 

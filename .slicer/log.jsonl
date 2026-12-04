@@ -3324,3 +3324,8 @@
 {"when": "2026-12-04T23:04:56Z", "item": "s524", "action": "note", "from": "", "to": "", "note": "check and promote (text) now warn when a live slice's Check ", "by": "Jon Robbins"}
 {"when": "2026-12-04T23:04:57Z", "item": "s524", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
 {"when": "2026-12-04T23:04:57Z", "item": "s524", "action": "status", "from": "review", "to": "done", "note": "Landed s524", "by": "Jon Robbins"}
+{"when": "2026-12-04T23:06:37Z", "item": "s514", "action": "status", "from": "open", "to": "started", "note": "", "by": "Jon Robbins"}
+{"when": "2026-12-04T23:13:29Z", "item": "s514", "action": "edit", "from": "", "to": "", "note": "Files"}
+{"when": "2026-12-04T23:13:29Z", "item": "s514", "action": "edit", "from": "", "to": "", "note": "Failing tests"}
+{"when": "2026-12-04T23:19:59Z", "item": "s514", "action": "note", "from": "", "to": "", "note": "check and promote now warn, while changelog_path is set, whe", "by": "Jon Robbins"}
+{"when": "2026-12-04T23:20:00Z", "item": "s514", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}

@@ -21134,7 +21134,7 @@
       "id": "s514",
       "title": "warn when a spec's Implement step says \"CHANGELOG.md: one bullet\" or its Files list CHANGELOG.md, since AGENTS.md maps that to slicer changelog add",
       "short_title": "warn when a spec's Implement step says \"CHANGELOG.md: one bullet\" or its Files list CHANGELOG.md, since AGENTS.md maps that to slicer changelog add",
-      "status": "open",
+      "status": "review",
       "has_slice": true,
       "depends_on": [],
       "note_records": [
@@ -21144,6 +21144,20 @@
           "text": "**2026-12-04** — Merged in s527 and s519 (owner decision): also check a slice's Files or paths naming a changelog directory against changelog_entries_dir (s500 named changelog/ where entries live in landed-changed/), and flag a 'slicer changelog add' line in a spec whose text is double-quoted or holds an apostrophe, which the relay rule forbids (s464).",
           "created_at": "2026-12-04T16:09:55Z",
           "attempt": 0,
+          "by": "Jon Robbins",
+          "verified_by": "",
+          "verified_at": "",
+          "stale_after": "",
+          "retracted_by": "",
+          "retracted_at": "",
+          "retracted_reason": ""
+        },
+        {
+          "id": "c4a769e1-a634-4237-9bf4-42626cf2a636",
+          "kind": "",
+          "text": "**2026-12-04** — check and promote now warn, while changelog_path is set, when a live spec leads a line with the changelog file, names a missing changelog-named directory other than changelog_entries_dir in Files, or gives its own changelog add text double-quoted or with an apostrophe inside single quotes; 14 new tests, full suite green.",
+          "created_at": "2026-12-04T23:19:59Z",
+          "attempt": 1,
           "by": "Jon Robbins",
           "verified_by": "",
           "verified_at": "",
@@ -21170,7 +21184,7 @@
         "importance": 2,
         "urgency": 2,
         "effort": null,
-        "attempts": 0
+        "attempts": 1
       }
     },
     {
