@@ -149,8 +149,13 @@ def offline(state: State) -> VerifyReport:
         Finding("error", item.id, "has a slice file on disk but is not marked as having a slice")
       )
     if path is not None and path != state.slice_path(item.id):
+      old, new = (p.relative_to(state.root).as_posix() for p in (path, state.slice_path(item.id)))
       report.findings.append(
-        Finding("error", item.id, f"slice file is in the wrong folder for status {item.status!r}")
+        Finding(
+          "error", item.id,
+          f"slice file is in the wrong folder for status {item.status!r}: {old} belongs at {new}; "
+          f"move it with git mv {old} {new} (or move the file by hand outside git)",
+        )
       )
     sl = state.slices.get(item.id)
     if sl is not None and cfg.boundary and not sl.boundary:

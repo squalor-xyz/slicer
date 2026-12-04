@@ -3308,3 +3308,8 @@
 {"when": "2026-12-04T22:26:21Z", "item": "s541", "action": "add", "from": "", "to": "open", "note": "affected.py could fall back to the newest clean map at an ancestor that names every changed file instead of refusing on one unnamed __init__.py"}
 {"when": "2026-12-04T22:26:21Z", "item": "s541", "action": "promote", "from": "", "to": "", "note": ""}
 {"when": "2026-12-04T22:32:45Z", "item": "s476", "action": "status", "from": "review", "to": "done", "note": "Landed s476", "by": "Jon Robbins"}
+{"when": "2026-12-04T22:33:48Z", "item": "s507", "action": "status", "from": "open", "to": "started", "note": "", "by": "Jon Robbins"}
+{"when": "2026-12-04T22:35:10Z", "item": "s507", "action": "edit", "from": "", "to": "", "note": "Files"}
+{"when": "2026-12-04T22:40:45Z", "item": "s507", "action": "note", "from": "", "to": "", "note": "Human checks at approval (s507):", "by": "Jon Robbins"}
+{"when": "2026-12-04T22:40:45Z", "item": "s507", "action": "note", "from": "", "to": "", "note": "retire in a git checkout now writes one stderr line naming t", "by": "Jon Robbins"}
+{"when": "2026-12-04T22:40:46Z", "item": "s507", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}

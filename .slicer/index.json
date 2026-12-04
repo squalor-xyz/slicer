@@ -20880,7 +20880,7 @@
       "id": "s507",
       "title": "retire of an already-retired slice should record the folder move in git so the retired path is tracked",
       "short_title": "retire of an already-retired slice should record the folder move in git so the retired path is tracked",
-      "status": "open",
+      "status": "review",
       "has_slice": true,
       "depends_on": [],
       "note_records": [
@@ -20890,6 +20890,34 @@
           "text": "**2026-12-04** — Merged in s508 (owner decision): after merging main, check said S828's slice file was in the wrong folder for status retired; a merge that brings in a retired slice should leave the file in retired/.",
           "created_at": "2026-12-04T16:09:55Z",
           "attempt": 0,
+          "by": "Jon Robbins",
+          "verified_by": "",
+          "verified_at": "",
+          "stale_after": "",
+          "retracted_by": "",
+          "retracted_at": "",
+          "retracted_reason": ""
+        },
+        {
+          "id": "21c5d266-3d80-433f-a859-4932bc4c6ebd",
+          "kind": "",
+          "text": "**2026-12-04** — Human checks at approval (s507):\n- later: In a throwaway git project, retire a promoted item: stderr names the move and the git add command, and running it makes git status show one rename.",
+          "created_at": "2026-12-04T22:40:45Z",
+          "attempt": 1,
+          "by": "Jon Robbins",
+          "verified_by": "",
+          "verified_at": "",
+          "stale_after": "",
+          "retracted_by": "",
+          "retracted_at": "",
+          "retracted_reason": ""
+        },
+        {
+          "id": "a07f59d5-6914-43ca-a277-2e02a8322c50",
+          "kind": "",
+          "text": "**2026-12-04** — retire in a git checkout now writes one stderr line naming the slice file move and `git add -A .slicer/slices`, including a repeated retire that puts back a misplaced file, and the verify wrong-folder finding names both paths and the `git mv OLD NEW` that fixes it; full suite green (3633 passed, 1 skipped).",
+          "created_at": "2026-12-04T22:40:45Z",
+          "attempt": 1,
           "by": "Jon Robbins",
           "verified_by": "",
           "verified_at": "",
@@ -20916,7 +20944,7 @@
         "importance": 2,
         "urgency": 2,
         "effort": null,
-        "attempts": 0
+        "attempts": 1
       }
     },
     {

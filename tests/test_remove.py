@@ -51,6 +51,71 @@ class RetireTests(unittest.TestCase):
       self.assertIn(".slicer/slices/S02.json", status)
       self.assertIn(".slicer/slices/retired/", status)
 
+  def test_Retire_InAGitRepo_StderrNamesTheMoveAndTheStagingCommand(self) -> None:
+    with self.repo(git=True) as repo:
+      repo.commit("import")
+      code, _, err = repo.run("remove", "S02", "--reason", "obsolete")
+      self.assertEqual(code, 0, err)
+      lines = err.splitlines()
+      self.assertEqual(len(lines), 1, err)
+      self.assertIn(".slicer/slices/S02.json", lines[0])
+      self.assertIn(".slicer/slices/retired/S02.json", lines[0])
+      self.assertIn("git add -A .slicer/slices", lines[0])
+
+  def test_Retire_RetiredItemFileInWrongFolder_MovesItAndNamesTheStagingCommand(self) -> None:
+    with self.repo(git=True) as repo:
+      repo.commit("import")
+      self.assertEqual(repo.run("remove", "S02", "--reason", "obsolete")[0], 0)
+      # The state a merge of an index-only commit leaves: retired, file still open.
+      (repo.root / ".slicer/slices/retired/S02.json").replace(repo.root / ".slicer/slices/S02.json")
+      repo.commit("retire S02, index only")
+      self.assertEqual(repo.run("verify")[0], 1)
+      code, _, err = repo.run("retire", "S02", "--reason", "again")
+      self.assertEqual(code, 0, err)
+      self.assertTrue((repo.root / ".slicer/slices/retired/S02.json").is_file())
+      self.assertFalse((repo.root / ".slicer/slices/S02.json").exists())
+      self.assertIn("git add -A .slicer/slices", err)
+      repo._git("add", "-A", ".slicer/slices")
+      status = repo._git("status", "--short").stdout.splitlines()
+      self.assertTrue(
+        any(line.startswith("R") and "S02.json" in line for line in status), status
+      )
+
+  def test_Retire_OutsideGit_PrintsNoStagingHint(self) -> None:
+    with self.repo() as repo:
+      code, _, err = repo.run("remove", "S02", "--reason", "obsolete")
+      self.assertEqual((code, err), (0, ""))
+      self.assertTrue((repo.root / ".slicer/slices/retired/S02.json").is_file())
+
+  def test_Retire_CommittedWithItsMove_MergeLeavesTheFileInRetired(self) -> None:
+    with self.repo(git=True) as repo:
+      repo.commit("import")
+      main = repo._git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip()
+      repo._git("branch", "feat")
+      self.assertEqual(repo.run("remove", "S02", "--reason", "obsolete")[0], 0)
+      repo.commit("retire S02")
+      self.assertEqual(repo._git("checkout", "-q", "feat").returncode, 0)
+      repo.write("notes.txt", "unrelated change on feat\n")
+      repo.commit("feat work")
+      merged = repo._git("merge", "-q", "--no-edit", main)
+      self.assertEqual(merged.returncode, 0, merged.stderr)
+      self.assertTrue((repo.root / ".slicer/slices/retired/S02.json").is_file())
+      self.assertFalse((repo.root / ".slicer/slices/S02.json").exists())
+      code, out, _ = repo.run("verify")
+      self.assertEqual(code, 0, out)
+
+  def test_Retire_StrictRenderFails_PrintsNoStagingHint(self) -> None:
+    with self.repo(git=True) as repo:
+      repo.commit("import")
+      with patch.object(render, "write", side_effect=render.RenderError("boom")):
+        code, out, err = repo.run(
+          "remove", "S02", "--reason", "superseded", "--render", "--strict", "--json",
+        )
+      self.assertEqual(code, 2)
+      self.assertEqual(json.loads(out)["error"]["code"], "render")
+      self.assertNotIn("git add", err)
+      self.assertTrue((repo.root / ".slicer/slices/S02.json").is_file())
+
   def test_Retire_BlankReason_IsRefused(self) -> None:
     with self.repo() as repo:
       code, _, err = repo.run("remove", "S02", "--reason", "   ")

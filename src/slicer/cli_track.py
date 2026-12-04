@@ -867,7 +867,17 @@ def cmd_remove(args: argparse.Namespace) -> int:
       f"{result.id} deleted \u00b7 id {freed}: {result.reason}",
     )
     return OK
+  before = state.find_slice_file(args.id)
   item = ops.retire(state, args.id, reason=args.reason, force=args.force)
+  after = state.slice_path(args.id)
+  if before is not None and before != after and vcs.is_repo(state.root):
+    # slicer moves the file on disk only; the allowlist keeps the index unwritten.
+    old, new, folder = (p.relative_to(state.root).as_posix() for p in (before, after, state.slices_dir))
+    _write_err(
+      args,
+      f"slicer: moved {old} to {new}; git sees a delete and an untracked file until both are "
+      f"staged, so stage them before committing: git add -A {folder}",
+    )
   _emit(
     args,
     item.to_dict() | {"mode": "retire"},

@@ -27,7 +27,7 @@
 - No canonical database or home-directory state store: `~/.slicer/` is not a canonical
   state directory; canonical state stays in git-tracked JSON inside the checkout.
 
-528 items · — 25 · done 448 · retired 55
+528 items · — 24 · done 448 · retired 55 · review 1
 
 ## v1.24
 
@@ -36,7 +36,7 @@
 | 1 | [s469](slices/s469.md) | slicer check should warn when a Files entry has an anchor that is not :N or :N-M, so the path is not silently dropped |  | - |  |  | done |
 | 2 | [s476](slices/s476.md) | let `slicer add` take a body or spec text so a follow-up filed from a finding keeps the evidence |  | - |  |  | done |
 | 3 | [s487](slices/s487.md) | state in `slicer list --help` that the readiness tier sorts before the release target and wave |  | - |  |  | done |
-| 4 | [s507](slices/s507.md) | retire of an already-retired slice should record the folder move in git so the retired path is tracked |  | - |  |  | — |
+| 4 | [s507](slices/s507.md) | retire of an already-retired slice should record the folder move in git so the retired path is tracked |  | - |  |  | review |
 | 5 | [s514](slices/s514.md) | warn when a spec's Implement step says "CHANGELOG.md: one bullet" or its Files list CHANGELOG.md, since AGENTS.md maps that to slicer changelog add |  | - |  |  | — |
 | 6 | [s520](slices/s520.md) | have promote print render output before the advisory warn lines so the warnings end the text output |  | - |  | discovered from s479 | — |
 | 7 | [s521](slices/s521.md) | Let affected.py --run print only the unittest summary unless asked for the selected test list |  | - |  | discovered from s493 | done |
