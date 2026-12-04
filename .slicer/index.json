@@ -2,7 +2,7 @@
   "version": 11,
   "id_prefix": "s",
   "id_width": 2,
-  "next_id": 542,
+  "next_id": 543,
   "preamble": "",
   "passes": [
     {
@@ -22111,6 +22111,34 @@
         "parent": "",
         "cites": [],
         "key": "tool-feedback-slicer-af489467",
+        "pass": "",
+        "group": "",
+        "reason": "",
+        "importance": 2,
+        "urgency": 2,
+        "effort": null,
+        "attempts": 0
+      }
+    },
+    {
+      "id": "s542",
+      "title": "allow read-only slicer config KEY and slicer show ID --json --lean in the spec-check shell allowlist so a checker can confirm changelog_path and a cited slice's status",
+      "short_title": "allow read-only slicer config KEY and slicer show ID --json --lean in the spec-check shell allowlist so a checker can confirm changelog_path and a cited slice's status",
+      "status": "open",
+      "has_slice": true,
+      "depends_on": [],
+      "note_records": [],
+      "claim": null,
+      "fields": {
+        "size": "",
+        "flags": [],
+        "trees": [],
+        "trees_literal": false,
+        "findings": "",
+        "discovered_from": "s514",
+        "parent": "",
+        "cites": [],
+        "key": "tool-feedback-slicer-7b36787e",
         "pass": "",
         "group": "",
         "reason": "",
