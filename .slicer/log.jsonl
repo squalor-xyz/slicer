@@ -3261,3 +3261,5 @@
 {"when": "2026-12-04T16:51:47Z", "item": "s520", "action": "edit", "from": "", "to": "", "note": "Check"}
 {"when": "2026-12-04T16:51:47Z", "item": "s530", "action": "add", "from": "", "to": "open", "note": "check's -k test-name warning mishandles a pattern with an inner wildcard"}
 {"when": "2026-12-04T16:52:04Z", "item": "s514", "action": "edit", "from": "", "to": "", "note": "Files"}
+{"when": "2026-12-04T17:04:35Z", "item": "s531", "action": "add", "from": "", "to": "open", "note": "keep a column-0 # line inside a fenced block in a section body instead of reading it as a heading"}
+{"when": "2026-12-04T17:04:36Z", "item": "s531", "action": "promote", "from": "", "to": "", "note": ""}

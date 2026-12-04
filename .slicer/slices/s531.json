@@ -1,0 +1,39 @@
+{
+  "id": "s531",
+  "title": "keep a column-0 # line inside a fenced block in a section body instead of reading it as a heading",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261204-165751-e295a2fb, project slicer, item s528:\n\nkeep a column-0 # line inside a fenced block in a section body instead of reading it as a heading\n\nEvidence: promote of Check \"```sh\\n  ready_reason\\n# ready_reason: a note\\n\\n```\" stored body 'Run:\\n\\n```sh\\n  ready_reason\\n\\n```'"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

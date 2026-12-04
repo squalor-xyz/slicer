@@ -2,7 +2,7 @@
   "version": 11,
   "id_prefix": "s",
   "id_width": 2,
-  "next_id": 531,
+  "next_id": 532,
   "preamble": "",
   "passes": [
     {
@@ -21643,6 +21643,34 @@
         "parent": "",
         "cites": [],
         "key": "",
+        "pass": "",
+        "group": "",
+        "reason": "",
+        "importance": 2,
+        "urgency": 2,
+        "effort": null,
+        "attempts": 0
+      }
+    },
+    {
+      "id": "s531",
+      "title": "keep a column-0 # line inside a fenced block in a section body instead of reading it as a heading",
+      "short_title": "keep a column-0 # line inside a fenced block in a section body instead of reading it as a heading",
+      "status": "open",
+      "has_slice": true,
+      "depends_on": [],
+      "note_records": [],
+      "claim": null,
+      "fields": {
+        "size": "",
+        "flags": [],
+        "trees": [],
+        "trees_literal": false,
+        "findings": "",
+        "discovered_from": "s528",
+        "parent": "",
+        "cites": [],
+        "key": "tool-feedback-slicer-5ae3b80c",
         "pass": "",
         "group": "",
         "reason": "",
