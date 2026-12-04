@@ -20144,7 +20144,7 @@
       "id": "s487",
       "title": "state in `slicer list --help` that the readiness tier sorts before the release target and wave",
       "short_title": "state in `slicer list --help` that the readiness tier sorts before the release target and wave",
-      "status": "review",
+      "status": "done",
       "has_slice": true,
       "depends_on": [],
       "note_records": [

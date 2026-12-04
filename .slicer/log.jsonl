@@ -3284,3 +3284,4 @@
 {"when": "2026-12-04T17:49:25Z", "item": "s535", "action": "promote", "from": "", "to": "", "note": ""}
 {"when": "2026-12-04T17:52:10Z", "item": "s536", "action": "add", "from": "", "to": "open", "note": "give relay-roles rule-edit a --file option, as slicer edit has, so a rule text with an apostrophe can be passed without double quotes"}
 {"when": "2026-12-04T17:52:10Z", "item": "s536", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-04T18:09:39Z", "item": "s487", "action": "status", "from": "review", "to": "done", "note": "Landed s487", "by": "Jon Robbins"}
