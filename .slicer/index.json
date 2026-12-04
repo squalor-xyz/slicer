@@ -20418,7 +20418,7 @@
       "id": "s497",
       "title": "show why `ready` is false, or say it is the slice's own readiness flag.",
       "short_title": "show why `ready` is false, or say it is the slice's own readiness flag.",
-      "status": "review",
+      "status": "done",
       "has_slice": true,
       "depends_on": [],
       "note_records": [

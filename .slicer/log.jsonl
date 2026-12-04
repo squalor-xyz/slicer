@@ -3202,3 +3202,4 @@
 {"when": "2026-12-04T12:42:49Z", "item": "s497", "action": "edit", "from": "", "to": "", "note": "Failing tests"}
 {"when": "2026-12-04T12:54:10Z", "item": "s497", "action": "note", "from": "", "to": "", "note": "`show`, `list`, plain `next`, `next --ready` (single and bat", "by": "Jon Robbins"}
 {"when": "2026-12-04T12:54:10Z", "item": "s497", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
+{"when": "2026-12-04T12:54:10Z", "item": "s497", "action": "status", "from": "review", "to": "done", "note": "Landed s497", "by": "Jon Robbins"}
