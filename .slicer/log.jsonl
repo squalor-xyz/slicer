@@ -3274,3 +3274,4 @@
 {"when": "2026-12-04T17:22:58Z", "item": "s469", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
 {"when": "2026-12-04T17:18:40Z", "item": "s533", "action": "add", "from": "", "to": "open", "note": "affected.py could skip a borrowed map when the file it lacks is unchanged by this worktree's own diff, rather than exiting 2"}
 {"when": "2026-12-04T17:18:40Z", "item": "s533", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-04T17:25:38Z", "item": "s469", "action": "status", "from": "review", "to": "done", "note": "Landed s469", "by": "Jon Robbins"}

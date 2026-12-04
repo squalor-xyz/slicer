@@ -19522,7 +19522,7 @@
       "id": "s469",
       "title": "slicer check should warn when a Files entry has an anchor that is not :N or :N-M, so the path is not silently dropped",
       "short_title": "slicer check should warn when a Files entry has an anchor that is not :N or :N-M, so the path is not silently dropped",
-      "status": "review",
+      "status": "done",
       "has_slice": true,
       "depends_on": [],
       "note_records": [
