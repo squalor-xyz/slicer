@@ -3272,3 +3272,5 @@
 {"when": "2026-12-04T17:14:25Z", "item": "s469", "action": "status", "from": "open", "to": "started", "note": "", "by": "Jon Robbins"}
 {"when": "2026-12-04T17:22:57Z", "item": "s469", "action": "note", "from": "", "to": "", "note": "slicer check now warns (exit 0, JSON shape unchanged) for ea", "by": "Jon Robbins"}
 {"when": "2026-12-04T17:22:58Z", "item": "s469", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
+{"when": "2026-12-04T17:18:40Z", "item": "s533", "action": "add", "from": "", "to": "open", "note": "affected.py could skip a borrowed map when the file it lacks is unchanged by this worktree's own diff, rather than exiting 2"}
+{"when": "2026-12-04T17:18:40Z", "item": "s533", "action": "promote", "from": "", "to": "", "note": ""}
