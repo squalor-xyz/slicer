@@ -1691,9 +1691,13 @@ run `slicer render` separately, and finish with `slicer check`.
 FEEDBACK = """\
 ## Local feedback
 
-When slicer itself gets in your way, record it without filing a roadmap item:
-`slicer feedback --kind friction --text "What happened"` (`bug` and `feature` are
-the other kinds). The log is local and gitignored. Preview what would go upstream
+When a tool gets in your way, record it with slicer, without filing a roadmap item:
+`slicer feedback --kind friction --proposal "One line: what to change"
+--evidence "What you saw, such as a command and its output"`. Kinds: `friction`,
+`feature`, `deterministic-check` (a step done by hand that a tool should do).
+Name another tool with `--tool`, and yourself with `--by`. The same tool, kind
+and proposal is stored once. Where ork is installed, `ork ai feedback` prints the
+full shared format. The log is local and gitignored. Preview what would go upstream
 with `slicer feedback-report --dry-run`. Run it with `--yes` only when the owner
 asks: that files GitHub issues through `gh`, which is a publish. A missing or
 unauthenticated `gh` is code `external`. Open issues come back as roadmap rows

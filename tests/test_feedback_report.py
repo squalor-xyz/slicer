@@ -111,6 +111,20 @@ class ReportSelectionTests(ReportBase):
     self.assertEqual(code, 0, err)
     self.assertEqual([c[6] for c in gh.calls], ["[bug] b", "[friction] f"])
 
+  def test_Kind_DeterministicCheckOnlyWhenAsked(self) -> None:
+    repo = self.repo()
+    self.add(repo, "bug", "b")
+    with patch("slicer.feedback._now", return_value=STAMP):
+      code, _, err = repo.run("feedback", "--kind", "deterministic-check", "--proposal", "Script the diff",
+        "--evidence", "diffed by hand")
+    self.assertEqual(code, 0, err)
+    for argv, titles in (((), ["[bug] b"]), (("--kind", "deterministic-check"),
+                                            ["[deterministic-check] Script the diff"])):
+      with self.subTest(argv=argv):
+        code, out, err = self.report(repo, FakeGh(), "--repo", REPO, "--dry-run", "--json", *argv)
+        self.assertEqual(code, 0, err)
+        self.assertEqual([i["title"] for i in json.loads(out)["issues"]], titles)
+
   def test_Item_KeepsOnlyEntriesWithThatExactString(self) -> None:
     repo = self.repo()
     self.add(repo, "bug", "tagged", "--item", "s7")

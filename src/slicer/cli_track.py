@@ -400,32 +400,76 @@ def cmd_note(args: argparse.Namespace) -> int:
   return OK
 
 
+def _shared_evidence(args: argparse.Namespace) -> str:
+  """Check a shared entry's flags and return its evidence. Every refusal is `usage`."""
+  if args.text is not None:
+    raise StateError("--text cannot be combined with --proposal; give the evidence with --evidence, "
+      "--file, or --stdin", code="usage")
+  proposal = args.proposal
+  if not proposal.strip():
+    raise StateError("--proposal is empty", code="usage")
+  for flag, value in (("--proposal", proposal), ("--tool", args.tool), ("--by", args.by),
+                      ("--project", args.project), ("--run", args.run)):
+    if value is not None and ("\n" in value or "\r" in value or "|" in value):
+      raise StateError(f"{flag} must be one line with no '|'", code="usage")
+  if sum((args.evidence is not None, args.file is not None, args.stdin)) != 1:
+    raise StateError("give the evidence with exactly one of --evidence, --file, or --stdin", code="usage")
+  if args.evidence is not None:
+    evidence = args.evidence
+  elif args.file is not None:
+    evidence = cli_common._read_user_file(args.file)
+  else:
+    evidence = sys.stdin.read()
+  if not evidence.strip():
+    raise StateError("the evidence is empty", code="usage")
+  return evidence
+
+
 def cmd_feedback(args: argparse.Namespace) -> int:
   """Append to, print, or export the local feedback log. Not a roadmap write: it
   takes the project lock itself and never touches the index, history, or render."""
+  shared_flags = (args.tool, args.evidence, args.by, args.project, args.run)
   if args.out is not None:
     if args.kind is not None or args.item is not None or args.text is not None \
-        or args.file is not None or args.stdin:
-      raise StateError("--out cannot be combined with --kind, --text, --file, --stdin, or --item",
-        code="usage")
+        or args.file is not None or args.stdin or args.proposal is not None \
+        or any(value is not None for value in shared_flags):
+      raise StateError("--out cannot be combined with --kind, --text, --file, --stdin, --item, "
+        "--proposal, --evidence, --tool, --by, --project, or --run", code="usage")
   elif args.force:
     raise StateError("--force is valid only with --out", code="usage")
+  if args.proposal is None and any(value is not None for value in shared_flags):
+    raise StateError("--tool, --evidence, --by, --project and --run need --proposal", code="usage")
   appending = args.kind is not None
   if not appending and args.out is None and (
-      args.item is not None or args.text is not None or args.file is not None or args.stdin):
-    raise StateError("--text, --file, --stdin, and --item need --kind", code="usage")
+      args.item is not None or args.text is not None or args.file is not None or args.stdin
+      or args.proposal is not None):
+    raise StateError("--text, --file, --stdin, --item, and --proposal need --kind", code="usage")
   body = None
   if appending:
-    if sum((args.text is not None, args.file is not None, args.stdin)) != 1:
-      raise StateError("give the feedback body with exactly one of --text, --file, or --stdin",
-        code="usage")
-    body = _body_from(args, "")
+    feedback.require_kind(args.kind)
+    if args.proposal is not None:
+      body = _shared_evidence(args)
+    else:
+      if sum((args.text is not None, args.file is not None, args.stdin)) != 1:
+        raise StateError("give the feedback body with exactly one of --text, --file, or --stdin",
+          code="usage")
+      body = _body_from(args, "")
   root = store.discover(Path(args.root) if args.root else None)
   shown = f"{store.DIR_NAME}/{feedback.LOG_NAME}"
+  shared: dict[str, object] = {}
+  if appending and args.proposal is not None:
+    shared = {
+      "proposal": args.proposal, "evidence": body, "tool": (args.tool or "").strip() or feedback.DEFAULT_TOOL,
+      "by": vcs.identity(root, Config.load(root / store.DIR_NAME / CONFIG_NAME).claim_owner, args.by),
+      "project": (args.project or "").strip() or root.name, "run": (args.run or "").strip() or None,
+    }
   with store.project_lock(root):
     if appending:
-      entry = feedback.append(root, args.kind, body, args.item or None)
-      _emit(args, {"path": shown, "entry": entry}, f"added feedback to {shown}")
+      entry, existing = feedback.append(
+        root, args.kind, None if shared else body, args.item or None, **shared)
+      text = (f"feedback {entry['key']} is already in {shown} (at {entry['at']}); nothing added"
+        if existing else f"added feedback to {shown}")
+      _emit(args, {"path": shown, "entry": entry, "existing": existing}, text)
     elif args.out is not None:
       dest = Path(args.out)
       feedback.export(root, dest, force=args.force)

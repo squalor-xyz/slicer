@@ -7,6 +7,12 @@ into roadmap state, and never rendered. Callers hold the project lock.
 `feedback-report` files entries as GitHub issues and remembers which ones in a
 gitignored sidecar, `.slicer/feedback-reported.json`, so the log bytes are never
 rewritten. An entry is known by the sha256 of its header and body.
+
+Each entry also has the key of the tool feedback entry that ork, slicer and adj share
+(`ork ai feedback`), so slicer and ork give one entry the same key and an append the
+log already holds is not written twice. An entry written with the shared fields
+stores them in its header; an older entry's key is computed from its kind and first
+line, the way ork reads this log.
 """
 
 from __future__ import annotations
@@ -15,17 +21,50 @@ import hashlib
 import re
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import quote, unquote
 
 from slicer import jsonio, store, vcs
 from slicer.errors import StateError, reject_future_schema
 
 LOG_NAME = "feedback.md"
-KINDS = ("friction", "bug", "feature")
+KINDS = ("friction", "bug", "feature", "deterministic-check")
+# The kinds of the shared entry. `bug` is slicer's older name for `friction`.
+ENTRY_KINDS = ("friction", "feature", "deterministic-check")
+DEFAULT_TOOL = "slicer"
 GITIGNORE_NAME = ".gitignore"
 SIDECAR_NAME = "feedback-reported.json"
 SIDECAR_VERSION = 1
 TITLE_LIMIT = 120
-_HEADER = re.compile(r"^<!-- slicer-feedback at=(\S+) kind=(\S+?)(?: item=(.*))? -->$")
+_HEADER = re.compile(
+  r"^<!-- slicer-feedback at=(\S+) kind=(\S+?)"
+  r"(?: key=(\S+) tool=(\S*) by=(\S*) project=(\S*)(?: run=(\S*))?)?"
+  r"(?: item=(.*))? -->$"
+)
+_SLUG_OTHER = re.compile(r"[^a-z0-9-]")
+
+
+def tool_slug(tool: str) -> str:
+  """The tool's name in a key: lowercased, other characters as `-`, ends trimmed; `tool` if empty."""
+  return _SLUG_OTHER.sub("-", tool.lower()).strip("-") or "tool"
+
+
+def entry_key(tool: str, kind: str, proposal: str) -> str:
+  """`tool-feedback-SLUG-HASH`, as ork's `ToolFeedbackKey` computes it."""
+  slug = tool_slug(tool)
+  kind = "friction" if kind == "bug" else kind
+  norm = " ".join(proposal.split()).lower()
+  digest = hashlib.sha256(f"{slug}\0{kind}\0{norm}".encode("utf-8")).hexdigest()[:8]
+  return f"tool-feedback-{slug}-{digest}"
+
+
+def _first_line(text: str) -> str:
+  """The first non-empty line, stripped: what ork reads as an older entry's proposal."""
+  return next((line.strip() for line in text.splitlines() if line.strip()), "")
+
+
+def require_kind(kind: str) -> None:
+  if kind not in KINDS:
+    raise StateError(f"unknown feedback kind {kind!r}; choose one of {', '.join(KINDS)}", code="usage")
 
 
 def _now() -> str:
@@ -97,24 +136,81 @@ def ensure_gitignore(root: Path, name: str = LOG_NAME) -> None:
       pass
 
 
-def append(root: Path, kind: str, text: str, item: str | None) -> dict[str, str]:
-  if kind not in KINDS:
-    raise StateError(f"unknown feedback kind {kind!r}; choose one of {', '.join(KINDS)}", code="usage")
-  text = text.rstrip("\n")
-  if not text.strip():
-    raise StateError("feedback text is empty", code="usage")
+def _quoted(value: str) -> str:
+  return quote(value, safe="")
+
+
+def append(
+  root: Path, kind: str, text: str | None, item: str | None, *, proposal: str | None = None,
+  evidence: str | None = None, tool: str = DEFAULT_TOOL, by: str = "", project: str = "",
+  run: str | None = None,
+) -> tuple[dict[str, str], bool]:
+  """Append one entry, or return the one the log already holds under its key.
+
+  With `proposal` the entry is a shared one: the body is the proposal, a blank line and
+  `evidence`, and the header carries the shared fields. Without it `text` is the body.
+  The second value says whether the entry was already there; then nothing is written.
+  """
+  require_kind(kind)
+  at = _now()
+  if proposal is None:
+    text = (text or "").rstrip("\n")
+    if not text.strip():
+      raise StateError("feedback text is empty", code="usage")
+    key = entry_key(DEFAULT_TOOL, kind, _first_line(text))
+    entry = {"at": at, "kind": kind, "key": key, "text": text}
+    header = f"<!-- slicer-feedback at={at} kind={kind}"
+  else:
+    proposal = proposal.strip()
+    evidence = (evidence or "").strip("\n")
+    if not proposal or not evidence.strip():
+      raise StateError("a shared feedback entry needs a proposal and evidence", code="usage")
+    key = entry_key(tool, kind, proposal)
+    text = f"{proposal}\n\n{evidence}"
+    entry = {
+      "at": at, "kind": kind, "key": key, "text": text, "tool": tool, "proposal": proposal,
+      "evidence": evidence, "by": by, "project": project,
+    }
+    header = (
+      f"<!-- slicer-feedback at={at} kind={kind} key={key} tool={_quoted(tool)} by={_quoted(by)} "
+      f"project={_quoted(project)}"
+    )
+    if run:
+      header += f" run={_quoted(run)}"
+  for held in read(root):
+    if held["key"] == key:
+      return held, True
   ensure_gitignore(root)
-  entry = {"at": _now(), "kind": kind, "text": text}
-  header = f"<!-- slicer-feedback at={entry['at']} kind={kind}"
   if item:
     entry["item"] = item
     header += f" item={item}"
+  if proposal is not None and run:
+    entry["run"] = run
   path = log_path(root)
   before = path.read_bytes().decode("utf-8") if path.is_file() else ""
   if before:
     # Keep earlier bytes as they are; only separate the new entry from them.
     before += ("" if before.endswith("\n") else "\n") + "\n"
   jsonio.write_text(path, f"{before}{header} -->\n{text}\n")
+  return entry, False
+
+
+def _entry(match: re.Match[str], text: str) -> dict[str, str]:
+  """One parsed entry with its keys in the fixed order the JSON output uses."""
+  at, kind, key, tool, by, project, run, item = match.groups()
+  if key is None:
+    entry = {"at": at, "kind": kind, "key": entry_key(DEFAULT_TOOL, kind, _first_line(text)), "text": text}
+  else:
+    proposal, _, evidence = text.partition("\n")
+    entry = {
+      "at": at, "kind": kind, "key": unquote(key), "text": text, "tool": unquote(tool),
+      "proposal": proposal, "evidence": evidence.lstrip("\n"), "by": unquote(by),
+      "project": unquote(project),
+    }
+  if item:
+    entry["item"] = item
+  if run is not None:
+    entry["run"] = unquote(run)
   return entry
 
 
@@ -123,26 +219,14 @@ def _parse(root: Path) -> list[tuple[str, dict[str, str]]]:
   path = log_path(root)
   if not path.is_file():
     return []
-  entries: list[tuple[str, dict[str, str]]] = []
-  body: list[str] = []
-
-  def close() -> None:
-    if entries:
-      entries[-1][1]["text"] = "\n".join(body).strip("\n")
-
+  heads: list[tuple[str, re.Match[str], list[str]]] = []
   for line in path.read_bytes().decode("utf-8").splitlines():
     match = _HEADER.match(line)
     if match:
-      close()
-      body = []
-      entry = {"at": match.group(1), "kind": match.group(2)}
-      if match.group(3):
-        entry["item"] = match.group(3)
-      entries.append((line, entry))
-    elif entries:
-      body.append(line)
-  close()
-  return entries
+      heads.append((line, match, []))
+    elif heads:
+      heads[-1][2].append(line)
+  return [(line, _entry(match, "\n".join(body).strip("\n"))) for line, match, body in heads]
 
 
 def read(root: Path) -> list[dict[str, str]]:
