@@ -3278,3 +3278,9 @@
 {"when": "2026-12-04T17:46:12Z", "item": "s487", "action": "status", "from": "open", "to": "started", "note": "", "by": "Jon Robbins"}
 {"when": "2026-12-04T18:07:20Z", "item": "s487", "action": "note", "from": "", "to": "", "note": "`slicer list --help` now has a description that names the re", "by": "Jon Robbins"}
 {"when": "2026-12-04T18:07:21Z", "item": "s487", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
+{"when": "2026-12-04T17:42:26Z", "item": "s534", "action": "add", "from": "", "to": "open", "note": "flag a slice whose Failing tests names a test missing from the Files test file at review time"}
+{"when": "2026-12-04T17:42:27Z", "item": "s534", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-04T17:49:25Z", "item": "s535", "action": "add", "from": "", "to": "open", "note": "When a spec tells a test to join argparse help on whitespace, also warn that argparse breaks lines after hyphens, or have tests pin COLUMNS"}
+{"when": "2026-12-04T17:49:25Z", "item": "s535", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-04T17:52:10Z", "item": "s536", "action": "add", "from": "", "to": "open", "note": "give relay-roles rule-edit a --file option, as slicer edit has, so a rule text with an apostrophe can be passed without double quotes"}
+{"when": "2026-12-04T17:52:10Z", "item": "s536", "action": "promote", "from": "", "to": "", "note": ""}
