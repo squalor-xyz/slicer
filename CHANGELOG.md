@@ -7,6 +7,26 @@ and the release step `slicer changelog assemble` writes those entries under `[Un
 
 ## [Unreleased]
 
+## [1.24.0] - 2026-12-04
+
+### Added
+
+- check and promote warn when a backticked span or code line on a live slice Check line starts with a key, flag, file name or placeholder instead of a command, since a relay runs each one as a command (s528).
+- check and promote warn when a live slice Check line states how many tests a python -m unittest -k command runs and the matching tests in the tree, plus new ones named in Failing tests, give a different number (s524).
+- check and promote warn when a live spec leads a line with the changelog file, names a changelog directory other than changelog_entries_dir in Files, or gives its own changelog add text in double quotes or with an apostrophe inside single quotes (s514).
+- slicer add takes --section NAME with --text, --file or --stdin, and then also creates the slice and fills that section, so a follow-up filed from a finding keeps its evidence without a promote and an edit. (s476)
+
+### Changed
+
+- tests/affected.py --run now prints the number of selected tests instead of every id before the run; add --list to print the ids
+- slicer list --help now describes the default order: readiness groups first, then release target, wave, effective score and queue order inside each group. The slicer --help row says readiness group first. (s487)
+
+### Fixed
+
+- promote with --render now prints the rendered file count before its warn lines, so the warnings end the text output
+- retire in a git checkout now prints the git add command that records its slice file move, and the verify finding for a slice file in the wrong folder names the git mv that fixes it
+- slicer check warns when a Files span has an anchor that is not :N or :N-M, such as a comma list of ranges, because that path was silently left out of the item paths. A :~N anchor, which slicer refs accepts, now keeps its path. (s469)
+
 ## [1.23.0] - 2026-12-04
 
 ### Added
