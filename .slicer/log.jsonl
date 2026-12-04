@@ -3203,3 +3203,5 @@
 {"when": "2026-12-04T12:54:10Z", "item": "s497", "action": "note", "from": "", "to": "", "note": "`show`, `list`, plain `next`, `next --ready` (single and bat", "by": "Jon Robbins"}
 {"when": "2026-12-04T12:54:10Z", "item": "s497", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
 {"when": "2026-12-04T12:54:10Z", "item": "s497", "action": "status", "from": "review", "to": "done", "note": "Landed s497", "by": "Jon Robbins"}
+{"when": "2026-12-04T12:54:53Z", "item": "s527", "action": "add", "from": "", "to": "open", "note": "when a slice's Files or paths names a changelog directory, check it against the configured changelog_entries_dir"}
+{"when": "2026-12-04T12:54:53Z", "item": "s527", "action": "promote", "from": "", "to": "", "note": ""}
