@@ -2,7 +2,7 @@
   "version": 11,
   "id_prefix": "s",
   "id_width": 2,
-  "next_id": 532,
+  "next_id": 533,
   "preamble": "",
   "passes": [
     {
@@ -21671,6 +21671,34 @@
         "parent": "",
         "cites": [],
         "key": "tool-feedback-slicer-5ae3b80c",
+        "pass": "",
+        "group": "",
+        "reason": "",
+        "importance": 2,
+        "urgency": 2,
+        "effort": null,
+        "attempts": 0
+      }
+    },
+    {
+      "id": "s532",
+      "title": "flag a slice whose owner note decides a renamed test or a wider scope that its Failing tests or Implement text does not yet carry",
+      "short_title": "flag a slice whose owner note decides a renamed test or a wider scope that its Failing tests or Implement text does not yet carry",
+      "status": "open",
+      "has_slice": true,
+      "depends_on": [],
+      "note_records": [],
+      "claim": null,
+      "fields": {
+        "size": "",
+        "flags": [],
+        "trees": [],
+        "trees_literal": false,
+        "findings": "",
+        "discovered_from": "",
+        "parent": "",
+        "cites": [],
+        "key": "tool-feedback-slicer-90d36283",
         "pass": "",
         "group": "",
         "reason": "",
