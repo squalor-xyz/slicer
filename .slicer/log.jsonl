@@ -3177,3 +3177,7 @@
 {"when": "2026-12-03T19:01:39Z", "item": "s521", "action": "add", "from": "", "to": "open", "note": "Let affected.py --run print only the unittest summary unless asked for the selected test list"}
 {"when": "2026-12-03T19:01:39Z", "item": "s521", "action": "promote", "from": "", "to": "", "note": ""}
 {"when": "2026-12-03T19:59:53Z", "item": "s493", "action": "edit", "from": "", "to": "", "note": "Check"}
+{"when": "2026-12-04T12:19:39Z", "item": "s496", "action": "status", "from": "open", "to": "started", "note": "", "by": "Jon Robbins"}
+{"when": "2026-12-04T12:19:56Z", "item": "s496", "action": "edit", "from": "", "to": "", "note": "Files"}
+{"when": "2026-12-04T12:37:10Z", "item": "s496", "action": "note", "from": "", "to": "", "note": "When `slicer check` fails, its last line now names each fail", "by": "Jon Robbins"}
+{"when": "2026-12-04T12:37:11Z", "item": "s496", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}

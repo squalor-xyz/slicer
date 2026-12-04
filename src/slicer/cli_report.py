@@ -13,6 +13,7 @@ import functools
 import json
 import sys
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from slicer import __version__, ai, model, ops, refs, render, snapshot, store, sync, verify
 from slicer.cli_common import (
@@ -20,6 +21,9 @@ from slicer.cli_common import (
   _log_timestamp, _mutating, _state, _status_tally,
 )
 from slicer.errors import SlicerError, StateError
+
+if TYPE_CHECKING:
+  from slicer.check import CheckReport
 
 
 def cmd_render(args: argparse.Namespace) -> int:
@@ -140,6 +144,35 @@ def cmd_refs(args: argparse.Namespace) -> int:
   return code if code != OK else args._refs_exit
 
 
+def _count(n: int, one: str, many: str) -> str:
+  return f"{n} {one if n == 1 else many}"
+
+
+def _check_failed_line(report: CheckReport) -> str:
+  """The closing line of a failed `check`: each failing check with its count, then only
+  the steps that clear them, so a reader of the last line alone knows what to run."""
+  parts = [
+    _count(n, one, many)
+    for n, one, many in (
+      (len(report.stale_render), "stale render", "stale renders"),
+      (len(report.orphan_render), "orphan render", "orphan renders"),
+      (len(report.stale_sync), "stale sync", "stale syncs"),
+      (len(report.problems), "problem", "problems"),
+    )
+    if n
+  ]
+  commands = []
+  if report.stale_render or report.orphan_render:
+    commands.append("`slicer render`")
+  if report.stale_sync:
+    commands.append("`slicer sync`")
+  steps = ["run " + " and ".join(commands)] if commands else []
+  if report.problems:
+    steps.append("fix each problem line above")
+  steps.append("then re-run")
+  return f"check failed: {', '.join(parts)}; {', '.join(steps)}"
+
+
 def cmd_check(args: argparse.Namespace) -> int:
   state = _state(args)
   report, lines = _check_report(state, show_diff=args.diff)
@@ -148,7 +181,7 @@ def cmd_check(args: argparse.Namespace) -> int:
   elif report.ok:
     lines.append("check passed with warnings")
   else:
-    lines.append("check failed; run `slicer render` and `slicer sync`, then re-run")
+    lines.append(_check_failed_line(report))
   _emit(args, report.to_dict(), "\n".join(lines))
   return OK if report.ok else DRIFT
 
