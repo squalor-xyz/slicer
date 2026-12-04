@@ -3307,3 +3307,4 @@
 {"when": "2026-12-04T22:20:37Z", "item": "s540", "action": "promote", "from": "", "to": "", "note": ""}
 {"when": "2026-12-04T22:26:21Z", "item": "s541", "action": "add", "from": "", "to": "open", "note": "affected.py could fall back to the newest clean map at an ancestor that names every changed file instead of refusing on one unnamed __init__.py"}
 {"when": "2026-12-04T22:26:21Z", "item": "s541", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-04T22:32:45Z", "item": "s476", "action": "status", "from": "review", "to": "done", "note": "Landed s476", "by": "Jon Robbins"}

@@ -27,14 +27,14 @@
 - No canonical database or home-directory state store: `~/.slicer/` is not a canonical
   state directory; canonical state stays in git-tracked JSON inside the checkout.
 
-528 items · — 25 · done 447 · retired 55 · review 1
+528 items · — 25 · done 448 · retired 55
 
 ## v1.24
 
 | # | Slice | Title | Size | Effort | Trees | Findings | Status |
 |---|---|---|---|---|---|---|---|
 | 1 | [s469](slices/s469.md) | slicer check should warn when a Files entry has an anchor that is not :N or :N-M, so the path is not silently dropped |  | - |  |  | done |
-| 2 | [s476](slices/s476.md) | let `slicer add` take a body or spec text so a follow-up filed from a finding keeps the evidence |  | - |  |  | review |
+| 2 | [s476](slices/s476.md) | let `slicer add` take a body or spec text so a follow-up filed from a finding keeps the evidence |  | - |  |  | done |
 | 3 | [s487](slices/s487.md) | state in `slicer list --help` that the readiness tier sorts before the release target and wave |  | - |  |  | done |
 | 4 | [s507](slices/s507.md) | retire of an already-retired slice should record the folder move in git so the retired path is tracked |  | - |  |  | — |
 | 5 | [s514](slices/s514.md) | warn when a spec's Implement step says "CHANGELOG.md: one bullet" or its Files list CHANGELOG.md, since AGENTS.md maps that to slicer changelog add |  | - |  |  | — |

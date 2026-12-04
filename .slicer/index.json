@@ -19762,7 +19762,7 @@
       "id": "s476",
       "title": "let `slicer add` take a body or spec text so a follow-up filed from a finding keeps the evidence",
       "short_title": "let `slicer add` take a body or spec text so a follow-up filed from a finding keeps the evidence",
-      "status": "review",
+      "status": "done",
       "has_slice": true,
       "depends_on": [],
       "note_records": [
