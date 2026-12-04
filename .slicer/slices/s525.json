@@ -1,0 +1,39 @@
+{
+  "id": "s525",
+  "title": "warn when a spec Check line states a test count for a -k pattern that matches more test names in the tree than the count",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The reviewer reported this as tool feedback (deterministic-check) on slicer in ork run ork-20261204-121936-21f41569, project slicer, item s496:\n\nwarn when a spec Check line states a test count for a -k pattern that matches more test names in the tree than the count\n\nEvidence: s496 Check says -k '*LastLine*' runs 4 tests; two tests on the base also match, so it runs 6."
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}
