@@ -21361,7 +21361,7 @@
       "id": "s521",
       "title": "Let affected.py --run print only the unittest summary unless asked for the selected test list",
       "short_title": "Let affected.py --run print only the unittest summary unless asked for the selected test list",
-      "status": "review",
+      "status": "done",
       "has_slice": true,
       "depends_on": [],
       "note_records": [

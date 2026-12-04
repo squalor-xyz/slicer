@@ -3297,3 +3297,4 @@
 {"when": "2026-12-04T21:05:06Z", "item": "s538", "action": "note", "from": "", "to": "", "note": "possible duplicate of s536", "by": "Jon Robbins"}
 {"when": "2026-12-04T21:53:40Z", "item": "s539", "action": "add", "from": "", "to": "open", "note": "slicer edit should not regenerate unrelated stale ROADMAP renders inside a slice worktree, or should say how many lines it rewrote"}
 {"when": "2026-12-04T21:53:40Z", "item": "s539", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-04T22:19:51Z", "item": "s521", "action": "status", "from": "review", "to": "done", "note": "Landed s521", "by": "Jon Robbins"}

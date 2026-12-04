@@ -23,3 +23,7 @@ Tick a box when the check is done, or delete the line. Write `-> SNNN` after a c
 ## s500 (run ork-20261204-125455-9ae195b3, 2026-12-04)
 
 - [ ] Run slicer show s500 with --render --strict --json: it exits 2 with a usage error envelope whose message names slicer start and slicer edit.
+
+## s521 (run ork-20261204-181131-2c0d7f01, 2026-12-04)
+
+- [ ] In the slice worktree with a map, run the affected script with --run after a one-line change under src: stdout has one selected line, then unittest's output; adding --list prints the ids first.
