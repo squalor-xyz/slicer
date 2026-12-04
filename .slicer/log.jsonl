@@ -3298,3 +3298,7 @@
 {"when": "2026-12-04T21:53:40Z", "item": "s539", "action": "add", "from": "", "to": "open", "note": "slicer edit should not regenerate unrelated stale ROADMAP renders inside a slice worktree, or should say how many lines it rewrote"}
 {"when": "2026-12-04T21:53:40Z", "item": "s539", "action": "promote", "from": "", "to": "", "note": ""}
 {"when": "2026-12-04T22:19:51Z", "item": "s521", "action": "status", "from": "review", "to": "done", "note": "Landed s521", "by": "Jon Robbins"}
+{"when": "2026-12-04T22:20:37Z", "item": "s540", "action": "add", "from": "", "to": "open", "note": "let `slicer log --item ID --json` take an oldest-first option, so tests and specs that check action order need not reverse the list"}
+{"when": "2026-12-04T22:20:37Z", "item": "s540", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-04T22:26:21Z", "item": "s541", "action": "add", "from": "", "to": "open", "note": "affected.py could fall back to the newest clean map at an ancestor that names every changed file instead of refusing on one unnamed __init__.py"}
+{"when": "2026-12-04T22:26:21Z", "item": "s541", "action": "promote", "from": "", "to": "", "note": ""}
