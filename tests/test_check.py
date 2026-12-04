@@ -915,5 +915,80 @@ class UnspecifiedWarningTests(unittest.TestCase):
       self.assertEqual(self._warnings(repo), [self.line("S02", "Implement, Check")])
 
 
+class FilesAnchorWarningTests(unittest.TestCase):
+  """A live slice's Files span with an anchor that is not :N or :N-M gets a `check` warning (s469)."""
+
+  @staticmethod
+  def line(item_id: str, span: str, path: str) -> str:
+    return (
+      f"{item_id} / Files: {span} has an anchor that is not :N or :N-M, so {path} is not in "
+      f"the item's paths; cite one range per span, such as {path}:N-M"
+    )
+
+  def _fresh(self, count: int) -> support.TempRepo:
+    repo = support.TempRepo()
+    repo.run("init")
+    code, _, err = repo.run("config", "files_section", "Files")
+    self.assertEqual(code, 0, err)
+    for n in range(1, count + 1):
+      repo.run("add", f"thing {n}")
+      item_id = f"S{n:02d}"
+      code, _, err = repo.run("promote", item_id, "--render")
+      self.assertEqual(code, 0, err)
+    return repo
+
+  def _files(self, repo: support.TempRepo, item_id: str, text: str) -> None:
+    code, _, err = repo.run("edit", item_id, "--section", "Files", "--text", text, "--render")
+    self.assertEqual(code, 0, err)
+
+  def _anchor_warnings(self, repo: support.TempRepo) -> list[str]:
+    code, out, err = repo.run("check", "--json")
+    self.assertEqual(code, 0, out + err)
+    report = json.loads(out)
+    self.assertIs(report["ok"], True)
+    return [line for line in report["warnings"] if "has an anchor" in line]
+
+  def test_Check_FilesCommaListAnchor_WarnsOnceAndExitsZero(self) -> None:
+    with self._fresh(2) as repo:
+      self._files(repo, "S02", "- `src/b.py:1:2` once")
+      self._files(
+        repo, "S01",
+        "- `docs/design.md:890-896,2925-2929` the design\n"
+        "- `src/a.py:12` and `docs/design.md:890-896,2925-2929` again\n",
+      )
+      self.assertEqual(self._anchor_warnings(repo), [
+        self.line("S01", "docs/design.md:890-896,2925-2929", "docs/design.md"),
+        self.line("S02", "src/b.py:1:2", "src/b.py"),
+      ])
+
+  def test_Check_FilesGoodAnchors_NoAnchorWarning(self) -> None:
+    with self._fresh(1) as repo:
+      self._files(
+        repo, "S01",
+        "- `src/a.py` `src/a.py:12` `src/a.py:12-20` `src/a.py:~60` `src/a.py:~60-75`\n"
+        "- `https://example.com/x.py` and `a:b`\n",
+      )
+      self.assertEqual(self._anchor_warnings(repo), [])
+
+  def test_Check_DoneOrRetiredSlice_NoAnchorWarning(self) -> None:
+    with self._fresh(3) as repo:
+      for item_id in ("S01", "S02", "S03"):
+        self._files(repo, item_id, "- `src/a.py:12:30`")
+      for args in (("done", "S01"),("remove", "S02", "--reason", "not needed")):
+        code, out, err = repo.run(*args, "--render")
+        self.assertEqual(code, 0, out + err)
+      self.assertEqual(repo.state().index.get("S01").status, "done")
+      self.assertEqual(repo.state().index.get("S02").status, "retired")
+      self.assertEqual(self._anchor_warnings(repo), [self.line("S03", "src/a.py:12:30", "src/a.py")])
+
+  def test_Check_NoFilesSectionConfigured_NoAnchorWarning(self) -> None:
+    with self._fresh(1) as repo:
+      self._files(repo, "S01", "- `src/a.py:12:30`")
+      self.assertEqual(self._anchor_warnings(repo), [self.line("S01", "src/a.py:12:30", "src/a.py")])
+      code, _, err = repo.run("config", "files_section", "")
+      self.assertEqual(code, 0, err)
+      self.assertEqual(self._anchor_warnings(repo), [])
+
+
 if __name__ == "__main__":
   unittest.main()

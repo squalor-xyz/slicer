@@ -164,6 +164,7 @@ def run(state: State) -> tuple[CheckReport, dict[str, bytes], render.RenderDiff]
   report.warnings.extend(check_line_targets(state, [item.id for item in state.index.items]))
   report.warnings.extend(check_line_commands(state, [item.id for item in state.index.items]))
   report.warnings.extend(unspecified_warnings(state))
+  report.warnings.extend(files_anchor_warnings(state))
   pin = ai.pin_mismatch(state.config.relay_contract)
   if pin is not None:
     report.warnings.append(pin)
@@ -461,6 +462,38 @@ def unspecified_warnings(state: State) -> list[str]:
       lines.append(
         f"{item.id} / {', '.join(empty)}: empty; next skips it as unspecified until filled "
         f"with slicer edit {item.id} --section NAME"
+      )
+  return lines
+
+
+def files_anchor_warnings(state: State) -> list[str]:
+  """One advisory line per live slice's `files_section` span whose anchor drops its path.
+
+  `paths.bad_anchors` decides which spans: a comma list of ranges or `:LINE:COL` names
+  no path, so that path is missing from the item's paths without a word. Done and
+  retired slices keep their history as written. The project root is listed at most
+  once, and only when some section has text to read. Lines come in item order, then
+  span order.
+  """
+  cfg = state.config
+  if not cfg.files_section:
+    return []
+  skip = {cfg.done_status}
+  if cfg.retired_status:
+    skip.add(cfg.retired_status)
+  top_level: set[str] | None = None
+  lines: list[str] = []
+  for item in state.index.items:
+    sl = state.slices.get(item.id)
+    section = sl.section(cfg.files_section) if sl is not None else None
+    if item.status in skip or section is None or not section.body.strip():
+      continue
+    if top_level is None:
+      top_level = {entry.name for entry in state.root.iterdir()}
+    for span, path in paths.bad_anchors(section.body, top_level=top_level):
+      lines.append(
+        f"{item.id} / {cfg.files_section}: {span} has an anchor that is not :N or :N-M, "
+        f"so {path} is not in the item's paths; cite one range per span, such as {path}:N-M"
       )
   return lines
 
