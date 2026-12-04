@@ -27,7 +27,7 @@
 - No canonical database or home-directory state store: `~/.slicer/` is not a canonical
   state directory; canonical state stays in git-tracked JSON inside the checkout.
 
-528 items · — 23 · done 450 · retired 55
+528 items · — 22 · done 450 · retired 55 · review 1
 
 ## v1.24
 
@@ -40,7 +40,7 @@
 | 5 | [s514](slices/s514.md) | warn when a spec's Implement step says "CHANGELOG.md: one bullet" or its Files list CHANGELOG.md, since AGENTS.md maps that to slicer changelog add |  | - |  |  | — |
 | 6 | [s520](slices/s520.md) | have promote print render output before the advisory warn lines so the warnings end the text output |  | - |  | discovered from s479 | done |
 | 7 | [s521](slices/s521.md) | Let affected.py --run print only the unittest summary unless asked for the selected test list |  | - |  | discovered from s493 | done |
-| 8 | [s524](slices/s524.md) | when a slice Check line asserts a test count for a -k pattern, have check or spec-check count the existing matches in the tree and warn when the count differs |  | - |  | discovered from s496 | — |
+| 8 | [s524](slices/s524.md) | when a slice Check line asserts a test count for a -k pattern, have check or spec-check count the existing matches in the tree and warn when the count differs |  | - |  | discovered from s496 | review |
 | 9 | [s528](slices/s528.md) | warn when a backticked span in a Check line is not a runnable command |  | - |  |  | done |
 | 10 | [s529](slices/s529.md) | warn when a slice's Failing tests name a test in a package whose _test.go file is not listed in Files |  | - |  |  | — |
 

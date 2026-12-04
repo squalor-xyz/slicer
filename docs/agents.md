@@ -1030,6 +1030,12 @@ or passes a literal `-run` / `-k` test name no file in the tree holds, since suc
 with nothing run; a path the `files_section` names (or a directory above or below one) and a name
 in Failing tests are what the slice creates and are exempt, `[AFTER LAND]` lines are not checked,
 a regex or spaced pattern is not judged, and the exit status is unchanged.
+They also warn when a Check line states how many tests a backticked `python -m unittest` `-k`
+command runs (`runs 4 tests`) and that number differs from the tests in the tree the `-k` patterns
+select, read from the discovered modules without importing them, plus the matching Failing tests
+names not among them; other runners, unittest commands with other arguments, and a suite the scan
+cannot settle (a `load_tests` function, a module that does not parse) are not judged, and the exit
+status is unchanged.
 They also warn when a backticked span or fenced code line in a live slice's Check starts (after
 any NAME=value words) with a key, flag, file name or placeholder rather than a command, since a
 relay runs each one as a command: a first word starting with a dash, or one holding an underscore,

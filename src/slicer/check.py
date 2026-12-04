@@ -11,9 +11,12 @@ import re
 import shlex
 import shutil
 from dataclasses import dataclass, field
+from fnmatch import fnmatchcase
 from pathlib import Path
 
-from slicer import ai, feedback, jsonio, ops, paths, queries, refs, render, store, sync, vcs, verify
+from slicer import (
+  ai, feedback, jsonio, ops, paths, queries, refs, render, store, sync, unittest_scan, vcs, verify,
+)
 from slicer.store import State
 
 _HUMAN_CHECK = "[HUMAN CHECK]"
@@ -33,6 +36,18 @@ _SHELL_WORDS = frozenset({
 })
 _ASSIGNMENT = re.compile(r"[A-Za-z_][A-Za-z0-9_]*=")
 _COMMAND_CHARS = re.compile(r"[A-Za-z0-9._+-]+")
+# A test count a Check line states, such as "runs 4 tests" or "ran 1 test".
+_COUNT_CLAIM = re.compile(r"\b(?:runs?|ran)\s+(\d+)\s+tests?\b", re.IGNORECASE)
+# The options of `python -m unittest [discover]` a count is judged under: each option that
+# takes a value maps to what it sets, each flag changes nothing that is selected.
+_UNITTEST_VALUES = {
+  "-k": "k", "-s": "s", "--start-directory": "s", "-t": "t", "--top-level-directory": "t",
+  "-p": "p", "--pattern": "p", "--durations": "",
+}
+_UNITTEST_FLAGS = frozenset({
+  "-v", "-q", "-f", "-c", "-b", "--verbose", "--quiet", "--failfast", "--catch", "--buffer",
+  "--locals",
+})
 
 
 def fence_lines(body: str) -> list[tuple[str, str]]:
@@ -163,6 +178,7 @@ def run(state: State) -> tuple[CheckReport, dict[str, bytes], render.RenderDiff]
   report.warnings.extend(_vague_acceptance_warnings(state))
   report.warnings.extend(check_line_targets(state, [item.id for item in state.index.items]))
   report.warnings.extend(check_line_commands(state, [item.id for item in state.index.items]))
+  report.warnings.extend(check_line_counts(state, [item.id for item in state.index.items]))
   report.warnings.extend(unspecified_warnings(state))
   report.warnings.extend(files_anchor_warnings(state))
   pin = ai.pin_mismatch(state.config.relay_contract)
@@ -374,6 +390,142 @@ def _held_in_tree(root: Path, names: set[str]) -> set[str]:
         held.add(name)
         del missing[name]
   return held
+
+
+def check_line_counts(state: State, item_ids: list[str]) -> list[str]:
+  """Advisory lines for live slices whose Check line states a unittest `-k` test count
+  that the tree and the Failing tests section do not give.
+
+  A text line is judged when it holds one backticked span, one count such as "runs 4
+  tests" outside it, and the span is one `python -m unittest` command `_unittest_selection`
+  reads. The count expected is the existing tests `-k` selects, read by
+  `unittest_scan.test_ids` without importing, plus the Failing tests names `-k` matches
+  that are not among them. A scan with anything uncertain, `[AFTER LAND]` lines and fenced
+  lines are not judged. Lines come in item order, then Check line order, once per item and
+  line; each start, top and pattern is scanned at most once per call.
+  """
+  cfg = state.config
+  skip = {cfg.done_status}
+  if cfg.retired_status:
+    skip.add(cfg.retired_status)
+  root = state.root.resolve()
+  scans: dict[tuple[Path, Path, str], unittest_scan.TestScan | None] = {}
+  lines: list[str] = []
+  for item_id in item_ids:
+    item = state.index.get(item_id)
+    sl = state.slices.get(item_id)
+    check = sl.section("Check") if sl is not None else None
+    if item is None or item.status in skip or check is None:
+      continue
+    failing = sl.section("Failing tests")
+    names = _failing_test_names(failing.body) if failing is not None else []
+    seen: set[str] = set()
+    for line, kind in fence_lines(check.body):
+      if kind != "text" or _AFTER_LAND in line or line in seen:
+        continue
+      spans = queries.BACKTICK_SPAN.findall(line)
+      claims = _COUNT_CLAIM.findall(queries.BACKTICK_SPAN.sub(" ", line))
+      if len(spans) != 1 or len(claims) != 1:
+        continue
+      command = spans[0][1:-1]
+      try:
+        commands = shell_commands(command)
+      except ValueError:
+        continue  # unbalanced quotes: not a command to read
+      selection = _unittest_selection(commands[0]) if len(commands) == 1 else None
+      if selection is None:
+        continue
+      start, top, pattern, values = selection
+      start_dir = (root / start).resolve()
+      top_dir = (root / top).resolve()
+      if not (
+        top_dir.is_relative_to(root) and start_dir.is_relative_to(top_dir)
+        and top_dir.is_dir() and start_dir.is_dir()
+      ):
+        continue  # a missing path is `check_line_targets`' warning
+      key = (start_dir, top_dir, pattern)
+      if key not in scans:
+        scans[key] = unittest_scan.test_ids(
+          root, start_dir.relative_to(root).as_posix(), top_dir.relative_to(root).as_posix(), pattern,
+        )
+      scan = scans[key]
+      if scan is None or scan.uncertain:
+        continue
+      patterns = [unittest_scan.select_pattern(value) for value in values]
+      existing = [full for full in scan.ids if any(fnmatchcase(full, p) for p in patterns)]
+      held = {full.rsplit(".", 1)[-1] for full in existing}
+      new = [
+        name for name in names
+        if name not in held and any(fnmatchcase(name, p) for p in patterns)
+      ]
+      stated = int(claims[0])
+      expected = len(existing) + len(new)
+      if stated == expected:
+        continue
+      seen.add(line)
+      lines.append(
+        f"{item_id} / Check: -k {' -k '.join(values)} selects {expected} tests "
+        f"({len(existing)} in the tree, {len(new)} more named in Failing tests), not the "
+        f"{stated} this line states (in `{command}`); fix the count or the pattern"
+      )
+  return lines
+
+
+def _failing_test_names(body: str) -> list[str]:
+  """Method names the backticked spans of a Failing tests body give, each once.
+
+  A span counts when its last dotted component is an identifier starting with `test`,
+  so `Class.test_name` gives `test_name`.
+  """
+  names: list[str] = []
+  for span in queries.BACKTICK_SPAN.findall(body):
+    name = span[1:-1].strip().rsplit(".", 1)[-1]
+    if name.startswith("test") and name.isidentifier() and name not in names:
+      names.append(name)
+  return names
+
+
+def _unittest_selection(words: list[str]) -> tuple[str, str, str, list[str]] | None:
+  """`(start, top, pattern, -k values)` of one `python -m unittest` command, or None.
+
+  Anything before `-m unittest` (an interpreter, assignments) is passed over; then an
+  optional `discover`, then only the options in `_UNITTEST_VALUES` and `_UNITTEST_FLAGS`,
+  each value in its own word. `-s`, `-t` and `-p` need `discover`, as unittest's main
+  parser does not take them. A positional argument, any other option, an equals-sign
+  form or no `-k` gives None. The defaults are unittest's.
+  """
+  at = next(
+    (n + 2 for n in range(len(words) - 1) if words[n] == "-m" and words[n + 1] == "unittest"),
+    None,
+  )
+  if at is None:
+    return None
+  discover = at < len(words) and words[at] == "discover"
+  if discover:
+    at += 1
+  start, top, pattern = ".", "", "test*.py"
+  values: list[str] = []
+  while at < len(words):
+    word = words[at]
+    at += 1
+    if word in _UNITTEST_FLAGS:
+      continue
+    dest = _UNITTEST_VALUES.get(word)
+    if dest is None or at == len(words) or (dest in ("s", "t", "p") and not discover):
+      return None
+    value = words[at]
+    at += 1
+    if dest == "k":
+      values.append(value)
+    elif dest == "s":
+      start = value
+    elif dest == "t":
+      top = value
+    elif dest == "p":
+      pattern = value
+  if not values:
+    return None
+  return start, top or start, pattern, values
 
 
 def check_line_commands(state: State, item_ids: list[str]) -> list[str]:

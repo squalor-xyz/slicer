@@ -337,7 +337,8 @@ def cmd_promote(args: argparse.Namespace) -> int:
     vague = [f"warn: {line}" for line in check_mod.vague_acceptance(state, sl.id)]
     targets = [f"warn: {line}" for line in check_mod.check_line_targets(state, [sl.id])]
     commands = [f"warn: {line}" for line in check_mod.check_line_commands(state, [sl.id])]
-    for line in [*vague, *targets, *commands]:
+    counts = [f"warn: {line}" for line in check_mod.check_line_counts(state, [sl.id])]
+    for line in [*vague, *targets, *commands, *counts]:
       cli_common._write_last(args, line)
   return OK
 

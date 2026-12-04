@@ -867,6 +867,196 @@ class CheckLineCommandsTests(unittest.TestCase):
       self.assertEqual(json.loads(out), repo.state().slices["S02"].to_dict())
 
 
+class CheckLineCountsTests(unittest.TestCase):
+  """A live slice's Check line stating how many tests a unittest `-k` runs is counted (s524)."""
+
+  SUITE = "python3 -m unittest discover -s tests -t tests"
+  # Every no-warning case also carries this line, so a test that sees no warning at all
+  # (the check not running) fails rather than passes.
+  CONTROL_COMMAND = f"{SUITE} -k '*LastLine*'"
+  CONTROL = f"- `{CONTROL_COMMAND}` exits 0 and runs 2 tests."
+
+  @staticmethod
+  def line(item_id: str, patterns: str, n: int, e: int, f: int, c: int, command: str) -> str:
+    return (
+      f"{item_id} / Check: -k {patterns} selects {n} tests ({e} in the tree, {f} more named "
+      f"in Failing tests), not the {c} this line states (in `{command}`); fix the count or "
+      "the pattern"
+    )
+
+  def control(self, item_id: str = "S01") -> str:
+    return self.line(item_id, "*LastLine*", 3, 3, 0, 2, self.CONTROL_COMMAND)
+
+  def _fresh(self, count: int = 1) -> support.TempRepo:
+    repo = support.TempRepo()
+    repo.run("init")
+    for n in range(1, count + 1):
+      repo.run("add", f"thing {n}")
+    case = "import unittest\n\n\nclass {0}(unittest.TestCase):\n{1}"
+    method = "  def {0}(self):\n    pass\n\n"
+    repo.write("tests/test_one.py", case.format("OneTests", "".join(
+      method.format(name) for name in ("test_LastLine_a", "test_LastLine_b", "test_other")
+    )))
+    repo.write("tests/test_two.py", case.format("TwoTests", "".join(
+      method.format(name) for name in ("test_LastLine_c", "test_Fresh_old")
+    )))
+    return repo
+
+  def _draft(self, repo: support.TempRepo, check: str, failing: str = "") -> str:
+    failing = failing or "- `test_unrelated_new`: fails first."
+    body = f"### Implement\nDo the thing.\n\n### Failing tests\n{failing}\n\n### Check\n{check}\n\n"
+    return str(repo.write(".drafts/draft.md", f"## a thing\n\n{body}"))
+
+  def _promote(self, repo: support.TempRepo, item_id: str, check: str, failing: str = "") -> None:
+    code, _, err = repo.run("promote", item_id, "--file", self._draft(repo, check, failing), "--render")
+    self.assertEqual(code, 0, err)
+
+  def _warnings(self, repo: support.TempRepo) -> list[str]:
+    code, out, err = repo.run("check", "--json")
+    self.assertEqual(code, 0, out + err)
+    return json.loads(out)["warnings"]
+
+  def test_CheckLineCounts_StatedCountBelowMatches_Warns(self) -> None:
+    with self._fresh() as repo:
+      self._promote(repo, "S01", self.CONTROL)
+      self.assertEqual(self._warnings(repo), [self.control()])
+      code, out, _ = repo.run("check")
+      self.assertEqual(code, 0, out)
+      self.assertIn(f"warn: {self.control()}\n", out)
+
+  def test_CheckLineCounts_StatedCountAboveMatches_Warns(self) -> None:
+    with self._fresh() as repo:
+      self._promote(repo, "S01", f"- `{self.CONTROL_COMMAND}` runs 5 tests.")
+      self.assertEqual(
+        self._warnings(repo), [self.line("S01", "*LastLine*", 3, 3, 0, 5, self.CONTROL_COMMAND)],
+      )
+
+  def test_CheckLineCounts_CountEqualsMatches_NoWarning(self) -> None:
+    with self._fresh() as repo:
+      self._promote(repo, "S01", "\n".join([
+        f"- `{self.CONTROL_COMMAND}` runs 3 tests.",
+        f"- `{self.CONTROL_COMMAND}` ran 3 tests in all.",
+        f"- `{self.SUITE} -k LastLine_c` passes and Runs 1 test.",
+        self.CONTROL,
+      ]))
+      self.assertEqual(self._warnings(repo), [self.control()])
+
+  def test_CheckLineCounts_FailingTestsNamesAdd_NoWarning(self) -> None:
+    command = f"{self.SUITE} -k '*Fresh*'"
+    failing = "\n".join([
+      "- `test_Fresh_new`: fails first.",
+      "- `NewTests.test_Fresh_other`: fails first.",
+      "- `test_unrelated_new`: matches nothing.",
+      "- `test_Fresh_old`: already in the tree.",
+    ])
+    with self._fresh() as repo:
+      self._promote(repo, "S01", "\n".join([
+        f"- `{command}` runs 3 tests.",
+        f"- `{command}` runs 1 test.",
+      ]), failing)
+      self.assertEqual(self._warnings(repo), [self.line("S01", "*Fresh*", 3, 1, 2, 1, command)])
+
+  def test_CheckLineCounts_SeveralKPatterns_Union(self) -> None:
+    command = f"{self.SUITE} -k '*LastLine*' -k '*_b'"
+    with self._fresh() as repo:
+      self._promote(repo, "S01", f"- `{command}` runs 3 tests.\n- `{command}` runs 4 tests.")
+      self.assertEqual(
+        self._warnings(repo), [self.line("S01", "*LastLine* -k *_b", 3, 3, 0, 4, command)],
+      )
+
+  def test_CheckLineCounts_StartTopAndPatternOptions_Honoured(self) -> None:
+    with self._fresh() as repo:
+      repo.write("tests/unit/__init__.py", "")
+      repo.write("tests/unit/test_u.py", (
+        "import unittest\n\n\nclass UTests(unittest.TestCase):\n"
+        "  def test_Opt_u(self):\n    pass\n"
+      ))
+      repo.write("tests/check_p.py", (
+        "import unittest\n\n\nclass PTests(unittest.TestCase):\n"
+        "  def test_Opt_p(self):\n    pass\n"
+      ))
+      wrong = "python3 -m unittest discover -s tests/unit -t tests -k 'test_u.*'"
+      self._promote(repo, "S01", "\n".join([
+        f"- `{self.SUITE} -k '*Opt*'` runs 1 test.",
+        "- `python3 -m unittest discover -s tests/unit -t tests -k 'unit.test_u.*'` runs 1 test.",
+        "- `python3 -m unittest discover -s tests/unit -k 'test_u.*'` runs 1 test.",
+        f"- `{self.SUITE} -p 'check_*.py' -k '*Opt*'` runs 1 test.",
+        f"- `{self.SUITE} --pattern 'check_*.py' -v -k '*.PTests.*'` runs 1 test.",
+        f"- `{wrong}` runs 1 test.",
+      ]))
+      self.assertEqual(self._warnings(repo), [self.line("S01", "test_u.*", 0, 0, 0, 1, wrong)])
+
+  def test_CheckLineCounts_UnjudgedLines_NoWarning(self) -> None:
+    pattern = "-k '*LastLine*'"
+    with self._fresh() as repo:
+      repo.write("suite/test_l.py", (
+        "import unittest\n\n\ndef load_tests(loader, tests, pattern):\n  return tests\n\n\n"
+        "class LTests(unittest.TestCase):\n  def test_LastLine_l(self):\n    pass\n"
+      ))
+      self._promote(repo, "S01", "\n".join([
+        "- `pytest -k LastLine` runs 2 tests.",
+        "- `go test -run LastLine ./tests` runs 2 tests.",
+        f"- `python3 -m unittest test_one {pattern}` runs 2 tests.",
+        f"- `python3 -m unittest -s tests {pattern}` runs 2 tests.",
+        f"- `python3 -m unittest discover -s=tests {pattern}` runs 2 tests.",
+        f"- `python3 -m unittest discover -s tests -x {pattern}` runs 2 tests.",
+        f"- `python3 -m unittest discover tests {pattern}` runs 2 tests.",
+        "- `python3 -m unittest discover -s tests` runs 2 tests.",
+        f"- `{self.SUITE} {pattern}` and `git diff --check` run 2 tests.",
+        f"- `{self.SUITE} {pattern}` runs 2 tests, then runs 4 tests.",
+        f"- [AFTER LAND] `{self.SUITE} {pattern}` runs 2 tests.",
+        f"- `{self.SUITE} {pattern}` passes.",
+        f"- `python3 -m unittest discover -s suite {pattern}` runs 2 tests.",
+        f"- `python3 -m unittest discover -s ../x {pattern}` runs 2 tests.",
+        "",
+        "```sh",
+        f"- `{self.SUITE} {pattern}` runs 2 tests.",
+        "```",
+        "",
+        self.CONTROL,
+      ]))
+      warnings = [warning for warning in self._warnings(repo) if " selects " in warning]
+      self.assertEqual(warnings, [self.control()])
+
+  def test_CheckLineCounts_DoneAndRetired_Skipped(self) -> None:
+    with self._fresh(3) as repo:
+      for item_id in ("S01", "S02", "S03"):
+        self._promote(repo, item_id, self.CONTROL)
+      for item_id, status in (("S01", "done"), ("S02", "retired")):
+        code, _, err = repo.run("set", item_id, "--status", status, "--render")
+        self.assertEqual(code, 0, err)
+      self.assertEqual(self._warnings(repo), [self.control("S03")])
+
+  def test_CheckLineCounts_ScanOncePerCall(self) -> None:
+    from slicer import unittest_scan
+
+    with self._fresh(3) as repo:
+      self._promote(repo, "S01", self.CONTROL)
+      self._promote(repo, "S02", "- `python3 -m unittest discover -s tests -k '*LastLine*'` runs 2 tests.")
+      self._promote(repo, "S03", f"- `{self.CONTROL_COMMAND}` passes.")
+      state = repo.state()
+      with patch("slicer.unittest_scan.test_ids", wraps=unittest_scan.test_ids) as scan:
+        self.assertEqual(check.check_line_counts(state, ["S03"]), [])
+        self.assertEqual(scan.call_count, 0)
+        self.assertEqual(check.check_line_counts(state, ["S01", "S02"]), [
+          self.control("S01"),
+          self.line("S02", "*LastLine*", 3, 3, 0, 2,
+                    "python3 -m unittest discover -s tests -k '*LastLine*'"),
+        ])
+        self.assertEqual(scan.call_count, 1)
+
+  def test_Promote_TestCountMismatch_PrintsWarningJsonUnchanged(self) -> None:
+    with self._fresh(2) as repo:
+      draft = self._draft(repo, self.CONTROL)
+      code, out, err = repo.run("promote", "S01", "--file", draft)
+      self.assertEqual(code, 0, err)
+      self.assertEqual(out.rstrip("\n").split("\n")[-1], f"warn: {self.control()}")
+      code, out, err = repo.run("promote", "S02", "--file", draft, "--json")
+      self.assertEqual(code, 0, err)
+      self.assertNotIn("warn:", out)
+      self.assertEqual(json.loads(out), repo.state().slices["S02"].to_dict())
+
+
 class UnspecifiedWarningTests(unittest.TestCase):
   """An open or started slice with an empty required section gets one `check` warning (s473)."""
 
