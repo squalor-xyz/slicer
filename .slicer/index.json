@@ -21375,7 +21375,7 @@
       "id": "s520",
       "title": "have promote print render output before the advisory warn lines so the warnings end the text output",
       "short_title": "have promote print render output before the advisory warn lines so the warnings end the text output",
-      "status": "review",
+      "status": "done",
       "has_slice": true,
       "depends_on": [],
       "note_records": [
