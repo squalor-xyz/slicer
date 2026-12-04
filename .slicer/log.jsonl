@@ -3218,3 +3218,45 @@
 {"when": "2026-12-04T12:54:53Z", "item": "s527", "action": "promote", "from": "", "to": "", "note": ""}
 {"when": "2026-12-04T13:59:09Z", "item": "s493", "action": "status", "from": "review", "to": "done", "note": "Landed s493", "by": "Jon Robbins"}
 {"when": "2026-12-04T14:04:00Z", "item": "s500", "action": "status", "from": "review", "to": "done", "note": "Landed s500", "by": "Jon Robbins"}
+{"when": "2026-12-04T16:09:44Z", "item": "s484", "action": "retire", "from": "open", "to": "retired", "note": "covered by s473 (1.23.0): check and show now flag a slice whose required sections are empty (owner decision 2026-12-04)"}
+{"when": "2026-12-04T16:09:44Z", "item": "s485", "action": "retire", "from": "open", "to": "retired", "note": "covered by s473 (1.23.0): check and show now flag a slice whose required sections are empty (owner decision 2026-12-04)"}
+{"when": "2026-12-04T16:09:44Z", "item": "s472", "action": "retire", "from": "open", "to": "retired", "note": "covered by slicer refs, which reports path:N anchors that no longer hold their identifier (owner decision 2026-12-04)"}
+{"when": "2026-12-04T16:09:44Z", "item": "s511", "action": "retire", "from": "open", "to": "retired", "note": "covered by slicer refs --fix, which rewrites moved anchors (owner decision 2026-12-04)"}
+{"when": "2026-12-04T16:09:45Z", "item": "s512", "action": "retire", "from": "open", "to": "retired", "note": "covered by slicer refs --fix, which rewrites moved anchors (owner decision 2026-12-04)"}
+{"when": "2026-12-04T16:09:45Z", "item": "s513", "action": "retire", "from": "open", "to": "retired", "note": "belongs in ork: moved to ork S1121 (owner decision 2026-12-04)"}
+{"when": "2026-12-04T16:09:45Z", "item": "s515", "action": "retire", "from": "open", "to": "retired", "note": "belongs in ork: moved to ork S1121 (owner decision 2026-12-04)"}
+{"when": "2026-12-04T16:09:45Z", "item": "s523", "action": "retire", "from": "open", "to": "retired", "note": "belongs in ork: moved to ork S1122 (owner decision 2026-12-04)"}
+{"when": "2026-12-04T16:09:45Z", "item": "s525", "action": "retire", "from": "open", "to": "retired", "note": "duplicate, merged into s524 (owner decision 2026-12-04)"}
+{"when": "2026-12-04T16:09:45Z", "item": "s526", "action": "retire", "from": "open", "to": "retired", "note": "duplicate, merged into s524 (owner decision 2026-12-04)"}
+{"when": "2026-12-04T16:09:46Z", "item": "s503", "action": "retire", "from": "open", "to": "retired", "note": "duplicate, merged into s476 (owner decision 2026-12-04)"}
+{"when": "2026-12-04T16:09:46Z", "item": "s508", "action": "retire", "from": "open", "to": "retired", "note": "duplicate, merged into s507 (owner decision 2026-12-04)"}
+{"when": "2026-12-04T16:09:46Z", "item": "s527", "action": "retire", "from": "open", "to": "retired", "note": "duplicate, merged into s514 (owner decision 2026-12-04)"}
+{"when": "2026-12-04T16:09:46Z", "item": "s519", "action": "retire", "from": "open", "to": "retired", "note": "duplicate, merged into s514 (owner decision 2026-12-04)"}
+{"when": "2026-12-04T16:09:54Z", "item": "s524", "action": "note", "from": "", "to": "", "note": "Merged in s525 and s526 (owner decision): all three report t", "by": "Jon Robbins"}
+{"when": "2026-12-04T16:09:54Z", "item": "s476", "action": "note", "from": "", "to": "", "note": "Merged in s503 (owner decision): 'slicer edit S853 --section", "by": "Jon Robbins"}
+{"when": "2026-12-04T16:09:55Z", "item": "s507", "action": "note", "from": "", "to": "", "note": "Merged in s508 (owner decision): after merging main, check s", "by": "Jon Robbins"}
+{"when": "2026-12-04T16:09:55Z", "item": "s514", "action": "note", "from": "", "to": "", "note": "Merged in s527 and s519 (owner decision): also check a slice", "by": "Jon Robbins"}
+{"when": "2026-12-04T16:09:55Z", "item": "s528", "action": "add", "from": "", "to": "open", "note": "warn when a backticked span in a Check line is not a runnable command"}
+{"when": "2026-12-04T16:09:58Z", "item": "s524", "action": "set", "from": "", "to": "", "note": "pass_key -→v1.24"}
+{"when": "2026-12-04T16:09:58Z", "item": "s528", "action": "set", "from": "", "to": "", "note": "pass_key -→v1.24"}
+{"when": "2026-12-04T16:09:58Z", "item": "s476", "action": "set", "from": "", "to": "", "note": "pass_key -→v1.24"}
+{"when": "2026-12-04T16:09:58Z", "item": "s507", "action": "set", "from": "", "to": "", "note": "pass_key -→v1.24"}
+{"when": "2026-12-04T16:09:58Z", "item": "s469", "action": "set", "from": "", "to": "", "note": "pass_key -→v1.24"}
+{"when": "2026-12-04T16:09:59Z", "item": "s487", "action": "set", "from": "", "to": "", "note": "pass_key -→v1.24"}
+{"when": "2026-12-04T16:09:59Z", "item": "s520", "action": "set", "from": "", "to": "", "note": "pass_key -→v1.24"}
+{"when": "2026-12-04T16:09:59Z", "item": "s521", "action": "set", "from": "", "to": "", "note": "pass_key -→v1.24"}
+{"when": "2026-12-04T16:09:59Z", "item": "s514", "action": "set", "from": "", "to": "", "note": "pass_key -→v1.24"}
+{"when": "2026-12-04T16:09:59Z", "item": "pass.v1.24", "action": "prose", "from": "", "to": "v1.24", "note": "add-pass"}
+{"when": "2026-12-04T16:33:07Z", "item": "s529", "action": "add", "from": "", "to": "open", "note": "warn when a slice's Failing tests name a test in a package whose _test.go file is not listed in Files"}
+{"when": "2026-12-04T16:33:07Z", "item": "s529", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-04T16:51:31Z", "item": "s528", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-04T16:51:31Z", "item": "s524", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-04T16:51:31Z", "item": "s476", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-04T16:51:32Z", "item": "s507", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-04T16:51:32Z", "item": "s469", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-04T16:51:32Z", "item": "s487", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-04T16:51:32Z", "item": "s520", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-04T16:51:32Z", "item": "s521", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-04T16:51:33Z", "item": "s514", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-04T16:51:47Z", "item": "s520", "action": "edit", "from": "", "to": "", "note": "Check"}
+{"when": "2026-12-04T16:51:47Z", "item": "s530", "action": "add", "from": "", "to": "open", "note": "check's -k test-name warning mishandles a pattern with an inner wildcard"}

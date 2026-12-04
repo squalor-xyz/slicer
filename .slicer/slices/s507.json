@@ -1,38 +1,40 @@
 {
   "id": "s507",
   "title": "retire of an already-retired slice should record the folder move in git so the retired path is tracked",
-  "lead": [],
+  "lead": [
+    "slicer moves a slice file between status folders on disk and leaves the git index alone, so after `retire` git sees a deleted file and an untracked one until both paths are staged. A commit that stages the index but not the move leaves the committed tree with a retired item whose file is still in `slices/`, and every merge of that commit reproduces the \"wrong folder\" error. This slice makes both moments say exactly what to run: `retire` names the staging command for the move it just made, and the verify finding for a misplaced slice file names the `git mv` that puts it back and records the rename in one step. slicer still writes nothing to git."
+  ],
   "depends_note": null,
   "findings_note": "",
   "size": "",
   "flags": [],
   "trees_note": "",
   "trees_plural": false,
-  "boundary": "**Not in this slice:**",
+  "boundary": "**Not in this slice:** adding `add`, `mv` or `rm` to the git allowlist in `vcs.py`, or any other write to the git index (the allowlist stays closed); moving misplaced slice files automatically on the next write; the staging hint for the other commands that move a slice file into or out of the done or retired folder (`done`, `land`, `set --status`); any change to the `slicer-slice` or `slicer-index` merge drivers; JSON payload changes (the hint goes to stderr, so the retire JSON stays the item plus mode); changing what a repeated `retire` on an already-retired item records (it still replaces the reason and logs a retire entry).",
   "sections": [
     {
       "heading": "Why",
-      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261202-123136-aff658a4, project ork, item S855:\n\nretire of an already-retired slice should record the folder move in git so the retired path is tracked\n\nEvidence: slicer retire S828 left D .slicer/slices/S828.json and ?? .slicer/slices/retired/S828.json; git mv -f failed with fatal: bad source"
+      "body": "Tool feedback from two ork runs on the same item S828 (s507, and s508 merged into it by owner decision on 2026-12-04):\n\n- s507: `slicer retire S828` left `D .slicer/slices/S828.json` and `?? .slicer/slices/retired/S828.json`; a following `git mv -f` failed with \"fatal: bad source\" because slicer had already moved the file.\n- s508: after merging main, `slicer check` reported S828's slice file in the wrong folder for status retired; re-running `slicer retire` moved it and check passed.\n\nReproduced in throwaway repos with this checkout's code (merge drivers configured):\n\n- `retire` then `git add -A` then commit on main, merged into a branch that edited the same slice, and the reverse direction: git records a 100% rename and the file lands in `retired/` both ways; `check` passes. The merge machinery is not at fault.\n- `retire` leaves exactly the D plus ?? pair (also covered by `test_Retire_InAGitRepo_LeavesTheIndexUntouched`). `git commit -a` stages the delete but not the new file; staging only `index.json` stages neither. The second is the only way found to commit a retired item whose file is still in `slices/`, which is the state the s508 merge brought in.\n- On a branch in that state, `slicer retire S01` again moves the file (an already-retired item passes `_guard`), and `git mv` afterwards fails with \"bad source\": the s507 evidence exactly.\n\nRecording the move in git would need `git add` or `git mv`. Neither is in `vcs.ALLOWED` (`ALLOWED` at src/slicer/vcs.py:17), and `vcs.move` (`move` at src/slicer/vcs.py:156) documents that the index stays untouched. So the fix is in what slicer prints, not in a git write."
     },
     {
       "heading": "Files",
-      "body": ""
+      "body": "- `src/slicer/cli_track.py` — `cmd_remove` (`cmd_remove` at src/slicer/cli_track.py:812): on the retire path, note the slice file's location before `ops.retire` (`ops.retire` at src/slicer/cli_track.py:847) and where it belongs after; when they differ and the project is in a git checkout, write one stderr hint through `_write_err`.\n- `src/slicer/verify.py` — the wrong-folder finding (`Finding` at src/slicer/verify.py:153): keep the existing prefix, then name both paths relative to the project root and the `git mv` command.\n- `docs/commands.md` — the `retire` row (line 96) and the `remove ID --reason` row (line 92): say that in a git checkout a retire that moves the slice file prints the staging command on stderr. The `slicer verify` paragraph after the error table (line 1401): say the wrong-folder finding names the `git mv` that fixes it.\n- `docs/configuration.md` — the done_dir/retired_dir paragraph (line 187) quotes the finding's prefix; check it still matches (the prefix is unchanged, so no edit is expected).\n- `tests/test_remove.py` — new tests in `RetireTests`.\n- `tests/test_cli.py` — new tests next to `test_Verify_SliceFileInTheWrongFolder_IsAnError` (`test_Verify_SliceFileInTheWrongFolder_IsAnError` at tests/test_cli.py:393)."
     },
     {
       "heading": "Failing tests",
-      "body": ""
+      "body": "- `test_Retire_InAGitRepo_StderrNamesTheMoveAndTheStagingCommand` (tests/test_remove.py): in a git repo with the import committed, `remove S02 --reason obsolete` exits 0 and stderr has one line naming .slicer/slices/S02.json, .slicer/slices/retired/S02.json and the text git add -A .slicer/slices.\n- `test_Retire_RetiredItemFileInWrongFolder_MovesItAndNamesTheStagingCommand` (tests/test_remove.py): git repo; retire S02, move the file back to .slicer/slices/S02.json and commit (the state a merge of an index-only commit leaves); `verify` exits 1; `retire S02 --reason again` exits 0, the file is in retired/, stderr names the staging command, and after `git add -A .slicer/slices` the staged diff shows a rename (git status short has an R line for S02).\n- `test_Verify_SliceFileInTheWrongFolder_NamesTheGitMove` (tests/test_cli.py): the fixture of the existing wrong-folder test (S02 set to done in the index, file left in slices/); verify output contains git mv .slicer/slices/S02.json .slicer/slices/done/S02.json and still contains wrong folder.\n- `test_Verify_WrongFolderFixedWithTheNamedGitMove_Passes` (tests/test_cli.py): git repo, same fixture committed; run the named git mv; verify exits 0 and git status short shows an R line for the slice.\n\nRegression guards that pass before the change (keep them; they pin the s508 premise and the no-git case):\n\n- `test_Retire_OutsideGit_PrintsNoStagingHint` (tests/test_remove.py): non-git repo; retire stderr is empty (as `test_Retire_Reason_SameStateAsRemoveReason` already requires for `--json`).\n- `test_Retire_CommittedWithItsMove_MergeLeavesTheFileInRetired` (tests/test_remove.py): git repo; branch feat from the import commit; on the original branch retire S02 and commit with add -A; merge it into feat; the file is at .slicer/slices/retired/S02.json and `verify` exits 0.\n- `test_Retire_StrictRenderFails_PrintsNoStagingHint` (tests/test_remove.py): the strict-render failure path of `test_Remove_StrictRetireRenderFails_LeavesStatusAndFile` in a git repo prints no hint (`_write_err` defers under `--strict`, so a rolled-back move says nothing)."
     },
     {
       "heading": "Implement",
-      "body": ""
+      "body": "1. `cmd_remove`, retire path only (not `--purge`, not `--dry-run`): before `ops.retire`, take `before = state.find_slice_file(args.id)`. After it, `after = state.slice_path(args.id)`. When `before` is not None, `before != after`, and `vcs.is_repo(state.root)` is true, call `_write_err(args, line)` with, paths relative to `state.root` in POSIX form:\n\n   slicer: moved OLD to NEW; git sees a delete and an untracked file until both are staged, so stage them before committing: git add -A DIR\n\n   where DIR is the slices directory relative to the root (the parent of the open-slice folder, `state.slices_dir`), so one command covers the open, done and retired folders. Text and `--json` both get it (stderr). Under `--strict` it is deferred and dropped on rollback by `_write_err` already.\n2. `verify.py` wrong-folder finding: message becomes\n\n   slice file is in the wrong folder for status 'STATUS': OLD belongs at NEW; move it with git mv OLD NEW (or move the file by hand outside git)\n\n   with OLD and NEW relative to the project root in POSIX form. Keep the level (error), the item id and the prefix up to the status (docs/configuration.md quotes it). No code change: findings carry no code.\n3. Nothing in `ops.py`, `store.py` or `vcs.py` changes; the allowlist and `vcs.move` stay as they are.\n4. Docs as listed under Files. Never edit CHANGELOG.md.\n5. Changelog: `slicer changelog add s507 --category Fixed --text 'retire in a git checkout now prints the git add command that records its slice file move, and the verify finding for a slice file in the wrong folder names the git mv that fixes it'`"
     },
     {
       "heading": "Check",
-      "body": ""
+      "body": "- `python3 -m unittest discover -s tests -t tests -k test_remove` passes.\n- `python3 -m unittest discover -s tests -t tests -k '*Verify_SliceFileInTheWrongFolder*'` passes.\n- `python3 -m unittest discover -s tests -t tests` passes.\n- `PYTHONPATH=src python3 -m slicer check` exits 0.\n- `git diff --check` prints nothing.\n- [HUMAN CHECK] In a throwaway git project, retire a promoted item: stderr names the move and the git add command, and running it makes git status show one rename."
     },
     {
       "heading": "Git",
-      "body": ""
+      "body": "One commit on the slice branch; no merge or push."
     }
   ],
   "notes": []

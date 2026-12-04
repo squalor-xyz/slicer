@@ -1,0 +1,41 @@
+{
+  "id": "s530",
+  "title": "check's -k test-name warning mishandles a pattern with an inner wildcard",
+  "lead": [
+    "s479's Check-line check (1.23.0) warned on s520's `python3 -m unittest discover -s tests -t tests -k '*Promote_Render*WarnLinesEndTheOutput*'`: \"no file in the tree holds Promote_RenderWarnLinesEndTheOutput for -k\". It joins the pattern's literal parts after dropping the inner `*`, so a pattern that matches by fnmatch (here the Failing tests name test_Promote_RenderWithWarnings_WarnLinesEndTheOutput) is reported as matching nothing. It should match the pattern with fnmatch-style semantics, or skip patterns with an inner wildcard as the spec says it skips regex patterns. Found while promoting v1.24 specs on 2026-12-04."
+  ],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": ""
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

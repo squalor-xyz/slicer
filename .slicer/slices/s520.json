@@ -1,38 +1,40 @@
 {
   "id": "s520",
   "title": "have promote print render output before the advisory warn lines so the warnings end the text output",
-  "lead": [],
+  "lead": [
+    "`promote --render` prints its advisory `warn:` lines (vague acceptance, Check commands naming a missing path or test) as part of its text, and the render wrapper then prints `rendered N file(s)` after them, so the last line a reader sees is the file count and the warnings scroll past. This slice adds a small \"print last\" channel to the mutation wrapper in `cli_common.py` and routes promote's warnings through it, so with `--render` (and `--render --strict`) the order is: promoted line, rendered line, warn lines. Without `--render` the output is unchanged."
+  ],
   "depends_note": null,
   "findings_note": "",
   "size": "",
   "flags": [],
   "trees_note": "",
   "trees_plural": false,
-  "boundary": "**Not in this slice:**",
+  "boundary": "**Not in this slice:** moving the warnings to stderr; adding them to `--json` (the JSON stays the slice object); the `warn` rows inside the `import` and `migrate` reports, which are a table printed before the render line; the stderr advisories other commands write (for example the changelog reminders of `done` and `land`); the render line under `--print-id`.",
   "sections": [
     {
       "heading": "Why",
-      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261203-182253-9c64ceca, project slicer, item s479:\n\nhave promote print render output before the advisory warn lines so the warnings end the text output\n\nEvidence: with --render, promote text ends with \"rendered 3 file(s)\" after the warn: lines, so a reader scanning the tail misses the warnings"
+      "body": "Tool feedback from ork run ork-20261203-182253-9c64ceca on item s479: with `--render`, promote text ends with \"rendered 3 file(s)\" after the warn: lines, so a reader scanning the tail misses the warnings.\n\nReproduced with this checkout's code: a one-item outline whose Check names `gofmt -l ./engine` (a missing path), promoted with `--render` and with `--render --strict`. Both print, all on stdout:\n\n    promoted S01 -> .../.slicer/slices/S01.json\n    warn: S01 / Check: ./engine does not exist in the tree (in `gofmt -l ./engine`); fix the path\n    rendered 3 file(s)\n\nBoth lines are stdout, so this is ordering within one stream, not stdout against stderr. The warn lines are part of the text `cmd_promote` passes to `_emit`; the wrapper prints the render summary after the handler returns."
     },
     {
       "heading": "Files",
-      "body": ""
+      "body": "- `src/slicer/cli_common.py` — a new helper next to `_write_out` (`_write_out` at src/slicer/cli_common.py:81) for a text line that must end the output; the render wrapper `wrapped` (`wrapped` at src/slicer/cli_common.py:170) prints the held lines after `_print_render_summary` (`_print_render_summary` at src/slicer/cli_common.py:192) on the plain `--render` path and after `_mutate_strict` (`_mutate_strict` at src/slicer/cli_common.py:203) returns on the strict path.\n- `src/slicer/cli_track.py` — `cmd_promote` (`cmd_promote` at src/slicer/cli_track.py:299): `_emit` (`_emit` at src/slicer/cli_track.py:314) gets only the promoted line; each warn line goes through the new helper, text mode only.\n- `docs/commands.md` — the `promote` row (line 36): add that with `--render` the warn lines come after the rendered file count, so they end the output.\n- `tests/test_check.py` — new tests in `CheckLineTargetsTests`, next to `test_Promote_MissingCheckPath_PrintsWarningJsonUnchanged`."
     },
     {
       "heading": "Failing tests",
-      "body": ""
+      "body": "- `test_Promote_RenderWithWarnings_WarnLinesEndTheOutput` (tests/test_check.py): promote S01 from a draft whose Check names gofmt -l ./engine, with `--render`; exit 0; stdout lines are, in order, the promoted line, the rendered N file(s) line, then the warn line, which is the last line.\n- `test_Promote_RenderStrictWithWarnings_WarnLinesEndTheOutput` (tests/test_check.py): the same with `--render --strict`.\n\nGuards that pass before the change and must keep passing: `test_Promote_MissingCheckPath_PrintsWarningJsonUnchanged` (no `--render`: the warn line is last, `--json` has no warn text), and the existing `VagueAcceptanceTests` promote cases."
     },
     {
       "heading": "Implement",
-      "body": ""
+      "body": "1. In `cli_common.py` add `_write_last(args, line)`: when `args._render_follows` is true, append the line to `args._trailing`; otherwise call `_write_out(args, line)` (so the no-render path, including its `--strict` deferral rule, is unchanged). Docstring says why: a warning a reader must not miss ends the output, after the render summary.\n2. In `wrapped`, once `render_on` is known true, set `args._render_follows = True` before calling the handler. After the render summary has printed (plain path: after `_print_render_summary`; strict path: after `_mutate_strict` returns), print each line of `args._trailing` to stdout, then run the `--check` post-check as now. On the plain path's \"saved, but render failed\" branch, print the held lines before returning DRIFT, because the change landed. On the strict path a raised render failure prints nothing, as today. A handler that returns non-OK or sets `_no_change` prints its held lines before returning.\n3. In `cmd_promote`, `_emit(args, sl.to_dict(), text)` with the promoted line only; then, unless `args.json`, call `_write_last(args, line)` for each vague and target warn line, in the current order. JSON output is byte-for-byte unchanged.\n4. Docs row as listed. Never edit CHANGELOG.md.\n5. Changelog: `slicer changelog add s520 --category Fixed --text 'promote with --render now prints the rendered file count before its warn lines, so the warnings end the text output'`"
     },
     {
       "heading": "Check",
-      "body": ""
+      "body": "\n- `python3 -m unittest discover -s tests -t tests -k '*WarnLinesEndTheOutput*'` passes.\n- `python3 -m unittest discover -s tests -t tests -k test_check` passes.\n- `python3 -m unittest discover -s tests -t tests` passes.\n- `PYTHONPATH=src python3 -m slicer check` exits 0.\n- `git diff --check` prints nothing."
     },
     {
       "heading": "Git",
-      "body": ""
+      "body": "One commit on the slice branch; no merge or push."
     }
   ],
   "notes": []

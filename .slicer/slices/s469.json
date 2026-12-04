@@ -1,38 +1,40 @@
 {
   "id": "s469",
   "title": "slicer check should warn when a Files entry has an anchor that is not :N or :N-M, so the path is not silently dropped",
-  "lead": [],
+  "lead": [
+    "A backticked span in a slice's `files_section` names a path only when it is a bare path or a path with a `:N` or `:N-M` suffix. Any other anchor makes `paths.path_token` return None, and the path disappears from the item's paths without a word. `docs/design.md:890-896,2925-2929`, `src/a.py:12:30`, `src/a.py:L12` and `src/a.py::Cls` are examples. That path is then missing from `show --json` `paths`, `deps --overlap` and `plan-parallel` overlap, and from the Check-path exemption. This slice adds a `check` warning for each such span in a live slice. It also accepts the `:~N` and `:~N-M` anchors that `slicer refs` already documents (commands.md:54), so a valid reference no longer drops its path."
+  ],
   "depends_note": null,
   "findings_note": "",
   "size": "",
   "flags": [],
   "trees_note": "",
   "trees_plural": false,
-  "boundary": "**Not in this slice:**",
+  "boundary": "**Not in this slice:** reading the path out of a comma-list or other bad anchor and keeping it (the span still names no path; the warning says how to fix it); warnings in `promote`, `edit` or `show` text; checking that a Files path exists; spans in sections other than `files_section`; any change to `slicer refs`; done and retired slices.",
   "sections": [
     {
       "heading": "Why",
-      "body": "The reviewer reported this as tool feedback (deterministic-check) on slicer in ork run ork-20261118-130536-390b, project ork, item S398:\n\nslicer check should warn when a Files entry has an anchor that is not :N or :N-M, so the path is not silently dropped\n\nEvidence: S398 Files has `docs/design.md:890-896,2925-2929` and the slice's paths omit docs/design.md while slicer check passes"
+      "body": "A reviewer in ork run ork-20261118-130536-390b (item S398) found that S398's Files had `docs/design.md:890-896,2925-2929`, that the slice's paths left out docs/design.md, and that `slicer check` passed. Reproduced on main in a throwaway project with files_section set to Files. A Files body holding `docs/design.md:890-896,2925-2929`, `src/a.py:12`, `src/a.py:~60`, `src/a.py:12:30` and `src/a.py:L12` gives a `show --json` `paths` of only src/a.py, and `check` gives no warning about any of them. The cause is in `paths.py`. `_LINE_SUFFIX` (paths.py:18) strips only `:\\d+(?:-\\d+)?$`, and the `_TOKEN` fullmatch in `path_token` (paths.py:45) then refuses anything still holding a colon or comma. `refs._REF` accepts `path:~N`, and the `refs` row in docs/commands.md documents it, but `paths` drops the same span. None of this repository's open or started slices holds such a span today (checked over `list --json` and `show --json`), so the new warning adds no lines to this repository's `slicer check`."
     },
     {
       "heading": "Files",
-      "body": ""
+      "body": "- `src/slicer/paths.py` — `_LINE_SUFFIX` (paths.py:18) also accepts an optional `~` after the colon; new pure function `bad_anchors(body, *, top_level)` beside `extract` (paths.py:23); the module docstring and `extract`'s docstring mention the `~` form.\n- `src/slicer/check.py` — new `files_anchor_warnings(state)` beside `unspecified_warnings` (check.py:365); `run` (check.py:127) appends it right after `unspecified_warnings` (check.py:156).\n- `tests/test_paths.py` — new tests in `PathsTests` (test_paths.py:11).\n- `tests/test_check.py` — new class `FilesAnchorWarningTests` after `UnspecifiedWarningTests` (test_check.py:649).\n- `docs/commands.md` — the `check` row's \"It also warns (exit 0)\" list (commands.md:100).\n- `docs/agents.md` — the `check` row's `warnings` list (agents.md:668).\n- `docs/configuration.md` — the `files_section` row (configuration.md:131), which says which suffixes are dropped.\n- `landed-changed/s469.md` — written only by `slicer changelog add`."
     },
     {
       "heading": "Failing tests",
-      "body": ""
+      "body": "In `tests/test_paths.py`, class `PathsTests`:\n\n- `test_Extract_TildeLineAnchor_KeepsThePath`\n- `test_BadAnchors_CommaListAnchor_NamesSpanAndPath`\n- `test_BadAnchors_ColumnLetterAndDoubleColonAnchors_AreReported`\n- `test_BadAnchors_GoodAnchorsBarePathsAndNonPaths_AreNotReported`\n\nIn `tests/test_check.py`, class `FilesAnchorWarningTests`:\n\n- `test_Check_FilesCommaListAnchor_WarnsOnceAndExitsZero`\n- `test_Check_FilesGoodAnchors_NoAnchorWarning`\n- `test_Check_DoneOrRetiredSlice_NoAnchorWarning`\n- `test_Check_NoFilesSectionConfigured_NoAnchorWarning`"
     },
     {
       "heading": "Implement",
-      "body": ""
+      "body": "1. **Accept `:~N`.** Change `_LINE_SUFFIX` to `re.compile(r\":~?\\d+(?:-\\d+)?$\")` and update its comment. `extract` and `path_token` then keep `src/a.py` from `src/a.py:~60` and `src/a.py:~60-75`. This only adds paths that were dropped before. The `paths` key in `show --json` keeps its shape, and the warning in step 3 does not fire for these spans.\n\n2. **`paths.bad_anchors(body: str, *, top_level: Collection[str] = ()) -> list[tuple[str, str]]`.** Pure, no I/O, like the rest of the module. For each backticked span (`_SPAN`), in first-appearance order and once per distinct span, trim it the way `path_token` does. Report `(span, path)` when all three hold:\n   - `path_token(span, top_level=top_level)` is None;\n   - the span holds a `:`;\n   - `path_token(head, top_level=top_level)` is not None, where `head` is the text before the first `:`. That result is `path`.\n   This catches comma lists, `:12:30`, `:L12`, `::Cls` and `:` followed by prose. It leaves out URLs, because the head `https` is no path, and it leaves out spans whose head is not a path under `extract`'s rule. A span that `path_token` accepts is never reported.\n\n3. **`check.files_anchor_warnings(state) -> list[str]`.** It returns `[]` when `cfg.files_section` is empty. Otherwise it goes through items in index order and skips done and retired items (the same skip set as `vague_acceptance`, check.py:173-176), items with no slice, and items with no `files_section` section or an empty body. It lists the root names once (`{entry.name for entry in state.root.iterdir()}`), and only when some body is non-empty, the way `check_line_targets` does. For each `(span, path)` from `paths.bad_anchors` it emits:\n   `{id} / {files_section}: {span} has an anchor that is not :N or :N-M, so {path} is not in the item's paths; cite one range per span, such as {path}:N-M`\n   Lines come in index order, then span order. Append the result in `run` after `unspecified_warnings` (check.py:156). Warnings do not change `ok` or the exit code. The JSON `warnings` stays a list of strings, so the shape does not change.\n\n4. **Tests.**\n   - `test_paths.py` calls `paths.extract` and `paths.bad_anchors` directly on literal bodies. The comma-list test uses `docs/design.md:890-896,2925-2929` and expects `[(\"docs/design.md:890-896,2925-2929\", \"docs/design.md\")]`. The second test covers `src/a.py:12:30`, `src/a.py:L12` and `src/a.py::Cls`. The negative test covers `src/a.py`, `src/a.py:12`, `src/a.py:12-20`, `src/a.py:~60`, `https://example.com/x.py`, `files_section` and `a:b`.\n   - `test_check.py` builds a `support.TempRepo`, runs `init`, `config files_section Files`, `add`, `promote` and `edit ID --section Files --text ...`, then reads `check --json` and asserts exit 0. Assert the exact warning line by equality. Filter `warnings` to lines containing \"has an anchor\", because the stub also gets the s473 unspecified line. The done/retired test uses `done` (or `remove --reason`) on the item. The no-config test runs `config files_section ''`.\n\n5. **Docs.**\n   - `docs/commands.md` `check` row: add one sentence after the unspecified-slice sentence. It also warns (exit 0) for each backticked span in a live slice's `files_section` whose anchor is not `:N`, `:N-M` or the `~` forms, so its path is not in the item's paths, as `ID / FILES: SPAN has an anchor that is not :N or :N-M, ...`.\n   - `docs/agents.md` `check` row: add the same line to the `warnings` list, in that order.\n   - `docs/configuration.md` `files_section` row (configuration.md:131): \"A `:LINE` suffix ... is dropped\" becomes `:LINE`, `:A-B`, `:~LINE` or `:~A-B`, and add that a span with any other anchor (a comma list, `:LINE:COL`) names no path and `check` warns about it.\n\n6. **Changelog.** Run:\n   PYTHONPATH=src python3 -m slicer changelog add s469 --category Fixed --text 'slicer check warns when a Files span has an anchor that is not :N or :N-M, such as a comma list of ranges, because that path was silently left out of the item paths. A :~N anchor, which slicer refs accepts, now keeps its path. (s469)'"
     },
     {
       "heading": "Check",
-      "body": ""
+      "body": "- `python3 -m unittest discover -s tests -t tests -k '*test_paths*'` passes\n- `python3 -m unittest discover -s tests -t tests -k '*FilesAnchorWarning*'` passes\n- `python3 -m unittest discover -s tests -t tests -k '*CheckLineTargets*'` passes\n- `python3 tests/affected.py --run` passes\n- `python3 -m unittest discover -s tests -t tests` passes\n- `PYTHONPATH=src python3 -m slicer check` exits 0\n- `test -f landed-changed/s469.md` exits 0\n- `git diff --check` prints nothing"
     },
     {
       "heading": "Git",
-      "body": ""
+      "body": "One commit on the slice branch; no merge or push."
     }
   ],
   "notes": []
