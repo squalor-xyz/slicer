@@ -3217,3 +3217,4 @@
 {"when": "2026-12-04T12:54:53Z", "item": "s527", "action": "add", "from": "", "to": "open", "note": "when a slice's Files or paths names a changelog directory, check it against the configured changelog_entries_dir"}
 {"when": "2026-12-04T12:54:53Z", "item": "s527", "action": "promote", "from": "", "to": "", "note": ""}
 {"when": "2026-12-04T13:59:09Z", "item": "s493", "action": "status", "from": "review", "to": "done", "note": "Landed s493", "by": "Jon Robbins"}
+{"when": "2026-12-04T14:04:00Z", "item": "s500", "action": "status", "from": "review", "to": "done", "note": "Landed s500", "by": "Jon Robbins"}

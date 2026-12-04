@@ -27,7 +27,7 @@
 - No canonical database or home-directory state store: `~/.slicer/` is not a canonical
   state directory; canonical state stays in git-tracked JSON inside the checkout.
 
-514 items · — 30 · done 442 · retired 41 · review 1
+514 items · — 30 · done 443 · retired 41
 
 ## v1.23
 
@@ -40,7 +40,7 @@
 | 5 | [s496](slices/s496.md) | Report which check failed and offer a one-step fix when `slicer check` stops on a stale render of a slice other than the one being checked |  | - |  |  | done |
 | 6 | [s497](slices/s497.md) | show why `ready` is false, or say it is the slice's own readiness flag. |  | - |  |  | done |
 | 7 | [s499](slices/s499.md) | slicer start --render should not rewrite ROADMAP when the slice does not change the roadmap |  | - |  | invalid (owner decision 2026-12-03): start changes the item's status, which ROADMAP shows, so 2 lines change by design; render already skips byte-identical files (render.py:751-761); a large diff means the committed render was already stale | retired |
-| 8 | [s500](slices/s500.md) | Say in the relay prompt that slicer show does not accept --render or --strict, since those flags belong on start and edit |  | - |  |  | review |
+| 8 | [s500](slices/s500.md) | Say in the relay prompt that slicer show does not accept --render or --strict, since those flags belong on start and edit |  | - |  |  | done |
 
 ---
 

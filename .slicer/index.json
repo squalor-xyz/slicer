@@ -20531,7 +20531,7 @@
       "id": "s500",
       "title": "Say in the relay prompt that slicer show does not accept --render or --strict, since those flags belong on start and edit",
       "short_title": "Say in the relay prompt that slicer show does not accept --render or --strict, since those flags belong on start and edit",
-      "status": "review",
+      "status": "done",
       "has_slice": true,
       "depends_on": [],
       "note_records": [

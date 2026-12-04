@@ -19,3 +19,7 @@ Tick a box when the check is done, or delete the line. Write `-> SNNN` after a c
 ## s518 (run ork-20261203-172910-2cd6a582, 2026-12-03)
 
 - [ ] Run `PYTHONPATH=src python3 -m slicer relay-run stats --json` on this repo's
+
+## s500 (run ork-20261204-125455-9ae195b3, 2026-12-04)
+
+- [ ] Run slicer show s500 with --render --strict --json: it exits 2 with a usage error envelope whose message names slicer start and slicer edit.
