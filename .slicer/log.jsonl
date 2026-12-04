@@ -3329,3 +3329,5 @@
 {"when": "2026-12-04T23:13:29Z", "item": "s514", "action": "edit", "from": "", "to": "", "note": "Failing tests"}
 {"when": "2026-12-04T23:19:59Z", "item": "s514", "action": "note", "from": "", "to": "", "note": "check and promote now warn, while changelog_path is set, whe", "by": "Jon Robbins"}
 {"when": "2026-12-04T23:20:00Z", "item": "s514", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
+{"when": "2026-12-04T23:06:31Z", "item": "s542", "action": "add", "from": "", "to": "open", "note": "allow read-only slicer config KEY and slicer show ID --json --lean in the spec-check shell allowlist so a checker can confirm changelog_path and a cited slice's status"}
+{"when": "2026-12-04T23:06:32Z", "item": "s542", "action": "promote", "from": "", "to": "", "note": ""}
