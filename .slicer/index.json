@@ -20375,7 +20375,7 @@
       "id": "s496",
       "title": "Report which check failed and offer a one-step fix when `slicer check` stops on a stale render of a slice other than the one being checked",
       "short_title": "Report which check failed and offer a one-step fix when `slicer check` stops on a stale render of a slice other than the one being checked",
-      "status": "review",
+      "status": "done",
       "has_slice": true,
       "depends_on": [],
       "note_records": [
