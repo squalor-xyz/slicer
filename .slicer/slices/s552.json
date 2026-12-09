@@ -1,0 +1,39 @@
+{
+  "id": "s552",
+  "title": "slicer check should not warn on backticked Type.Field and heading spans in a Check section's acceptance-criteria prose",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261205-174821-fa18737a, project ork, item S1029:\n\nslicer check should not warn on backticked Type.Field and heading spans in a Check section's acceptance-criteria prose\n\nEvidence: slicer check warns \"S1029 / Check: VendorOut.Owner is not a command\" for spans in the Acceptance criteria lines, which the spec draft prompt now asks authors to write in backticks"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

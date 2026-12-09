@@ -1,0 +1,39 @@
+{
+  "id": "s577",
+  "title": "have `slicer check` summarize empty-section warnings on success",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261208-141700-9955286a, project ork, item S1585:\n\nhave `slicer check` summarize empty-section warnings on success\n\nEvidence: a successful run printed about 41KB of \"Implement, Check: empty\" warnings"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

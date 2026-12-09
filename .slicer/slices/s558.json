@@ -1,0 +1,39 @@
+{
+  "id": "s558",
+  "title": "warn when a slice's text says no changelog entry while adj 404 requires one",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The gate reported this as tool feedback (deterministic-check) on slicer in ork run ork-20261206-021013-4a59e3bd, project ork, item S1401:\n\nwarn when a slice's text says no changelog entry while adj 404 requires one\n\nEvidence: the S1401 Why section said \"no changelog entry\", and round 1 failed the gate for the missing landed-changed/S1401.md"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

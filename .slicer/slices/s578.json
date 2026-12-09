@@ -1,0 +1,39 @@
+{
+  "id": "s578",
+  "title": "let slicer check print a warning count by default and the full list only on request",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261208-150844-b6fade2c, project ork, item S1588:\n\nlet slicer check print a warning count by default and the full list only on request\n\nEvidence: slicer check printed 41.5KB, the preview being one empty Implement, Check warning per unrelated item"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

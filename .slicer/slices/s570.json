@@ -1,0 +1,39 @@
+{
+  "id": "s570",
+  "title": "keep roadmap renders out of a slice branch, or rewrite only the lines of the started slice",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261207-210052-59b09ba3, project ork, item S1504:\n\nkeep roadmap renders out of a slice branch, or rewrite only the lines of the started slice\n\nEvidence: slicer start S1504 --render left .slicer/render/ROADMAP.md and ROADMAP.html with 2113 changed lines each"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

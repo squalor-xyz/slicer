@@ -2,7 +2,7 @@
   "version": 3,
   "rows": [
     {
-      "id": "r3",
+      "id": "r22",
       "role": "implementer",
       "when": {
         "size": [],
@@ -10,17 +10,35 @@
         "importance": [],
         "urgency": [],
         "well_specified": null,
-        "split": false,
-        "sliver": null
+        "split": null,
+        "sliver": true
       },
-      "agent": "Claude Code",
-      "vendor": "Claude",
-      "model": "sonnet",
-      "reasoning": "high",
-      "note": "anything the rows above do not match"
+      "agent": "Codex",
+      "vendor": "OpenAI",
+      "model": "gpt-6.1-terra",
+      "reasoning": "medium",
+      "note": "first choice per sliver; after 2 gate fails: haiku high (u8) (owner 2026-12-07)"
     },
     {
-      "id": "r8",
+      "id": "r23",
+      "role": "implementer",
+      "when": {
+        "size": [],
+        "effort": [],
+        "importance": [],
+        "urgency": [],
+        "well_specified": null,
+        "split": null,
+        "sliver": true
+      },
+      "agent": "codex-local",
+      "vendor": "Local",
+      "model": "qwen3.6-35b-a3b",
+      "reasoning": "low",
+      "note": "when terra is out; after 2 gate fails: haiku high (u8). Proposed: first for slivers of a well-specified S/1, S/2 or M/1 parent (owner 2026-12-07)"
+    },
+    {
+      "id": "r24",
       "role": "implementer",
       "when": {
         "size": [],
@@ -34,56 +52,65 @@
       "agent": "Claude Code",
       "vendor": "Claude",
       "model": "haiku",
-      "reasoning": "xhigh",
-      "note": "per sliver"
+      "reasoning": "high",
+      "note": "after 2 gate fails: sonnet high (u8) (owner 2026-12-07)"
     },
     {
-      "id": "r1",
+      "id": "r25",
       "role": "implementer",
       "when": {
-        "size": [
-          "S",
-          "M"
-        ],
-        "effort": [
-          1
-        ],
+        "size": [],
+        "effort": [],
         "importance": [],
         "urgency": [],
-        "well_specified": true,
-        "split": false,
-        "sliver": null
+        "well_specified": null,
+        "split": null,
+        "sliver": true
       },
       "agent": "Claude Code",
       "vendor": "Claude",
-      "model": "haiku",
-      "reasoning": "xhigh",
-      "note": ""
+      "model": "sonnet",
+      "reasoning": "high",
+      "note": "escalation only, after a piece fails its gate twice (u8) (owner 2026-12-07)"
     },
     {
-      "id": "r2",
+      "id": "r26",
       "role": "implementer",
       "when": {
-        "size": [
-          "S"
-        ],
-        "effort": [
-          2
-        ],
+        "size": [],
+        "effort": [],
         "importance": [],
         "urgency": [],
-        "well_specified": true,
-        "split": false,
+        "well_specified": null,
+        "split": true,
         "sliver": null
       },
-      "agent": "Claude Code",
-      "vendor": "Claude",
-      "model": "haiku",
-      "reasoning": "xhigh",
-      "note": ""
+      "agent": "Codex",
+      "vendor": "OpenAI",
+      "model": "gpt-6.1-terra",
+      "reasoning": "medium",
+      "note": "first choice per split part; after 2 gate fails: haiku high (u8) (owner 2026-12-07)"
     },
     {
-      "id": "r7",
+      "id": "r27",
+      "role": "implementer",
+      "when": {
+        "size": [],
+        "effort": [],
+        "importance": [],
+        "urgency": [],
+        "well_specified": null,
+        "split": true,
+        "sliver": null
+      },
+      "agent": "codex-local",
+      "vendor": "Local",
+      "model": "qwen3.6-35b-a3b",
+      "reasoning": "low",
+      "note": "when terra is out; after 2 gate fails: haiku high (u8). Proposed: first for slivers of a well-specified S/1, S/2 or M/1 parent (owner 2026-12-07)"
+    },
+    {
+      "id": "r28",
       "role": "implementer",
       "when": {
         "size": [],
@@ -97,11 +124,11 @@
       "agent": "Claude Code",
       "vendor": "Claude",
       "model": "haiku",
-      "reasoning": "xhigh",
-      "note": "per part of a split slice"
+      "reasoning": "high",
+      "note": "after 2 gate fails: sonnet high (u8) (owner 2026-12-07)"
     },
     {
-      "id": "r9",
+      "id": "r29",
       "role": "implementer",
       "when": {
         "size": [],
@@ -109,39 +136,84 @@
         "importance": [],
         "urgency": [],
         "well_specified": null,
-        "split": null,
+        "split": true,
         "sliver": null
       },
-      "agent": "Codex",
-      "vendor": "OpenAI",
-      "model": "gpt-6.1-sol",
-      "reasoning": "medium",
-      "note": "sol medium, any slice: first choice (owner 2026-11-03); terra rows follow and the Claude rows are the fallback when Codex is out"
+      "agent": "Claude Code",
+      "vendor": "Claude",
+      "model": "sonnet",
+      "reasoning": "high",
+      "note": "escalation only, after a piece fails its gate twice (u8) (owner 2026-12-07)"
     },
     {
-      "id": "r21",
+      "id": "r30",
+      "role": "implementer",
+      "when": {
+        "size": [
+          "S"
+        ],
+        "effort": [
+          1,
+          2
+        ],
+        "importance": [],
+        "urgency": [],
+        "well_specified": true,
+        "split": false,
+        "sliver": false
+      },
+      "agent": "codex-local",
+      "vendor": "Local",
+      "model": "qwen3.6-35b-a3b",
+      "reasoning": "low",
+      "note": "first choice for a well-specified S/1 or S/2 whole slice, when slivering is impossible (u6) (owner 2026-12-07)"
+    },
+    {
+      "id": "r31",
       "role": "implementer",
       "when": {
         "size": [
           "M"
         ],
         "effort": [
-          2
+          1
         ],
         "importance": [],
         "urgency": [],
-        "well_specified": null,
-        "split": null,
-        "sliver": null
+        "well_specified": true,
+        "split": false,
+        "sliver": false
       },
-      "agent": "Codex",
-      "vendor": "OpenAI",
-      "model": "gpt-6.1-terra",
-      "reasoning": "xhigh",
-      "note": "terra xhigh, size M at effort 2 (owner 2026-11-03), ahead of terra high; Claude rows are the fallback"
+      "agent": "codex-local",
+      "vendor": "Local",
+      "model": "qwen3.6-35b-a3b",
+      "reasoning": "low",
+      "note": "first choice for a well-specified M/1 whole slice, when slivering is impossible (u6) (owner 2026-12-07)"
     },
     {
-      "id": "r19",
+      "id": "r32",
+      "role": "implementer",
+      "when": {
+        "size": [
+          "S"
+        ],
+        "effort": [
+          1
+        ],
+        "importance": [],
+        "urgency": [],
+        "well_specified": true,
+        "split": false,
+        "sliver": false
+      },
+      "agent": "Claude Code",
+      "vendor": "Claude",
+      "model": "haiku",
+      "reasoning": "high",
+      "note": "S/1 after local (owner 2026-12-07)"
+    },
+    {
+      "id": "r33",
       "role": "implementer",
       "when": {
         "size": [
@@ -155,17 +227,168 @@
         "importance": [],
         "urgency": [],
         "well_specified": null,
-        "split": null,
-        "sliver": null
+        "split": false,
+        "sliver": false
       },
       "agent": "Codex",
       "vendor": "OpenAI",
       "model": "gpt-6.1-terra",
       "reasoning": "high",
-      "note": "terra high, size S or M at effort 1 or 2 (owner 2026-11-03), after sol; Claude rows are the fallback"
+      "note": "S or M at effort 1-2, ahead of sol (owner 2026-12-07)"
     },
     {
-      "id": "r4",
+      "id": "r34",
+      "role": "implementer",
+      "when": {
+        "size": [
+          "S",
+          "M"
+        ],
+        "effort": [
+          1,
+          2
+        ],
+        "importance": [],
+        "urgency": [],
+        "well_specified": null,
+        "split": false,
+        "sliver": false
+      },
+      "agent": "Codex",
+      "vendor": "OpenAI",
+      "model": "gpt-6.1-sol",
+      "reasoning": "medium",
+      "note": "S or M at effort 1-2 (owner 2026-12-07); Codex sandbox cannot bind Unix sockets, so rerun socket-test packages outside it"
+    },
+    {
+      "id": "r35",
+      "role": "implementer",
+      "when": {
+        "size": [
+          "S"
+        ],
+        "effort": [
+          3
+        ],
+        "importance": [],
+        "urgency": [],
+        "well_specified": null,
+        "split": false,
+        "sliver": false
+      },
+      "agent": "Codex",
+      "vendor": "OpenAI",
+      "model": "gpt-6.1-sol",
+      "reasoning": "medium",
+      "note": "S/3 (owner 2026-12-07)"
+    },
+    {
+      "id": "r36",
+      "role": "implementer",
+      "when": {
+        "size": [
+          "M"
+        ],
+        "effort": [
+          3
+        ],
+        "importance": [],
+        "urgency": [],
+        "well_specified": null,
+        "split": false,
+        "sliver": false
+      },
+      "agent": "Codex",
+      "vendor": "OpenAI",
+      "model": "gpt-6.1-sol",
+      "reasoning": "high",
+      "note": "M/3 (owner 2026-12-07)"
+    },
+    {
+      "id": "r37",
+      "role": "implementer",
+      "when": {
+        "size": [
+          "L"
+        ],
+        "effort": [
+          1,
+          2
+        ],
+        "importance": [],
+        "urgency": [],
+        "well_specified": null,
+        "split": false,
+        "sliver": false
+      },
+      "agent": "Codex",
+      "vendor": "OpenAI",
+      "model": "gpt-6.1-sol",
+      "reasoning": "medium",
+      "note": "L at effort 1-2 (owner 2026-12-07)"
+    },
+    {
+      "id": "r38",
+      "role": "implementer",
+      "when": {
+        "size": [
+          "L"
+        ],
+        "effort": [
+          3
+        ],
+        "importance": [],
+        "urgency": [],
+        "well_specified": null,
+        "split": false,
+        "sliver": false
+      },
+      "agent": "Codex",
+      "vendor": "OpenAI",
+      "model": "gpt-6.1-sol",
+      "reasoning": "high",
+      "note": "L/3 (owner 2026-12-07)"
+    },
+    {
+      "id": "r39",
+      "role": "implementer",
+      "when": {
+        "size": [],
+        "effort": [],
+        "importance": [],
+        "urgency": [],
+        "well_specified": null,
+        "split": false,
+        "sliver": false
+      },
+      "agent": "Claude Code",
+      "vendor": "Claude",
+      "model": "sonnet",
+      "reasoning": "high",
+      "note": "fallback for every whole slice (owner 2026-12-07)"
+    },
+    {
+      "id": "r40",
+      "role": "implementer",
+      "when": {
+        "size": [],
+        "effort": [
+          3
+        ],
+        "importance": [],
+        "urgency": [],
+        "well_specified": null,
+        "split": false,
+        "sliver": false
+      },
+      "agent": "Claude Code",
+      "vendor": "Claude",
+      "model": "opus",
+      "reasoning": "medium",
+      "note": "effort 3 last resort, after sonnet high (owner 2026-12-07)"
+    },
+    {
+      "id": "r41",
       "role": "reviewer",
       "when": {
         "size": [],
@@ -180,135 +403,7 @@
       "vendor": "Claude",
       "model": "opus",
       "reasoning": "medium",
-      "note": ""
-    },
-    {
-      "id": "r5",
-      "role": "gate",
-      "when": {
-        "size": [],
-        "effort": [],
-        "importance": [],
-        "urgency": [],
-        "well_specified": null,
-        "split": null,
-        "sliver": null
-      },
-      "agent": "Claude Code",
-      "vendor": "Claude",
-      "model": "opus",
-      "reasoning": "medium",
-      "note": ""
-    },
-    {
-      "id": "r6",
-      "role": "architect",
-      "when": {
-        "size": [
-          "L"
-        ],
-        "effort": [],
-        "importance": [],
-        "urgency": [],
-        "well_specified": null,
-        "split": null,
-        "sliver": null
-      },
-      "agent": "Claude Code",
-      "vendor": "Claude",
-      "model": "opus",
-      "reasoning": "high",
-      "note": ""
-    },
-    {
-      "id": "r10",
-      "role": "orchestrator",
-      "when": {
-        "size": [],
-        "effort": [],
-        "importance": [],
-        "urgency": [],
-        "well_specified": null,
-        "split": null,
-        "sliver": null
-      },
-      "agent": "Claude Code",
-      "vendor": "Claude",
-      "model": "opus",
-      "reasoning": "high",
-      "note": "default orchestrator"
-    },
-    {
-      "id": "r11",
-      "role": "orchestrator",
-      "when": {
-        "size": [],
-        "effort": [],
-        "importance": [],
-        "urgency": [],
-        "well_specified": null,
-        "split": null,
-        "sliver": null
-      },
-      "agent": "Codex",
-      "vendor": "OpenAI",
-      "model": "gpt-6.1-sol",
-      "reasoning": "high",
-      "note": "alternate orchestrator"
-    },
-    {
-      "id": "r12",
-      "role": "implementer",
-      "when": {
-        "size": [],
-        "effort": [],
-        "importance": [],
-        "urgency": [],
-        "well_specified": null,
-        "split": null,
-        "sliver": null
-      },
-      "agent": "Codex",
-      "vendor": "OpenAI",
-      "model": "gpt-6.1-sol",
-      "reasoning": "low",
-      "note": "alternate implementer, sol low, any slice"
-    },
-    {
-      "id": "r13",
-      "role": "implementer",
-      "when": {
-        "size": [],
-        "effort": [],
-        "importance": [],
-        "urgency": [],
-        "well_specified": null,
-        "split": null,
-        "sliver": null
-      },
-      "agent": "Codex",
-      "vendor": "OpenAI",
-      "model": "gpt-6.1-sol",
-      "reasoning": "high",
-      "note": "alternate implementer, sol high, any slice"
-    },
-    {
-      "id": "r14",
-      "role": "implementer",
-      "when": {
-        "size": [],
-        "effort": [],
-        "importance": [],
-        "urgency": [],
-        "well_specified": null,
-        "split": null,
-        "sliver": null
-      },
-      "agent": "Codex",
-      "vendor": "OpenAI",
-      "model": "gpt-6.1-sol",
-      "reasoning": "xhigh",
-      "note": "alternate implementer, sol xhigh, any slice"
+      "note": "every slice; no high rows (owner 2026-12-07)"
     },
     {
       "id": "r18",
@@ -325,29 +420,11 @@
       "agent": "Claude Code",
       "vendor": "Claude",
       "model": "sonnet",
-      "reasoning": "high",
-      "note": "Spec check row (sonnet high)"
-    },
-    {
-      "id": "r15",
-      "role": "reviewer",
-      "when": {
-        "size": [],
-        "effort": [],
-        "importance": [],
-        "urgency": [],
-        "well_specified": null,
-        "split": null,
-        "sliver": null
-      },
-      "agent": "Grok",
-      "vendor": "xAI",
-      "model": "grok-4.7",
       "reasoning": "medium",
-      "note": "Grok reviewer, first choice (owner 2026-11-03); Claude opus (r4) is the fallback"
+      "note": "Spec check row (sonnet medium, owner 2026-12-07)"
     },
     {
-      "id": "r16",
+      "id": "r42",
       "role": "gate",
       "when": {
         "size": [],
@@ -358,14 +435,32 @@
         "split": null,
         "sliver": null
       },
-      "agent": "Grok",
-      "vendor": "xAI",
-      "model": "grok-4.7",
-      "reasoning": "medium",
-      "note": "Grok gate, first choice (owner 2026-11-03); Claude opus (r5) is the fallback"
+      "agent": "Claude Code",
+      "vendor": "Claude",
+      "model": "opus",
+      "reasoning": "low",
+      "note": ""
     },
     {
-      "id": "r17",
+      "id": "r43",
+      "role": "gate",
+      "when": {
+        "size": [],
+        "effort": [],
+        "importance": [],
+        "urgency": [],
+        "well_specified": null,
+        "split": null,
+        "sliver": null
+      },
+      "agent": "Codex",
+      "vendor": "OpenAI",
+      "model": "gpt-6.1-sol",
+      "reasoning": "medium",
+      "note": "fallback (owner 2026-12-07)"
+    },
+    {
+      "id": "r44",
       "role": "architect",
       "when": {
         "size": [
@@ -378,21 +473,39 @@
         "split": null,
         "sliver": null
       },
-      "agent": "Grok",
-      "vendor": "xAI",
-      "model": "grok-4.7",
+      "agent": "Claude Code",
+      "vendor": "Claude",
+      "model": "opus",
       "reasoning": "high",
-      "note": "Grok architect, size L, first choice (owner 2026-11-03); Claude opus (r6) is the fallback"
+      "note": "size L only"
+    },
+    {
+      "id": "r45",
+      "role": "orchestrator",
+      "when": {
+        "size": [],
+        "effort": [],
+        "importance": [],
+        "urgency": [],
+        "well_specified": null,
+        "split": null,
+        "sliver": null
+      },
+      "agent": "Claude Code",
+      "vendor": "Claude",
+      "model": "sonnet",
+      "reasoning": "medium",
+      "note": "the outer session the owner talks to orchestrates; ork's engine spawns roles itself; the owner may change its model (owner 2026-12-07)"
     }
   ],
   "rules": [
     {
-      "id": "u1",
-      "text": "A reviewer never wrote code in the slice it reviews."
+      "id": "u10",
+      "text": "The spec check before a wave runs the Spec check row (r18): one read-only pass over every ticked slice, answered in one sitting. It is a reviewer row that no lineup uses."
     },
     {
-      "id": "u2",
-      "text": "Rows for any role may be selected across vendors, automatically or by the owner; u1 still holds, so nobody who wrote code in a slice reviews or gates it."
+      "id": "u1",
+      "text": "A reviewer never wrote code in the slice it reviews."
     },
     {
       "id": "u3",
@@ -407,26 +520,34 @@
       "text": "Split a slice only into parts with disjoint files and their own tests; a slice too big for one implementer is two slices or a slivered slice."
     },
     {
-      "id": "u6",
-      "text": "The orchestrator reads a Haiku implementer's diff itself before review, and switches that role to Sonnet early when quality falls short."
+      "id": "u11",
+      "text": "Sliver a slice only at effort 1, or at effort 2 when every sliver is effort 1; never at effort 3 (slicer relay contract). Propose slivers for every eligible slice; a well-specified size S effort 1 slice is always slivered, so the local model gets less at once (owner 2026-12-07). Whole-slice rows apply when slivering is impossible."
     },
     {
-      "id": "u7",
-      "text": "Sliver a slice only at effort 1, or at effort 2 when every sliver is effort 1; never at effort 3."
+      "id": "u12",
+      "text": "Slivers share the parent's worktree and branch, run one after another, and land once (record 124); `ork run PARENT --slivers` runs the chain."
     },
     {
-      "id": "u8",
-      "text": "Slivers with disjoint files and their own tests may run in parallel, at most 3 at once; the rest run in order."
+      "id": "u13",
+      "text": "Rows are tried in order when a vendor is out, out of credits, or the role exits with an infrastructure error. A sliver, split part or whole slice that fails its gate twice moves up, never down: codex-local to haiku high to terra medium to sonnet high for pieces; a whole slice moves to the next cloud row, then sonnet high, then (effort 3) opus medium (owner 2026-12-07; ork support proposed)."
     },
     {
-      "id": "u9",
-      "text": "A sliver that fails its gate twice, or whose diff falls short of the orchestrator's check, moves to the next model up (haiku to sonnet high)."
+      "id": "u14",
+      "text": "Before a local row escalates, the orchestrator checks whether the failure came from the local setup (context, tools, permissions); if so it fixes that and retries first (owner 2026-12-07)."
     },
     {
-      "id": "u10",
-      "text": "The spec check before a wave runs the Spec check row (r18): one read-only pass over every ticked slice, answered in one sitting. It is a reviewer row that no lineup uses."
+      "id": "u15",
+      "text": "Local models implement only; they never review, spec-check, gate or run the UI pass (context too small, owner 2026-12-07)."
+    },
+    {
+      "id": "u16",
+      "text": "Proposed: when codex runs out of credits it is marked out for 2 hours, not 60 minutes (owner 2026-12-07; needs an ork slice)."
+    },
+    {
+      "id": "u17",
+      "text": "Proposed: a spec writer (opus medium) fleshes out a slice the spec check finds not well specified (u4), writes specs ahead and carves slivers; it edits specs only, never code, and is not a spec-check fallback (owner 2026-12-07; needs an ork slice before it gets a row)."
     }
   ],
-  "next_row": 22,
-  "next_rule": 11
+  "next_row": 46,
+  "next_rule": 18
 }

@@ -1,0 +1,39 @@
+{
+  "id": "s562",
+  "title": "slicer check warns on a backticked non-command such as SLUG: PROPOSAL in a Check section, which the spec's Failing tests and Check both quote; accept a quoted-literal marker or skip spans in the acceptance-criteria part",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261206-133005-9c9801f0, project ork, item S1331:\n\nslicer check warns on a backticked non-command such as SLUG: PROPOSAL in a Check section, which the spec's Failing tests and Check both quote; accept a quoted-literal marker or skip spans in the acceptance-criteria part\n\nEvidence: warn: S1331 / Check: SLUG: is not a command (in `SLUG: PROPOSAL`)"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

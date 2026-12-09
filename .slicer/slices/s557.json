@@ -1,0 +1,39 @@
+{
+  "id": "s557",
+  "title": "slicer check could warn when a slice says no changelog entry while the project requires one per slice (adj 404)",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (deterministic-check) on slicer in ork run ork-20261206-021013-4a59e3bd, project ork, item S1401:\n\nslicer check could warn when a slice says no changelog entry while the project requires one per slice (adj 404)\n\nEvidence: the S1401 spec Why says \"no changelog entry\", and the gate failed round 1 for the missing landed-changed/S1401.md"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

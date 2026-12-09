@@ -1,0 +1,39 @@
+{
+  "id": "s561",
+  "title": "do not warn that plain backticked words in a Check acceptance-criteria bullet are not commands",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The reviewer reported this as tool feedback (friction) on slicer in ork run ork-20261206-133034-8c8a20f6, project ork, item S1420:\n\ndo not warn that plain backticked words in a Check acceptance-criteria bullet are not commands\n\nEvidence: slicer check warns \"S1420 / Check: projects.json is not a command (in `projects.json`)\" for backticks inside the Acceptance criteria prose, not in the Commands list"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

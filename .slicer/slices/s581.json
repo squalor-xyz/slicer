@@ -1,0 +1,39 @@
+{
+  "id": "s581",
+  "title": "let slicer check filter its warnings to one slice id",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The reviewer reported this as tool feedback (friction) on slicer in ork run ork-20261209-040104-669ef50b, project ork, item S1226:\n\nlet slicer check filter its warnings to one slice id\n\nEvidence: slicer check printed 43KB of warnings about other slices, which hides any warning about the slice under review"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

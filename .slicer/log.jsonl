@@ -3332,3 +3332,167 @@
 {"when": "2026-12-04T23:06:31Z", "item": "s542", "action": "add", "from": "", "to": "open", "note": "allow read-only slicer config KEY and slicer show ID --json --lean in the spec-check shell allowlist so a checker can confirm changelog_path and a cited slice's status"}
 {"when": "2026-12-04T23:06:32Z", "item": "s542", "action": "promote", "from": "", "to": "", "note": ""}
 {"when": "2026-12-04T23:22:33Z", "item": "s514", "action": "status", "from": "review", "to": "done", "note": "Landed s514", "by": "Jon Robbins"}
+{"when": "2026-12-05T00:12:52Z", "item": "s543", "action": "add", "from": "", "to": "open", "note": "let slicer edit --text accept an escaped apostrophe or read the body from stdin so Files text need not be reworded"}
+{"when": "2026-12-05T00:12:52Z", "item": "s543", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-05T01:11:13Z", "item": "s544", "action": "add", "from": "", "to": "open", "note": "have slicer start say which render files it regenerated and why they were stale, or regenerate them in a separate commit-ready step, so the slice diff does not carry thousands of unrelated ROADMAP lines"}
+{"when": "2026-12-05T01:11:13Z", "item": "s544", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-05T01:59:33Z", "item": "s545", "action": "add", "from": "", "to": "open", "note": "slicer start should not regenerate unrelated stale ROADMAP renders inside a slice worktree, or should say so before writing"}
+{"when": "2026-12-05T01:59:34Z", "item": "s545", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-05T01:59:34Z", "item": "s545", "action": "note", "from": "", "to": "", "note": "possible duplicate of s539", "by": "Jon Robbins"}
+{"when": "2026-12-05T09:57:47Z", "item": "s546", "action": "add", "from": "", "to": "open", "note": "slicer start in a worktree should not rewrite whole render files when only one item changed, so the slice diff stays reviewable"}
+{"when": "2026-12-05T09:57:47Z", "item": "s546", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-05T12:57:57Z", "item": "s547", "action": "add", "from": "", "to": "open", "note": "allow `slicer --root WORKTREE show ID --json --lean` in the spec-check allowlist the same as the plain form, or tell the brief to use the plain form"}
+{"when": "2026-12-05T12:57:57Z", "item": "s547", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-05T14:04:16Z", "item": "s548", "action": "add", "from": "", "to": "open", "note": "let slicer check take a flag that limits its warnings to one item, so a slice's check output is not 200 lines of other items' warnings"}
+{"when": "2026-12-05T14:04:16Z", "item": "s548", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-05T15:22:35Z", "item": "s549", "action": "add", "from": "", "to": "open", "note": "skip backticked spans in a Check section's Acceptance criteria block in slicer's Check lint, matching ork's adj 448 split"}
+{"when": "2026-12-05T15:22:36Z", "item": "s549", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-05T15:36:19Z", "item": "s550", "action": "add", "from": "", "to": "open", "note": "do not warn on backticked non-command spans in Check acceptance-criteria bullets, or have the spec writer avoid them"}
+{"when": "2026-12-05T15:36:19Z", "item": "s550", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-05T15:38:33Z", "item": "s551", "action": "add", "from": "", "to": "open", "note": "allow format examples in backticks in a Check's acceptance-criteria lines, or have spec-check rewrite them as plain words"}
+{"when": "2026-12-05T15:38:33Z", "item": "s551", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-05T17:56:14Z", "item": "s552", "action": "add", "from": "", "to": "open", "note": "slicer check should not warn on backticked Type.Field and heading spans in a Check section's acceptance-criteria prose"}
+{"when": "2026-12-05T17:56:14Z", "item": "s552", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-05T19:44:12Z", "item": "s553", "action": "add", "from": "", "to": "open", "note": "slicer check could offer a flag that limits warnings to the item being checked, so a role sees only its own slice's warnings"}
+{"when": "2026-12-05T19:44:12Z", "item": "s553", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-05T22:17:27Z", "item": "s554", "action": "add", "from": "", "to": "open", "note": "port `slicer check` stale-render detection to slicer-go so parity probes can detect stale renders directly"}
+{"when": "2026-12-05T22:17:27Z", "item": "s554", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-05T23:12:40Z", "item": "s555", "action": "add", "from": "", "to": "open", "note": "slicer check should not warn on backticked code identifiers inside the acceptance-criteria prose of Check, only on command lines"}
+{"when": "2026-12-05T23:12:40Z", "item": "s555", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-05T23:14:24Z", "item": "s556", "action": "add", "from": "", "to": "open", "note": "slicer check should not warn on backticked shell symbols in Check acceptance-criteria prose, only on Commands lines"}
+{"when": "2026-12-05T23:14:24Z", "item": "s556", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-05T23:14:24Z", "item": "s556", "action": "note", "from": "", "to": "", "note": "possible duplicate of s555", "by": "Jon Robbins"}
+{"when": "2026-12-06T02:23:59Z", "item": "s557", "action": "add", "from": "", "to": "open", "note": "slicer check could warn when a slice says no changelog entry while the project requires one per slice (adj 404)"}
+{"when": "2026-12-06T02:23:59Z", "item": "s557", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-06T02:26:57Z", "item": "s558", "action": "add", "from": "", "to": "open", "note": "warn when a slice's text says no changelog entry while adj 404 requires one"}
+{"when": "2026-12-06T02:26:57Z", "item": "s558", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-06T02:26:58Z", "item": "s558", "action": "note", "from": "", "to": "", "note": "possible duplicate of s557", "by": "Jon Robbins"}
+{"when": "2026-12-06T03:58:22Z", "item": "s559", "action": "add", "from": "", "to": "open", "note": "do not warn that flag or file-name spans inside a Check acceptance-criteria bullet are not commands"}
+{"when": "2026-12-06T03:58:22Z", "item": "s559", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-06T04:35:13Z", "item": "s560", "action": "add", "from": "", "to": "open", "note": "slicer check could take a flag that prints only the warnings for the named slice, so a role's check output stays small"}
+{"when": "2026-12-06T04:35:13Z", "item": "s560", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-06T13:56:23Z", "item": "s561", "action": "add", "from": "", "to": "open", "note": "do not warn that plain backticked words in a Check acceptance-criteria bullet are not commands"}
+{"when": "2026-12-06T13:56:23Z", "item": "s561", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-06T15:16:13Z", "item": "s562", "action": "add", "from": "", "to": "open", "note": "slicer check warns on a backticked non-command such as SLUG: PROPOSAL in a Check section, which the spec's Failing tests and Check both quote; accept a quoted-literal marker or skip spans in the acceptance-criteria part"}
+{"when": "2026-12-06T15:16:13Z", "item": "s562", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-07T02:49:11Z", "item": "s563", "action": "add", "from": "", "to": "open", "note": "let slicer check limit its warnings to one item or print a count for the rest"}
+{"when": "2026-12-07T02:49:11Z", "item": "s563", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-07T03:16:56Z", "item": "s564", "action": "add", "from": "", "to": "open", "note": "have `slicer find` search item notes, or say that it does not"}
+{"when": "2026-12-07T03:16:57Z", "item": "s564", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-07T05:36:58Z", "item": "s565", "action": "add", "from": "", "to": "open", "note": "let slicer check limit its warnings to one item"}
+{"when": "2026-12-07T05:36:58Z", "item": "s565", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-07T05:36:58Z", "item": "s565", "action": "note", "from": "", "to": "", "note": "possible duplicate of s563", "by": "Jon Robbins"}
+{"when": "2026-12-07T12:14:19Z", "item": "s566", "action": "add", "from": "", "to": "open", "note": "have check summarize repeated empty-section warnings so errors and the result are visible"}
+{"when": "2026-12-07T12:14:19Z", "item": "s566", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-07T17:17:58Z", "item": "s567", "action": "add", "from": "", "to": "open", "note": "warn when a spec's Implement names another open slice's work and the slice records no dependency on it"}
+{"when": "2026-12-07T17:17:58Z", "item": "s567", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-07T19:17:56Z", "item": "s568", "action": "add", "from": "", "to": "open", "note": "let `slicer check` summarize the unspecified-slice warnings in one line unless asked for all"}
+{"when": "2026-12-07T19:17:57Z", "item": "s568", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r3", "action": "relay-roles", "from": "", "to": "implementer", "note": "remove"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r8", "action": "relay-roles", "from": "", "to": "implementer", "note": "remove"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r1", "action": "relay-roles", "from": "", "to": "implementer", "note": "remove"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r2", "action": "relay-roles", "from": "", "to": "implementer", "note": "remove"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r7", "action": "relay-roles", "from": "", "to": "implementer", "note": "remove"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r9", "action": "relay-roles", "from": "", "to": "implementer", "note": "remove"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r21", "action": "relay-roles", "from": "", "to": "implementer", "note": "remove"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r19", "action": "relay-roles", "from": "", "to": "implementer", "note": "remove"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r4", "action": "relay-roles", "from": "", "to": "reviewer", "note": "remove"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r5", "action": "relay-roles", "from": "", "to": "gate", "note": "remove"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r6", "action": "relay-roles", "from": "", "to": "architect", "note": "remove"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r10", "action": "relay-roles", "from": "", "to": "orchestrator", "note": "remove"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r11", "action": "relay-roles", "from": "", "to": "orchestrator", "note": "remove"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r12", "action": "relay-roles", "from": "", "to": "implementer", "note": "remove"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r13", "action": "relay-roles", "from": "", "to": "implementer", "note": "remove"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r14", "action": "relay-roles", "from": "", "to": "implementer", "note": "remove"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r15", "action": "relay-roles", "from": "", "to": "reviewer", "note": "remove"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r16", "action": "relay-roles", "from": "", "to": "gate", "note": "remove"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r17", "action": "relay-roles", "from": "", "to": "architect", "note": "remove"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r22", "action": "relay-roles", "from": "", "to": "implementer", "note": "add"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r23", "action": "relay-roles", "from": "", "to": "implementer", "note": "add"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r24", "action": "relay-roles", "from": "", "to": "implementer", "note": "add"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r25", "action": "relay-roles", "from": "", "to": "implementer", "note": "add"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r26", "action": "relay-roles", "from": "", "to": "implementer", "note": "add"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r27", "action": "relay-roles", "from": "", "to": "implementer", "note": "add"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r28", "action": "relay-roles", "from": "", "to": "implementer", "note": "add"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r29", "action": "relay-roles", "from": "", "to": "implementer", "note": "add"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r30", "action": "relay-roles", "from": "", "to": "implementer", "note": "add"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r31", "action": "relay-roles", "from": "", "to": "implementer", "note": "add"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r32", "action": "relay-roles", "from": "", "to": "implementer", "note": "add"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r33", "action": "relay-roles", "from": "", "to": "implementer", "note": "add"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r34", "action": "relay-roles", "from": "", "to": "implementer", "note": "add"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r35", "action": "relay-roles", "from": "", "to": "implementer", "note": "add"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r36", "action": "relay-roles", "from": "", "to": "implementer", "note": "add"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r37", "action": "relay-roles", "from": "", "to": "implementer", "note": "add"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r38", "action": "relay-roles", "from": "", "to": "implementer", "note": "add"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r39", "action": "relay-roles", "from": "", "to": "implementer", "note": "add"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r40", "action": "relay-roles", "from": "", "to": "implementer", "note": "add"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r41", "action": "relay-roles", "from": "", "to": "reviewer", "note": "add"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r42", "action": "relay-roles", "from": "", "to": "gate", "note": "add"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r43", "action": "relay-roles", "from": "", "to": "gate", "note": "add"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r44", "action": "relay-roles", "from": "", "to": "architect", "note": "add"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r45", "action": "relay-roles", "from": "", "to": "orchestrator", "note": "add"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r22", "action": "relay-roles", "from": "2", "to": "1", "note": "move"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r23", "action": "relay-roles", "from": "3", "to": "2", "note": "move"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r24", "action": "relay-roles", "from": "4", "to": "3", "note": "move"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r25", "action": "relay-roles", "from": "5", "to": "4", "note": "move"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r26", "action": "relay-roles", "from": "6", "to": "5", "note": "move"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r27", "action": "relay-roles", "from": "7", "to": "6", "note": "move"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r28", "action": "relay-roles", "from": "8", "to": "7", "note": "move"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r29", "action": "relay-roles", "from": "9", "to": "8", "note": "move"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r30", "action": "relay-roles", "from": "10", "to": "9", "note": "move"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r31", "action": "relay-roles", "from": "11", "to": "10", "note": "move"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r32", "action": "relay-roles", "from": "12", "to": "11", "note": "move"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r33", "action": "relay-roles", "from": "13", "to": "12", "note": "move"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r34", "action": "relay-roles", "from": "14", "to": "13", "note": "move"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r35", "action": "relay-roles", "from": "15", "to": "14", "note": "move"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r36", "action": "relay-roles", "from": "16", "to": "15", "note": "move"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r37", "action": "relay-roles", "from": "17", "to": "16", "note": "move"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r38", "action": "relay-roles", "from": "18", "to": "17", "note": "move"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r39", "action": "relay-roles", "from": "19", "to": "18", "note": "move"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r40", "action": "relay-roles", "from": "20", "to": "19", "note": "move"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.r41", "action": "relay-roles", "from": "21", "to": "20", "note": "move"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.u2", "action": "relay-roles", "from": "", "to": "", "note": "rule-remove"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.u6", "action": "relay-roles", "from": "", "to": "", "note": "rule-remove"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.u7", "action": "relay-roles", "from": "", "to": "", "note": "rule-remove"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.u8", "action": "relay-roles", "from": "", "to": "", "note": "rule-remove"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.u9", "action": "relay-roles", "from": "", "to": "", "note": "rule-remove"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.u11", "action": "relay-roles", "from": "", "to": "", "note": "rule-add"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.u12", "action": "relay-roles", "from": "", "to": "", "note": "rule-add"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.u13", "action": "relay-roles", "from": "", "to": "", "note": "rule-add"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.u14", "action": "relay-roles", "from": "", "to": "", "note": "rule-add"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.u15", "action": "relay-roles", "from": "", "to": "", "note": "rule-add"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.u16", "action": "relay-roles", "from": "", "to": "", "note": "rule-add"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.u17", "action": "relay-roles", "from": "", "to": "", "note": "rule-add"}
+{"when": "2026-12-07T20:11:33Z", "item": "relay-roles.u10", "action": "relay-roles", "from": "5", "to": "1", "note": "rule-move"}
+{"when": "2026-12-07T20:11:39Z", "item": "relay-roles.r18", "action": "relay-roles", "from": "", "to": "reasoning,note", "note": "set"}
+{"when": "2026-12-07T20:36:18Z", "item": "s569", "action": "add", "from": "", "to": "open", "note": "have slicer check summarize unspecified-slice warnings so the result line stays visible"}
+{"when": "2026-12-07T20:36:18Z", "item": "s569", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-07T21:15:53Z", "item": "s570", "action": "add", "from": "", "to": "open", "note": "keep roadmap renders out of a slice branch, or rewrite only the lines of the started slice"}
+{"when": "2026-12-07T21:15:53Z", "item": "s570", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-07T21:15:54Z", "item": "s571", "action": "add", "from": "", "to": "open", "note": "let slicer check take a slice ID or summarize unspecified-slice warnings to one line"}
+{"when": "2026-12-07T21:15:54Z", "item": "s571", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-07T21:15:54Z", "item": "s571", "action": "note", "from": "", "to": "", "note": "possible duplicate of s568", "by": "Jon Robbins"}
+{"when": "2026-12-07T22:50:58Z", "item": "s572", "action": "add", "from": "", "to": "open", "note": "add a slice filter, such as `slicer check --slice S1502`, so the output shows that slice's findings only"}
+{"when": "2026-12-07T22:50:58Z", "item": "s572", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-08T00:35:12Z", "item": "s573", "action": "add", "from": "", "to": "open", "note": "add a summary or exit-status-only mode to slicer check so a clean run does not print every warning"}
+{"when": "2026-12-08T00:35:13Z", "item": "s573", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-08T03:22:32Z", "item": "s574", "action": "add", "from": "", "to": "open", "note": "have `slicer start --render` not regenerate unrelated render files in the worktree, or list them in its output as a separate step"}
+{"when": "2026-12-08T03:22:32Z", "item": "s574", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-08T13:23:27Z", "item": "s575", "action": "add", "from": "", "to": "open", "note": "make `slicer check` print only the non-pass lines for the slice being checked, or summarize the other slices' `warn:` lines as a count"}
+{"when": "2026-12-08T13:23:27Z", "item": "s575", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-08T14:50:05Z", "item": "s576", "action": "add", "from": "", "to": "open", "note": "let `slicer check` summarize warnings for other slices, so a run sees its own result without a long listing"}
+{"when": "2026-12-08T14:50:05Z", "item": "s576", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-08T14:57:45Z", "item": "s577", "action": "add", "from": "", "to": "open", "note": "have `slicer check` summarize empty-section warnings on success"}
+{"when": "2026-12-08T14:57:45Z", "item": "s577", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-08T14:57:45Z", "item": "s577", "action": "note", "from": "", "to": "", "note": "possible duplicate of s566", "by": "Jon Robbins"}
+{"when": "2026-12-08T15:16:50Z", "item": "s578", "action": "add", "from": "", "to": "open", "note": "let slicer check print a warning count by default and the full list only on request"}
+{"when": "2026-12-08T15:16:50Z", "item": "s578", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-08T19:59:13Z", "item": "s579", "action": "add", "from": "", "to": "open", "note": "Do not treat bullet lines in a spec's Check section as commands, or say which lines are commands"}
+{"when": "2026-12-08T19:59:13Z", "item": "s579", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-09T03:20:10Z", "item": "s580", "action": "add", "from": "", "to": "open", "note": "`slicer check` prints a warning per backticked span in every slice's Check, which buries the output"}
+{"when": "2026-12-09T03:20:11Z", "item": "s580", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-09T04:43:44Z", "item": "s581", "action": "add", "from": "", "to": "open", "note": "let slicer check filter its warnings to one slice id"}
+{"when": "2026-12-09T04:43:44Z", "item": "s581", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-09T04:43:44Z", "item": "s581", "action": "note", "from": "", "to": "", "note": "possible duplicate of s565, s571", "by": "Jon Robbins"}
+{"when": "2026-12-09T20:53:37Z", "item": "s582", "action": "add", "from": "", "to": "open", "note": "make `slicer check` print a one-line summary and put the per-slice warnings behind a flag"}
+{"when": "2026-12-09T20:53:37Z", "item": "s582", "action": "promote", "from": "", "to": "", "note": ""}

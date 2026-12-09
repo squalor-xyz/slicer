@@ -1,0 +1,39 @@
+{
+  "id": "s543",
+  "title": "let slicer edit --text accept an escaped apostrophe or read the body from stdin so Files text need not be reworded",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261204-235744-b8c25c88, project ork, item S1103:\n\nlet slicer edit --text accept an escaped apostrophe or read the body from stdin so Files text need not be reworded\n\nEvidence: had to change \"the static page's pointer\" to \"the static page pointer\" in S1103 Files to keep the single-quoted --text form"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

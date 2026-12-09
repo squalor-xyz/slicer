@@ -1,0 +1,39 @@
+{
+  "id": "s573",
+  "title": "add a summary or exit-status-only mode to slicer check so a clean run does not print every warning",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261207-235555-4da8c535, project ork, item S1553:\n\nadd a summary or exit-status-only mode to slicer check so a clean run does not print every warning\n\nEvidence: slicer check --root on this worktree printed about 38.5KB of warn lines for other slices with no summary line in view."
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

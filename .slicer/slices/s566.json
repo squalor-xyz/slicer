@@ -1,0 +1,39 @@
+{
+  "id": "s566",
+  "title": "have check summarize repeated empty-section warnings so errors and the result are visible",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261207-120208-6b93d6ac, project ork, item S1482:\n\nhave check summarize repeated empty-section warnings so errors and the result are visible\n\nEvidence: slicer check printed 32.2KB of warnings in this worktree"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

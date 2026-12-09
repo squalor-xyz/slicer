@@ -1,0 +1,39 @@
+{
+  "id": "s551",
+  "title": "allow format examples in backticks in a Check's acceptance-criteria lines, or have spec-check rewrite them as plain words",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The reviewer reported this as tool feedback (friction) on slicer in ork run ork-20261205-151700-ae24ad79, project ork, item S960:\n\nallow format examples in backticks in a Check's acceptance-criteria lines, or have spec-check rewrite them as plain words\n\nEvidence: slicer check warns \"S960 / Check: MM-DD is not a command (in `MM-DD HH:MM`)\" and \"outage_axis is not a command\""
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

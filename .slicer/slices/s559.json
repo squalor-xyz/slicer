@@ -1,0 +1,39 @@
+{
+  "id": "s559",
+  "title": "do not warn that flag or file-name spans inside a Check acceptance-criteria bullet are not commands",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The reviewer reported this as tool feedback (friction) on slicer in ork run ork-20261206-034305-9def6c56, project ork, item S1418:\n\ndo not warn that flag or file-name spans inside a Check acceptance-criteria bullet are not commands\n\nEvidence: slicer check warns \"S1418 / Check: -renders is not a command\" for prose text under \"Acceptance criteria:\", not for command lines"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

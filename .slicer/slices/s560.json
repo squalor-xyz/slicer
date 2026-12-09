@@ -1,0 +1,39 @@
+{
+  "id": "s560",
+  "title": "slicer check could take a flag that prints only the warnings for the named slice, so a role's check output stays small",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The reviewer reported this as tool feedback (friction) on slicer in ork run ork-20261206-042353-ddafc7b6, project ork, item S1381:\n\nslicer check could take a flag that prints only the warnings for the named slice, so a role's check output stays small\n\nEvidence: slicer check --root WORKTREE printed over 230 warning lines, all about unspecified items except one for S1381"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

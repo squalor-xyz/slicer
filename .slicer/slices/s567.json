@@ -1,0 +1,39 @@
+{
+  "id": "s567",
+  "title": "warn when a spec's Implement names another open slice's work and the slice records no dependency on it",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The spec-check reported this as tool feedback (deterministic-check) on slicer in spec check of S1498, project ork, item S1498:\n\nwarn when a spec's Implement names another open slice's work and the slice records no dependency on it\n\nEvidence: S1498 Implement steps 4 and 5 rely on the --static rule and bullet of S1496; slicer deps S1498 lists only dependents, and S1496's dependents are S1497 and S1499"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

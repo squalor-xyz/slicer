@@ -1,0 +1,39 @@
+{
+  "id": "s556",
+  "title": "slicer check should not warn on backticked shell symbols in Check acceptance-criteria prose, only on Commands lines",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261205-230604-68fc9658, project ork, item S1364:\n\nslicer check should not warn on backticked shell symbols in Check acceptance-criteria prose, only on Commands lines\n\nEvidence: slicer check warned S1364 / Check: > is not a command (in `>`), and the same for >>, -c, -e, ~ and $HOME, all from acceptance-criteria prose."
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

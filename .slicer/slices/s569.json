@@ -1,0 +1,39 @@
+{
+  "id": "s569",
+  "title": "have slicer check summarize unspecified-slice warnings so the result line stays visible",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261207-202220-3d902c5c, project ork, item S1501:\n\nhave slicer check summarize unspecified-slice warnings so the result line stays visible\n\nEvidence: slicer check in S1501 printed 36.6KB of warnings and the harness truncated it"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

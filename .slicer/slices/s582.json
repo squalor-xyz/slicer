@@ -1,0 +1,39 @@
+{
+  "id": "s582",
+  "title": "make `slicer check` print a one-line summary and put the per-slice warnings behind a flag",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261209-200104-1c5ad42d, project ork, item S1623:\n\nmake `slicer check` print a one-line summary and put the per-slice warnings behind a flag\n\nEvidence: `slicer check --root ...` on the S1623 worktree printed about 41.9 KB of `warn: SNNNN / Implement, Check: empty` lines for other slices, so the result was not visible in the tool output"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

@@ -1,0 +1,39 @@
+{
+  "id": "s546",
+  "title": "slicer start in a worktree should not rewrite whole render files when only one item changed, so the slice diff stays reviewable",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261205-094821-67288c13, project ork, item S949:\n\nslicer start in a worktree should not rewrite whole render files when only one item changed, so the slice diff stays reviewable\n\nEvidence: slicer start S949 printed \"regenerated stale render files before this write: ROADMAP.html, ROADMAP.md\" and left 2114-line diffs in each"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

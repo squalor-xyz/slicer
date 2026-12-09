@@ -1,0 +1,39 @@
+{
+  "id": "s548",
+  "title": "let slicer check take a flag that limits its warnings to one item, so a slice's check output is not 200 lines of other items' warnings",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261205-135608-29fedd19, project ork, item S1261:\n\nlet slicer check take a flag that limits its warnings to one item, so a slice's check output is not 200 lines of other items' warnings\n\nEvidence: slicer check in this worktree printed about 200 warn lines, none about S1261, ending with \"check passed with warnings\""
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

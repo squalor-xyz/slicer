@@ -1,0 +1,39 @@
+{
+  "id": "s563",
+  "title": "let slicer check limit its warnings to one item or print a count for the rest",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261207-022137-5c2580cc, project ork, item S1071:\n\nlet slicer check limit its warnings to one item or print a count for the rest\n\nEvidence: slicer check in this worktree printed 31.4KB of warnings, none naming S1071"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

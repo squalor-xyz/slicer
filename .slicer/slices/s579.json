@@ -1,0 +1,39 @@
+{
+  "id": "s579",
+  "title": "Do not treat bullet lines in a spec's Check section as commands, or say which lines are commands",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261208-191601-4749a836, project ork, item S1604:\n\nDo not treat bullet lines in a spec's Check section as commands, or say which lines are commands\n\nEvidence: slicer check printed \"S1604 / Check: - is not a command (in `- ID: Title (STATUS)`)\""
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

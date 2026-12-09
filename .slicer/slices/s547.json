@@ -1,0 +1,39 @@
+{
+  "id": "s547",
+  "title": "allow `slicer --root WORKTREE show ID --json --lean` in the spec-check allowlist the same as the plain form, or tell the brief to use the plain form",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The spec-check reported this as tool feedback (friction) on slicer in spec check of S19, project slicer-go, item S19:\n\nallow `slicer --root WORKTREE show ID --json --lean` in the spec-check allowlist the same as the plain form, or tell the brief to use the plain form\n\nEvidence: `slicer --root /home/jon/code/squalor-xyz/slicer-go show S18 --json --lean` was denied (\"This command requires approval\"), while `slicer show S18 --json --lean` ran"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

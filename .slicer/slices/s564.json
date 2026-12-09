@@ -1,0 +1,39 @@
+{
+  "id": "s564",
+  "title": "have `slicer find` search item notes, or say that it does not",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The spec-check reported this as tool feedback (friction) on slicer in spec check of S59, S60, S61, project slicer-go, item :\n\nhave `slicer find` search item notes, or say that it does not\n\nEvidence: `slicer find \"next --show\" --json --lean` returned only S15, although a note on S16 contains \"next --show\""
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

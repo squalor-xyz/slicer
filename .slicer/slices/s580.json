@@ -1,0 +1,39 @@
+{
+  "id": "s580",
+  "title": "`slicer check` prints a warning per backticked span in every slice's Check, which buries the output",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261209-024419-0e776af4, project ork, item S1452:\n\n`slicer check` prints a warning per backticked span in every slice's Check, which buries the output\n\nEvidence: `slicer check` output was over 40 KB, mostly S916, S1533 and S1594 Check warnings"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

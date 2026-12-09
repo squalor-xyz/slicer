@@ -1,0 +1,39 @@
+{
+  "id": "s572",
+  "title": "add a slice filter, such as `slicer check --slice S1502`, so the output shows that slice's findings only",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261207-204126-83748c58, project ork, item S1502:\n\nadd a slice filter, such as `slicer check --slice S1502`, so the output shows that slice's findings only\n\nEvidence: `slicer check` printed about 37KB of warnings for other slices and saved them to a file outside the worktree"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

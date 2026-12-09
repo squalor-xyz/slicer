@@ -1,0 +1,39 @@
+{
+  "id": "s554",
+  "title": "port `slicer check` stale-render detection to slicer-go so parity probes can detect stale renders directly",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The gate reported this as tool feedback (friction) on slicer in ork run ork-20261205-211007-177d9257, project slicer-go, item S29:\n\nport `slicer check` stale-render detection to slicer-go so parity probes can detect stale renders directly\n\nEvidence: Go `check --json` in the replay printed \"slicer-go does not implement `slicer check` yet\" (code not_implemented), so I had to detect staleness by diffing before and after `render`"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

@@ -1,0 +1,39 @@
+{
+  "id": "s575",
+  "title": "make `slicer check` print only the non-pass lines for the slice being checked, or summarize the other slices' `warn:` lines as a count",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261208-123621-5f13cb3a, project ork, item S1568:\n\nmake `slicer check` print only the non-pass lines for the slice being checked, or summarize the other slices' `warn:` lines as a count\n\nEvidence: the output was about 40 KB of `warn: S10xx / Implement, Check: empty` lines for other slices, so the S1568 result and any error were not visible in the tool preview"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

@@ -1,0 +1,39 @@
+{
+  "id": "s549",
+  "title": "skip backticked spans in a Check section's Acceptance criteria block in slicer's Check lint, matching ork's adj 448 split",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261205-151658-258b4120, project ork, item S1007:\n\nskip backticked spans in a Check section's Acceptance criteria block in slicer's Check lint, matching ork's adj 448 split\n\nEvidence: slicer check warns \"S1007 / Check: Commands: is not a command (in `Commands:`)\" for a backticked word in an Acceptance criteria entry, which ork reads as prose."
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

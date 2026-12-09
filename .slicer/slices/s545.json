@@ -1,0 +1,39 @@
+{
+  "id": "s545",
+  "title": "slicer start should not regenerate unrelated stale ROADMAP renders inside a slice worktree, or should say so before writing",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261205-015036-2d5d1827, project ork, item S1209:\n\nslicer start should not regenerate unrelated stale ROADMAP renders inside a slice worktree, or should say so before writing\n\nEvidence: slicer start S1209 printed \"regenerated stale render files before this write: ROADMAP.html, ROADMAP.md\", adding about 4200 diff lines unrelated to the slice"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

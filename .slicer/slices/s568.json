@@ -1,0 +1,39 @@
+{
+  "id": "s568",
+  "title": "let `slicer check` summarize the unspecified-slice warnings in one line unless asked for all",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261207-185709-79f316a9, project ork, item S1503:\n\nlet `slicer check` summarize the unspecified-slice warnings in one line unless asked for all\n\nEvidence: `slicer check` in this worktree exits 0 but prints 34KB, starting with repeated \"Implement, Check: empty; next skips it as unspecified\" lines"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

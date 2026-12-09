@@ -1,0 +1,39 @@
+{
+  "id": "s574",
+  "title": "have `slicer start --render` not regenerate unrelated render files in the worktree, or list them in its output as a separate step",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261208-024303-28550d1a, project ork, item S1536:\n\nhave `slicer start --render` not regenerate unrelated render files in the worktree, or list them in its output as a separate step\n\nEvidence: `slicer start S1536 --render --strict` printed \"regenerated stale render files before this write: ROADMAP.html, ROADMAP.md\", leaving 2113-line diffs in `.slicer/render/ROADMAP.html` and `ROADMAP.md`."
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}
