@@ -2,13 +2,16 @@
 
 from __future__ import annotations
 
+import io
 import json
+import os
 import unittest
+from contextlib import redirect_stdout
 from unittest.mock import patch
 
 import support
 
-from slicer import graph, queries, tui
+from slicer import cli, graph, queries, tui
 from slicer.config import Config
 from slicer.model import Index, Item, PassInfo
 
@@ -294,6 +297,29 @@ class ListPassOrderTests(unittest.TestCase):
       ["A", "B", "C", "D", "P"])
     self.assertEqual([it.id for it in graph.ranked_order(index, Config(), index.items, descending=False)],
       ["P", "D", "B", "C", "A"])
+
+  def help_text(self, *args: str) -> str:
+    # argparse wraps at hyphens too ("release- target"), so widen it past every line.
+    out = io.StringIO()
+    with patch.dict(os.environ, {"COLUMNS": "10000"}), redirect_stdout(out), \
+        self.assertRaises(SystemExit) as caught:
+      cli.main(list(args))
+    self.assertEqual(caught.exception.code, 0)
+    return " ".join(out.getvalue().split())
+
+  def test_ListHelp_Description_NamesReadinessGroupsBeforeReleaseTargetWaveAndScore(self) -> None:
+    text = self.help_text("list", "--help")
+    # Each key must follow the one before it; the usage line's --wave comes earlier.
+    place = 0
+    for key in ["grouped by readiness", "release-target order", "wave", "effective score"]:
+      found = text.find(key, place)
+      self.assertNotEqual(found, -1, f"{key!r} not after position {place}: {text}")
+      place = found + len(key)
+    self.assertIn("parked items last", text)
+
+  def test_TopLevelHelp_ListRow_SaysReadinessGroupFirst(self) -> None:
+    text = self.help_text("--help")
+    self.assertIn("list by readiness group, then release target", text)
 
 
 class UndeclaredPassWarnTests(unittest.TestCase):

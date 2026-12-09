@@ -1,0 +1,41 @@
+{
+  "id": "s496",
+  "title": "Report which check failed and offer a one-step fix when `slicer check` stops on a stale render of a slice other than the one being checked",
+  "lead": [
+    "When `slicer check` fails, its last line always reads \"check failed; run `slicer render` and `slicer sync`, then re-run\", whatever failed. A reader who stops at that line (an agent running `slicer check` as one slice's Check line) learns neither which check failed nor that one command fixes it, and is told to run `slicer sync`, which a stale render does not need. Make the closing line name each failing check with its count and give only the fix commands that apply, so a stale render of any slice ends with \"run `slicer render`, then re-run\"."
+  ],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:** scoping `check` to one item (`slicer check ID`) so another slice's drift does not fail a slice's Check line; any change to `check --json` (it already names each stale file, its cause and its fix in `stale_render_details`); the per-file `stale render:` lines and the roadmap-merge hint; `_post_check`'s stderr line after `done`/`handoff --check` (`src/slicer/cli_common.py:581-592`); what counts as drift or the exit code.",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "Tool feedback (friction) from ork's spec check of S722: `slicer check --root .../ork` exited 1 with \"stale render: slices/S714.md: content differs from state at the same render format; run `slicer render`\". The stale slice is S714, not S722, so S722's Check line `slicer check` failed before the S722 work started.\n\nReproduced on main (5bcaedd8) in a fresh two-slice project with `slices/S01.md` tampered:\n\n```\nstale render: slices/S01.md: content differs from state at the same render format; run `slicer render`\ncheck failed; run `slicer render` and `slicer sync`, then re-run\n```\n\nThe per-file line does name the file and the fix; the closing line, the one a reader of the tail sees, is a fixed string (`src/slicer/cli_report.py:151`) that names no check and always adds `slicer sync`. The one command that clears a stale or orphan render is `slicer render` (`render.write` rewrites missing and differing files and removes orphans, `src/slicer/render.py:750-761`), and any slicer write heals a stale render first."
+    },
+    {
+      "heading": "Files",
+      "body": "- `src/slicer/cli_report.py` — `cmd_check` (`cli_report.py:143-153`): replace the fixed failure line at `cli_report.py:151` with one built from the report.\n- `src/slicer/cli_common.py` — no change to `_check_report` (`cli_common.py:536-557`); the new line is built in `cli_report.py` from `CheckReport`'s lists. Put the builder in `cli_report.py` as `_check_failed_line(report)`.\n- `src/slicer/check.py` — no change; `CheckReport` (`check.py:76-87`) already holds `stale_render`, `orphan_render`, `stale_sync` and `problems`.\n- `tests/test_check.py` — new tests in `CheckTests` (`tests/test_check.py:24`), reusing its `repo()`, `_tamper` and the orphan, problem and stale-sync setups at `tests/test_check.py:97-127`.\n- `docs/commands.md` — the `check` row (`docs/commands.md:100`) and the troubleshooting row `stale render: …` / `check failed` (`docs/commands.md:1392`): describe the closing line.\n- `landed-changed/s496.md` — new changelog entry via `slicer changelog add` (see Implement)."
+    },
+    {
+      "heading": "Failing tests",
+      "body": "In `tests/test_check.py`, class `CheckTests`:\n\n- `test_Check_OnlySliceRenderStale_LastLineNamesItAndOnlyRender`: tamper `slices/S01.md`; exit 1, and the last stdout line is exactly \"check failed: 1 stale render; run `slicer render`, then re-run\" (no `slicer sync`).\n- `test_Check_TwoStaleRendersAndAnOrphan_LastLineCountsEach`: tamper `ROADMAP.md` and `slices/S01.md`, add an orphan `slices/S99.md`; last line is \"check failed: 2 stale renders, 1 orphan render; run `slicer render`, then re-run\".\n- `test_Check_StaleSyncOnly_LastLineNamesSync`: with `sync.apply` patched to one stale finding; last line is \"check failed: 1 stale sync; run `slicer sync`, then re-run\".\n- `test_Check_StaleRenderAndProblem_LastLineSaysFixTheProblems`: tamper `slices/S01.md` and patch `verify.offline` with one error; last line is \"check failed: 1 stale render, 1 problem; run `slicer render`, fix each problem line above, then re-run\".\n- `test_CheckJson_StaleSliceRender_PayloadUnchanged`: the `check --json` keys and values for the tampered slice are the same as before this change (`ok`, `stale_render`, `stale_render_details`, `stale_render_kind`, `orphan_render`, `stale_sync`, `problems`, `warnings`, in that order).\n- Existing tests in `tests/test_check.py` and `tests/test_cli.py` (including the `_post_check` line at `tests/test_cli.py:1550`) still pass unchanged."
+    },
+    {
+      "heading": "Implement",
+      "body": "1. In `cli_report.py`, add `_check_failed_line(report: CheckReport) -> str`:\n   - Parts, in this order and only when non-zero: `N stale render(s)` (`len(report.stale_render)`), `N orphan render(s)`, `N stale sync(s)` (singular `stale sync`, plural `stale syncs`), `N problem(s)`; joined with `, `.\n   - Steps, in this order: \"run `slicer render`\" when there is a stale or orphan render; \"run `slicer sync`\" when there is a stale sync (both together read \"run `slicer render` and `slicer sync`\"); \"fix each problem line above\" when there are problems; then \"then re-run\". Join steps with `, `.\n   - Result: `check failed: {parts}; {steps}`, for example \"check failed: 1 stale render; run `slicer render`, then re-run\".\n2. `cmd_check` uses it in place of the fixed string at `cli_report.py:151`. The passed and passed-with-warnings lines, the per-file lines, the JSON payload and exit codes are unchanged. Warnings never appear in the failure line (they do not fail the gate).\n3. `docs/commands.md:100` (`check` row): add one sentence: on failure the last line names each failing check with its count and only the commands that fix it (`slicer render` for stale or orphan renders, `slicer sync` for stale sync), and says to fix problem lines by hand. Update the troubleshooting row at `docs/commands.md:1392` to match. `docs/agents.md` needs no change (JSON unchanged).\n4. `PYTHONPATH=src python3 -m slicer changelog add s496 --category Changed --text \"check's closing line names each failing check with its count and only the fix commands that apply, so a stale render ends with run slicer render instead of also naming slicer sync (s496).\"`"
+    },
+    {
+      "heading": "Check",
+      "body": "- `python3 -m unittest discover -s tests -t tests -k '*LastLine*'` exits 0 and runs 4 tests.\n- `python3 -m unittest discover -s tests -t tests -k 'test_check.*'` exits 0.\n- `python3 -m unittest discover -s tests -t tests` exits 0.\n- `PYTHONPATH=src python3 -m slicer check` exits 0 and prints a line starting with check passed.\n- `git diff --check` prints nothing."
+    },
+    {
+      "heading": "Git",
+      "body": "One commit on the slice branch; no merge or push."
+    }
+  ],
+  "notes": []
+}

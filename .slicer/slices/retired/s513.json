@@ -1,0 +1,39 @@
+{
+  "id": "s513",
+  "title": "allow the read-only `slicer refs ID --root DIR` in spec-check sessions so anchor drift is resolved by the tool instead of by hand",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The spec-check reported this as tool feedback (friction) on slicer in spec check of S858, project ork, item S858:\n\nallow the read-only `slicer refs ID --root DIR` in spec-check sessions so anchor drift is resolved by the tool instead of by hand\n\nEvidence: `slicer refs S858 --root /home/jon/code/squalor-xyz/ork` was denied with \"Permission for this tool use was denied. It requires approval, and this session has no approval surface\""
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

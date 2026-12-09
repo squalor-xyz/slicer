@@ -48,11 +48,11 @@ def main(argv: list[str] | None = None) -> int:
   args = _parse(argv)
   map_path = args.map if args.map is not None else DEFAULT_MAP
   if args.mode == "record":
-    if args.run or args.lines or args.sha:
+    if args.run or args.list or args.lines or args.sha:
       print("affected: record only accepts --map", file=sys.stderr)
       return 2
     return record(map_path)
-  return select(map_path, args.sha, args.lines, args.run, borrow=args.map is None)
+  return select(map_path, args.sha, args.lines, args.run, borrow=args.map is None, list_ids=args.list)
 
 
 def record(map_path: Path) -> int:
@@ -145,6 +145,7 @@ def _string_lists(section: dict, name: str) -> dict[str, list[str]]:
 
 def select(
   map_path: Path, sha: str | None, line_specs: list[str], run: bool, *, borrow: bool = False,
+  list_ids: bool = False,
 ) -> int:
   """Select from `map_path`. With `borrow`, a missing map is replaced by a sibling's.
 
@@ -190,7 +191,7 @@ def select(
     return 2
   except GitError as exc:
     return _full_suite(str(exc))
-  return _emit(changed, tests, reads, run)
+  return _emit(changed, tests, reads, run, list_ids=list_ids)
 
 
 def sibling_map(sha: str) -> tuple[Path, str] | None:
@@ -526,6 +527,8 @@ def _emit(
   tests: dict[str, list[str]],
   reads: dict[str, list[str]],
   run: bool,
+  *,
+  list_ids: bool = False,
 ) -> int:
   known = _mapped_paths(tests) | _read_paths(reads)
   neighbours: dict[str, list[str]] = {}
@@ -569,9 +572,15 @@ def _emit(
     print(NOTHING)
     return 0
   ordered = sorted(selected)
-  for test_id in ordered:
-    print(test_id)
+  if run and not list_ids:
+    # unittest's own summary is the result of a run; the ids would only bury it.
+    print(f"selected {len(ordered)} test(s)")
+  else:
+    for test_id in ordered:
+      print(test_id)
   if run:
+    # unittest writes to stderr; flush so a merged capture shows the selection first.
+    sys.stdout.flush()
     return run_ids(ordered)
   return 0
 
@@ -738,6 +747,10 @@ def _parse(argv: list[str] | None) -> argparse.Namespace:
   parser.add_argument(
     "--run", action="store_true",
     help="run the selected tests and exit with their status; exit 2 when a selected id does not load",
+  )
+  parser.add_argument(
+    "--list", action="store_true",
+    help="with --run, also print the selected ids before running them",
   )
   parser.add_argument(
     "--lines", action="append", default=[], metavar="PATH:START-END",

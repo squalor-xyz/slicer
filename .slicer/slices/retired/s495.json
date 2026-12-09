@@ -1,0 +1,39 @@
+{
+  "id": "s495",
+  "title": "record S741 as depending on S729 so the order is enforced and not left to the Why text",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The spec-check reported this as tool feedback (friction) on slicer in spec check of S741, project ork, item S741:\n\nrecord S741 as depending on S729 so the order is enforced and not left to the Why text\n\nEvidence: `slicer deps S741 --json --lean` returns only {\"id\":\"S741\"}, while S741's Why says \"Land S729 first. No slicer dependency records that order.\" and S729 is still open with no `applyDraft` in internal/cli/specdraft.go"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

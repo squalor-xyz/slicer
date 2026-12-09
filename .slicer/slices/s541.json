@@ -1,0 +1,39 @@
+{
+  "id": "s541",
+  "title": "affected.py could fall back to the newest clean map at an ancestor that names every changed file instead of refusing on one unnamed __init__.py",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261204-222038-27449cdc, project slicer, item s476:\n\naffected.py could fall back to the newest clean map at an ancestor that names every changed file instead of refusing on one unnamed __init__.py\n\nEvidence: affected: src/slicer/__init__.py is not in the map (borrowed s460 map at f5143fa1), forcing a full discover before any targeted run"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

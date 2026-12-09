@@ -1,0 +1,39 @@
+{
+  "id": "s472",
+  "title": "warn in `slicer check` when a spec's Files and Failing tests line anchors point at lines that no longer hold the cited symbol",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The spec-check reported this as tool feedback (friction) on slicer in spec check of S394, project ork, item S394:\n\nwarn in `slicer check` when a spec's Files and Failing tests line anchors point at lines that no longer hold the cited symbol\n\nEvidence: S394 cites view.go:631, relayboard.go:508-531 and docs/dashboard.md:300-304, but the symbols now sit at view.go:733, relayboard.go:521 and docs/dashboard.md:338"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

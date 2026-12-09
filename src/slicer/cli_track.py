@@ -263,9 +263,29 @@ def cmd_id_prefix(args: argparse.Namespace) -> int:
   return OK
 
 
+def _add_section_body(args: argparse.Namespace) -> str | None:
+  """The body `add --section` fills, or None without it; refusals come before any load.
+
+  `add` never opens an editor, so `_body_from` is reached only with a source given.
+  """
+  given = sum((args.text is not None, args.file is not None, args.stdin))
+  if args.section is None:
+    if given:
+      raise StateError("--text, --file and --stdin need --section NAME", code="usage")
+    return None
+  if not args.section.strip() or "\n" in args.section:
+    raise StateError("--section needs a heading on one line, not empty", code="usage")
+  if not given:
+    raise StateError(
+      "--section needs --text, --file or --stdin; add does not open an editor", code="usage"
+    )
+  return _body_from(args, "")
+
+
 def cmd_add(args: argparse.Namespace) -> int:
   if args.print_id and args.json:
     raise StateError("--print-id cannot be combined with --json", code="usage")
+  body = _add_section_body(args)
   state = _state(args)
   key = ops.filing_key(args.key)
   existing = ops.keyed_item(state, key)
@@ -280,11 +300,13 @@ def cmd_add(args: argparse.Namespace) -> int:
     pass_key=args.pass_key, wave=args.wave, importance=args.importance, urgency=args.urgency,
     effort=args.effort, depends_on=args.depends_on, short_title=args.short_title, key=args.key,
     id_floor=_id_floor(state), discovered_from=args.discovered_from,
-    parent=args.parent,
+    parent=args.parent, section=args.section, body=body or "",
   )
   text = item.id if args.print_id else f"added {item.id}  {item.display_title()}"
   if item.pass_key and not args.print_id:
     text += f" (release target: {item.pass_key})"
+  if args.section is not None and not args.print_id:
+    text += f" (slice: {args.section})"
   _emit(args, item.to_dict() | {"existing": False}, text)
   if item.unscored and item.status in (state.config.open_status, state.config.started_status):
     _write_err(args, (
@@ -308,9 +330,17 @@ def cmd_promote(args: argparse.Namespace) -> int:
     source_path = "<stdin>"
   sl = ops.promote(state, args.id, force=args.force, source=source, source_path=source_path, boundary=args.boundary)
   text = f"promoted {sl.id} -> {state.slice_path(sl.id)}"
-  # Advisory, and only in the text: the JSON stays the slice object.
-  vague = [f"warn: {line}" for line in check_mod.vague_acceptance(state, sl.id)]
-  _emit(args, sl.to_dict(), "\n".join([text, *vague]))
+  _emit(args, sl.to_dict(), text)
+  if not args.json:
+    # Advisory, and only in the text: the JSON stays the slice object. Under
+    # `--render` the warnings follow the rendered file count, so they end the output.
+    vague = [f"warn: {line}" for line in check_mod.vague_acceptance(state, sl.id)]
+    targets = [f"warn: {line}" for line in check_mod.check_line_targets(state, [sl.id])]
+    changelog = [f"warn: {line}" for line in check_mod.changelog_spec_warnings(state, [sl.id])]
+    commands = [f"warn: {line}" for line in check_mod.check_line_commands(state, [sl.id])]
+    counts = [f"warn: {line}" for line in check_mod.check_line_counts(state, [sl.id])]
+    for line in [*vague, *targets, *changelog, *commands, *counts]:
+      cli_common._write_last(args, line)
   return OK
 
 
@@ -369,7 +399,13 @@ def cmd_decide(args: argparse.Namespace) -> int:
   body = _body_from(args, "")
   item = ops.decide(state, args.id, body)
   hint = _render_hint(args)
-  _emit(args, item.to_dict(), f"recorded decision for {item.id}" + (f"; {hint}" if hint else ""))
+  lines = [f"recorded decision for {item.id}" + (f"; {hint}" if hint else "")]
+  # Advisory, and only in the text: the JSON stays the item.
+  empty, placeholders = queries.spec_gaps(state, item)
+  if empty or placeholders:
+    what, edits = cli_common._spec_gap_words(item.id, empty + placeholders, placeholders)
+    lines.append(f"{item.id} is still unspecified: {what}; fill with {edits}")
+  _emit(args, item.to_dict(), "\n".join(lines))
   return OK
 
 
@@ -377,7 +413,8 @@ def cmd_ready(args: argparse.Namespace) -> int:
   state = _state(args)
   with _item_lookup(state, [args.id]):
     item = ops.mark_ready(state, args.id, by=args.by, note=args.note or "")
-  _emit(args, item.to_dict() | {"ready": True}, f"{item.id} ready, recorded by {item.readiness.by}")
+  _emit(args, item.to_dict() | {"ready": True, "ready_reason": "checked"},
+        f"{item.id} ready, recorded by {item.readiness.by}")
   return OK
 
 
@@ -393,32 +430,76 @@ def cmd_note(args: argparse.Namespace) -> int:
   return OK
 
 
+def _shared_evidence(args: argparse.Namespace) -> str:
+  """Check a shared entry's flags and return its evidence. Every refusal is `usage`."""
+  if args.text is not None:
+    raise StateError("--text cannot be combined with --proposal; give the evidence with --evidence, "
+      "--file, or --stdin", code="usage")
+  proposal = args.proposal
+  if not proposal.strip():
+    raise StateError("--proposal is empty", code="usage")
+  for flag, value in (("--proposal", proposal), ("--tool", args.tool), ("--by", args.by),
+                      ("--project", args.project), ("--run", args.run)):
+    if value is not None and ("\n" in value or "\r" in value or "|" in value):
+      raise StateError(f"{flag} must be one line with no '|'", code="usage")
+  if sum((args.evidence is not None, args.file is not None, args.stdin)) != 1:
+    raise StateError("give the evidence with exactly one of --evidence, --file, or --stdin", code="usage")
+  if args.evidence is not None:
+    evidence = args.evidence
+  elif args.file is not None:
+    evidence = cli_common._read_user_file(args.file)
+  else:
+    evidence = sys.stdin.read()
+  if not evidence.strip():
+    raise StateError("the evidence is empty", code="usage")
+  return evidence
+
+
 def cmd_feedback(args: argparse.Namespace) -> int:
   """Append to, print, or export the local feedback log. Not a roadmap write: it
   takes the project lock itself and never touches the index, history, or render."""
+  shared_flags = (args.tool, args.evidence, args.by, args.project, args.run)
   if args.out is not None:
     if args.kind is not None or args.item is not None or args.text is not None \
-        or args.file is not None or args.stdin:
-      raise StateError("--out cannot be combined with --kind, --text, --file, --stdin, or --item",
-        code="usage")
+        or args.file is not None or args.stdin or args.proposal is not None \
+        or any(value is not None for value in shared_flags):
+      raise StateError("--out cannot be combined with --kind, --text, --file, --stdin, --item, "
+        "--proposal, --evidence, --tool, --by, --project, or --run", code="usage")
   elif args.force:
     raise StateError("--force is valid only with --out", code="usage")
+  if args.proposal is None and any(value is not None for value in shared_flags):
+    raise StateError("--tool, --evidence, --by, --project and --run need --proposal", code="usage")
   appending = args.kind is not None
   if not appending and args.out is None and (
-      args.item is not None or args.text is not None or args.file is not None or args.stdin):
-    raise StateError("--text, --file, --stdin, and --item need --kind", code="usage")
+      args.item is not None or args.text is not None or args.file is not None or args.stdin
+      or args.proposal is not None):
+    raise StateError("--text, --file, --stdin, --item, and --proposal need --kind", code="usage")
   body = None
   if appending:
-    if sum((args.text is not None, args.file is not None, args.stdin)) != 1:
-      raise StateError("give the feedback body with exactly one of --text, --file, or --stdin",
-        code="usage")
-    body = _body_from(args, "")
+    feedback.require_kind(args.kind)
+    if args.proposal is not None:
+      body = _shared_evidence(args)
+    else:
+      if sum((args.text is not None, args.file is not None, args.stdin)) != 1:
+        raise StateError("give the feedback body with exactly one of --text, --file, or --stdin",
+          code="usage")
+      body = _body_from(args, "")
   root = store.discover(Path(args.root) if args.root else None)
   shown = f"{store.DIR_NAME}/{feedback.LOG_NAME}"
+  shared: dict[str, object] = {}
+  if appending and args.proposal is not None:
+    shared = {
+      "proposal": args.proposal, "evidence": body, "tool": (args.tool or "").strip() or feedback.DEFAULT_TOOL,
+      "by": vcs.identity(root, Config.load(root / store.DIR_NAME / CONFIG_NAME).claim_owner, args.by),
+      "project": (args.project or "").strip() or root.name, "run": (args.run or "").strip() or None,
+    }
   with store.project_lock(root):
     if appending:
-      entry = feedback.append(root, args.kind, body, args.item or None)
-      _emit(args, {"path": shown, "entry": entry}, f"added feedback to {shown}")
+      entry, existing = feedback.append(
+        root, args.kind, None if shared else body, args.item or None, **shared)
+      text = (f"feedback {entry['key']} is already in {shown} (at {entry['at']}); nothing added"
+        if existing else f"added feedback to {shown}")
+      _emit(args, {"path": shown, "entry": entry, "existing": existing}, text)
     elif args.out is not None:
       dest = Path(args.out)
       feedback.export(root, dest, force=args.force)
@@ -655,6 +736,7 @@ def _status_cmd(status_attr: str):
 
 
 cmd_park = _status_cmd("parked_status")
+cmd_unpark = _status_cmd("open_status")
 
 
 def cmd_start(args: argparse.Namespace) -> int:
@@ -695,6 +777,8 @@ def cmd_handoff(args: argparse.Namespace) -> int:
   items = ops.handoff_many(state, item_ids, note=args.note or "", owner=args.owner)
   _emit_items(args, items, batch,
               [f"{item.id} -> {state.config.status_label(item.status)}, unclaimed" for item in items])
+  for line in ops.changelog_missing_entries(state, item_ids):
+    _write_err(args, line)
   return OK
 
 
@@ -746,6 +830,8 @@ def cmd_land(args: argparse.Namespace) -> int:
     *landing.commands,
   ]
   _emit(args, landing.to_dict(), "\n".join(lines))
+  for line in ops.changelog_missing_entries(state, [args.id]):
+    _write_err(args, line)
   return _post_check(args, "land")
 
 
@@ -787,7 +873,17 @@ def cmd_remove(args: argparse.Namespace) -> int:
       f"{result.id} deleted \u00b7 id {freed}: {result.reason}",
     )
     return OK
+  before = state.find_slice_file(args.id)
   item = ops.retire(state, args.id, reason=args.reason, force=args.force)
+  after = state.slice_path(args.id)
+  if before is not None and before != after and vcs.is_repo(state.root):
+    # slicer moves the file on disk only; the allowlist keeps the index unwritten.
+    old, new, folder = (p.relative_to(state.root).as_posix() for p in (before, after, state.slices_dir))
+    _write_err(
+      args,
+      f"slicer: moved {old} to {new}; git sees a delete and an untracked file until both are "
+      f"staged, so stage them before committing: git add -A {folder}",
+    )
   _emit(
     args,
     item.to_dict() | {"mode": "retire"},

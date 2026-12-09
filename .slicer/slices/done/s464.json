@@ -1,0 +1,41 @@
+{
+  "id": "s464",
+  "title": "when has_slice is set and the slice file is absent, promote should write the file instead of requiring --force",
+  "lead": [
+    "`slicer promote ID` refuses on the `has_slice` flag alone, so an item whose index row says it has a slice but whose slice file is gone (for example after a git merge that brought the index without the slice files) cannot be promoted without `--force`, while `show` tells the reader to run plain `slicer promote ID`. Refuse without `--force` only when a slice file is actually on disk."
+  ],
+  "depends_note": null,
+  "findings_note": "ork tool feedback, run ork-20261117-215053-c643 (S402); merged with s465",
+  "size": "S",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:** recovering a lost slice's text from git history (the rest of retired s465's ask, outside slicer); any change to what `show`, `check` or `verify` report for this state; any change to `--force` when a file exists.",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "Triage 2026-11-18, ork tool feedback (run ork-20261117-215053-c643, S402; merged with s465). The three commands give contradictory advice when an item is marked as having a slice but its file is missing:\n\n- `slicer show ID` prints \"(no slice yet; run `slicer promote ID`)\" when no slice file loads (`src/slicer/cli_queue.py:971-975`).\n- `slicer promote ID` refuses on the flag alone: \"ID already has a slice; pass --force to overwrite it\" (`src/slicer/ops.py:707-708`).\n- `slicer check` reports \"marked as having a slice, but no file exists\" (`src/slicer/verify.py:144-146`).\n\nReproduced on main (5bcaedd8) in a fresh project: `add Work`, `promote S01`, delete `.slicer/slices/S01.json`; `show S01` says run `slicer promote S01`, and `promote S01` exits 2 with the `--force` message. `--force` exists to protect an existing file; with no file there is nothing to overwrite.\n\nNo open owner question."
+    },
+    {
+      "heading": "Files",
+      "body": "- `src/slicer/ops.py` — `promote` (`ops.py:687-730`): the refusal at `ops.py:707-708` also requires `state.find_slice_file(item_id)` to return a path.\n- `src/slicer/store.py` — no change; `State.find_slice_file` (`store.py:514-524`) already searches the open, done and retired folders (`store.py:476-478`), so a file in any of them still counts as existing.\n- `tests/test_ops.py` — two new tests beside `test_Promote_AlreadyPromoted_RefusesWithoutForce` (`tests/test_ops.py:176`) and `test_Promote_FromSourceAlreadyPromoted_RefusesWithoutForce` (`tests/test_ops.py:341`).\n- `docs/commands.md` — the `promote` row (`docs/commands.md:36`): say `--force` is needed only when a slice file exists; and the troubleshooting row for \"already has a slice\" (`docs/commands.md:1389`) if it says otherwise.\n- `landed-changed/s464.md` — new changelog entry, written by `slicer changelog add` (see Implement); `CHANGELOG.md` itself is not edited."
+    },
+    {
+      "heading": "Failing tests",
+      "body": "In `tests/test_ops.py`, class `OpsTests`:\n\n- `test_Promote_MarkedButFileMissing_WritesTheFileWithoutForce`: with `has_slice` set and the slice file deleted, `promote ID` exits 0, writes the file with the configured sections (`state.config.sections`), and `check --json` then has no problem naming that item.\n- `test_Promote_FromSourceMarkedButFileMissing_WritesTheFileWithoutForce`: the same with `--file draft.md`; the sections come from the source.\n- The existing `test_Promote_AlreadyPromoted_RefusesWithoutForce`, `test_Promote_FromSourceAlreadyPromoted_RefusesWithoutForce` and `test_AlreadyPromoted_CarriesTheStateCode` (`tests/test_errors.py:161`) still pass unchanged: an item whose slice file exists is still refused without `--force`, exit 2, code `state`."
+    },
+    {
+      "heading": "Implement",
+      "body": "1. In `ops.promote`, change the guard to `if item.has_slice and not force and state.find_slice_file(item_id) is not None:`. Message and code (`state`) unchanged. Nothing else in the function changes: it already sets `has_slice`, saves the slice and index, and logs one `promote` entry.\n2. `docs/commands.md:36`, `promote` row: `--force` overwrites an existing slice file; an item marked as having a slice whose file is missing is promoted without it.\n3. `PYTHONPATH=src python3 -m slicer changelog add s464 --category Fixed --text \"promote writes the slice file without --force when an item is marked as having a slice but its file is missing, as show's advice says (s464).\"`"
+    },
+    {
+      "heading": "Check",
+      "body": "- `python3 -m unittest discover -s tests -t tests -k '*MarkedButFileMissing*'` exits 0 and runs 2 tests.\n- `python3 -m unittest discover -s tests -t tests -k '*Promote*'` exits 0.\n- `python3 -m unittest discover -s tests -t tests` exits 0.\n- `PYTHONPATH=src python3 -m slicer check` exits 0.\n- `git diff --check` prints nothing."
+    },
+    {
+      "heading": "Git",
+      "body": "One commit on the slice branch; no merge or push."
+    }
+  ],
+  "notes": []
+}

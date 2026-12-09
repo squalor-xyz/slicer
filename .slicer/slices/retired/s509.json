@@ -1,0 +1,39 @@
+{
+  "id": "s509",
+  "title": "let slicer edit read the section body from a file or stdin so text with both backticks and an apostrophe can be written without shell quoting",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261202-205637-a1cc56f2, project ork, item S832:\n\nlet slicer edit read the section body from a file or stdin so text with both backticks and an apostrophe can be written without shell quoting\n\nEvidence: the Failing tests body has backticks and the word file's; single quotes cannot hold the apostrophe and double quotes turn backticks into command substitution, so the cliFixturesSection signature note could not be applied"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

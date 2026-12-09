@@ -1,0 +1,39 @@
+{
+  "id": "s488",
+  "title": "check that each `go test -run NAME` Check line names a test that exists, because a missing name exits 0 with \"no tests to run\"",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The spec-check reported this as tool feedback (deterministic-check) on slicer in spec check of S252, project ork, item S252:\n\ncheck that each `go test -run NAME` Check line names a test that exists, because a missing name exits 0 with \"no tests to run\"\n\nEvidence: S252 Check lists `go test -run TestVendorListNothingOut ./internal/cli`, but the only exact-output assertion is at vendor_test.go:31 inside TestVendorCommandListsMarksAndClears"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

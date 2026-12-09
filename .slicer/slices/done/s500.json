@@ -1,0 +1,41 @@
+{
+  "id": "s500",
+  "title": "Say in the relay prompt that slicer show does not accept --render or --strict, since those flags belong on start and edit",
+  "lead": [
+    "When a read-only command such as `slicer show ID --render --strict` is given `--render` or `--strict`, it still exits 2 with code `usage`. The message that argparse writes now goes on to say that the command only reads and that those flags belong on commands that change state, naming `slicer start` and `slicer edit`. The same text appears on stderr and in the `--json` error envelope. No built-in relay prompt changes and `RELAY_CONTRACT` stays 13."
+  ],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:** accepting `--render` or `--strict` on `show` or any other read-only command (`show` must not render; `queries.py` stays read-only); any change to the relay texts in `src/slicer/ai.py` or `src/slicer/templates/relay-brief.md`, or to `RELAY_CONTRACT`/`RELAY_CHANGES`; ork's own implementer prompt (another repository); usage errors other than unrecognized `--render`/`--strict` on a read-only command; changing the `usage` code or the exit status.",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "\nImplementers in ork runs keep calling slicer show ID with the --render and --strict flags, and it exits 2 with `unrecognized arguments: --render --strict`. This was reported five times, as s500, s501, s502, s505 and s506; the owner merged the last four into s500 on 2026-12-03. The bare argparse message does not say why the flags fail or where they belong, so the agent has to work it out from scratch every time.\n\nSlicer's own prompts never tell an agent to run `show` with these flags. Every built-in `show` step reads `slicer show ID --json --lean`: `src/slicer/templates/relay-brief.md:9`, and `src/slicer/ai.py:871` and `:1042`. The relay texts use `--render --strict` only on `start` (`src/slicer/ai.py:793`, `:851`, `:893`, and the relay-brief finish override at `src/slicer/ops.py:1511`). Grepping the output of `slicer ai relay`, `ai relay-orchestrator`, `ai relay-orchestrator --session` and `ai instructions` confirms this. Adding a \"do not\" sentence to the relay text would not correct any instruction slicer gives. It would also be a contract-text change that ork consumes. The error message is where the agent actually hits the problem, so the fix goes there."
+    },
+    {
+      "heading": "Files",
+      "body": "- `src/slicer/cli.py` — the `except _ParserError` branch of `main` (`src/slicer/cli.py:246-253`). Before it builds the envelope and prints the diagnostic, it passes the message through a new helper, `_read_only_flag_hint(args, message)`, defined in the same module. The envelope and the `slicer: error:` line both print the result.\n- `tests/test_errors.py` — new tests in `ParserErrorTests` (`tests/test_errors.py:186`).\n- `docs/agents.md` — the paragraph on argument-parser failures (`docs/agents.md:866-870`) gains one sentence about the hint.\n- `docs/commands.md` — the `show` row (`docs/commands.md:46`) gains a clause: `show` takes no `--render` or `--strict`.\n- `changelog/` entry file — added with `slicer changelog add s500` (see Implement)."
+    },
+    {
+      "heading": "Failing tests",
+      "body": "All in `tests/test_errors.py`, class `ParserErrorTests`:\n\n- `test_ParserFailure_ShowRenderStrict_NamesStartAndEdit` — `show S01 --render --strict`, run with and without `--json`. Exit 2. The envelope has `code` `usage`, `command` `show`, and a `message` that starts with `unrecognized arguments: --render --strict` and contains `only reads`, `slicer start` and `slicer edit`. stderr holds that same message once, after `: error:`. Neither `store.load` nor `store.project_lock` is called.\n- `test_ParserFailure_ReadOnlyCommandRenderOrStrictAlone_NamesStartAndEdit` — subTests for `show S01 --strict`, `show S01 --render` and `list --render`. Each message contains `slicer start` and `slicer edit`.\n- `test_ParserFailure_ReadOnlyCommandOtherUnknownFlag_KeepsPlainMessage` — `show S01 --purge --json`. The message is exactly `unrecognized arguments: --purge`.\n- `test_ParserFailure_MutatingCommandUnknownFlag_KeepsPlainMessage` — `retire S01 --reason x --purge --json`. The message is exactly `unrecognized arguments: --purge`, with no hint."
+    },
+    {
+      "heading": "Implement",
+      "body": "- In `src/slicer/cli.py`, add `_read_only_flag_hint(args: argparse.Namespace, message: str) -> str`. It returns `message` unchanged unless all three of these hold:\n  - `message` starts with `unrecognized arguments:`.\n  - The tokens after that prefix include `--render` or `--strict`, matched as exact tokens or as `--render=`/`--strict=` prefixes.\n  - `args` has a `func` and `getattr(args.func, \"mutates\", False)` is false, which is the same test `main` uses at `src/slicer/cli.py:228`.\n\n  When they hold, it returns `message + \"; this command only reads and does not render: --render and --strict belong on commands that change state, such as `slicer start` and `slicer edit`\"`. The helper does no I/O and loads no state.\n- In the `except _ParserError as exc` branch, compute `message = _read_only_flag_hint(args, str(exc))` once. Use it for both `StateError(message, code=\"usage\")` and the `print(f\"{exc.parser.prog}: error: {message}\", ...)` line, so the existing check that the envelope message appears in stderr still holds.\n- The error code stays `usage` and the exit stays 2 (`USAGE`). No new error code is added.\n- No change to `src/slicer/ai.py`, `src/slicer/templates/relay-brief.md` or `RELAY_CONTRACT` (13). Say so in the closing note.\n- Docs: add one sentence to `docs/agents.md` after \"...including nested commands.\": \"When a read-only command gets `--render` or `--strict`, the message adds that the command only reads and names `slicer start` and `slicer edit` as where those flags belong.\" In `docs/commands.md:46`, append to the `show` description: \"`show` only reads: it takes no `--render` or `--strict`.\"\n- Changelog: `slicer changelog add s500 --category Fixed --text \"A read-only command such as \\`slicer show\\` given \\`--render\\` or \\`--strict\\` now says it only reads and names \\`slicer start\\` and \\`slicer edit\\` as where those flags belong, instead of a bare unrecognized-arguments error.\"`"
+    },
+    {
+      "heading": "Check",
+      "body": "- `python3 -m unittest discover -s tests -t tests -k '*ParserFailure*'` passes, including the four new tests.\n- [HUMAN CHECK] Run slicer show s500 with --render --strict --json: it exits 2 with a usage error envelope whose message names slicer start and slicer edit.\n- `PYTHONPATH=src python3 -m slicer show s500 --json --lean` exits 0.\n- `PYTHONPATH=src python3 -m slicer ai relay` prints Contract: relay v13 on its first line.\n- `git diff --stat -- src/slicer/ai.py src/slicer/templates` prints nothing.\n- `python3 tests/affected.py --run` passes.\n- `python3 -m unittest discover -s tests -t tests` passes.\n- `PYTHONPATH=src python3 -m slicer check` exits 0.\n- `git diff --check` prints nothing."
+    },
+    {
+      "heading": "Git",
+      "body": "One commit on the slice branch; no merge or push."
+    }
+  ],
+  "notes": []
+}

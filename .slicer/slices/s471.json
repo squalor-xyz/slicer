@@ -1,0 +1,39 @@
+{
+  "id": "s471",
+  "title": "have `slicer show --lean` list the manifest path or the open Q-ids a spec cites, so a checker can read them",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The spec-check reported this as tool feedback (friction) on slicer in spec check of S240, project ork, item S240:\n\nhave `slicer show --lean` list the manifest path or the open Q-ids a spec cites, so a checker can read them\n\nEvidence: S240 cites Q-S1 to Q-S5 \"in the manifest\" and the manifest was not readable from the worktree"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

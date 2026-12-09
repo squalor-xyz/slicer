@@ -1,10 +1,76 @@
 # Changelog
 
 Notable changes to slicer are recorded here. This file follows
-[Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Release slices should
-update the changelog; unreleased changes belong under `[Unreleased]`.
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/). A slice does not edit this
+file: it writes its entry with `slicer changelog add` to its own file in `landed-changed/`,
+and the release step `slicer changelog assemble` writes those entries under `[Unreleased]`.
 
 ## [Unreleased]
+
+## [1.24.0] - 2026-12-04
+
+### Added
+
+- check and promote warn when a backticked span or code line on a live slice Check line starts with a key, flag, file name or placeholder instead of a command, since a relay runs each one as a command (s528).
+- check and promote warn when a live slice Check line states how many tests a python -m unittest -k command runs and the matching tests in the tree, plus new ones named in Failing tests, give a different number (s524).
+- check and promote warn when a live spec leads a line with the changelog file, names a changelog directory other than changelog_entries_dir in Files, or gives its own changelog add text in double quotes or with an apostrophe inside single quotes (s514).
+- slicer add takes --section NAME with --text, --file or --stdin, and then also creates the slice and fills that section, so a follow-up filed from a finding keeps its evidence without a promote and an edit. (s476)
+
+### Changed
+
+- tests/affected.py --run now prints the number of selected tests instead of every id before the run; add --list to print the ids
+- slicer list --help now describes the default order: readiness groups first, then release target, wave, effective score and queue order inside each group. The slicer --help row says readiness group first. (s487)
+
+### Fixed
+
+- promote with --render now prints the rendered file count before its warn lines, so the warnings end the text output
+- retire in a git checkout now prints the git add command that records its slice file move, and the verify finding for a slice file in the wrong folder names the git mv that fixes it
+- slicer check warns when a Files span has an anchor that is not :N or :N-M, such as a comma list of ranges, because that path was silently left out of the item paths. A :~N anchor, which slicer refs accepts, now keeps its path. (s469)
+
+## [1.23.0] - 2026-12-04
+
+### Added
+
+- `relay-run stats --json` ends in a `by_model` array: one row per recorded (role, vendor, model) over the measured runs, with steps, done, fail, gate PASS and FAIL counts, runs, and for implementers first passes and fix rounds, each credited to the model that finished the round.
+- `show`, `list` and `next` JSON add `ready_reason` after `ready` (`no_slice`, `not_checked`, `checked`, `spec_changed`, `slice_missing`), and `show` text says why a slice is not ready; `ready` is the spec-check record of the slice itself (s497).
+- `slicer feedback` accepts the tool feedback entry that ork, slicer and adj share: `--proposal` with `--evidence` (or `--file`/`--stdin`), `--tool`, `--by`, `--project` and `--run`, and the kind `deterministic-check`. Every entry has the key `tool-feedback-SLUG-HASH` that ork computes, older entries included, and an append whose key the log already holds writes nothing and reports the stored entry. `feedback --json` entries gain `key`, and an append returns `existing`. `slicer ai instructions` tells agents to file with the shared shape; the relay contract is unchanged at v13.
+- check and promote warn when a live slice Check line names a project path that does not exist, or a -run / -k test name no file in the tree holds; paths in the files section and names in Failing tests are exempt (s479).
+- `slicer check` warns (exit 0) once for each open or started slice with an empty required section, the same test `next` skips on. `slicer show` adds an `unspecified` JSON key and one text line naming the missing headings and the `slicer edit` commands that fill them. `slicer ready` refuses an unspecified slice with `unspecified` and records nothing. (s473)
+
+### Changed
+
+- The closing line of a failed `slicer check` names each failing check with its count and only the fix commands that apply, so a stale render ends with `run slicer render, then re-run` instead of also naming `slicer sync` (s496).
+- The relay contract is now relay v13: it says who runs the closing note and the finish step. An orchestrator that is a program may run both itself, after `VERDICT: PASS`, taking the note text from the `Outcome:` line of the implementer's last report and recording itself as the actor with `--owner`; the implementer then writes `Outcome:` (one line) in its report and runs neither command, and still runs both when the orchestrator is an agent. `slicer ai relay --json` and `slicer ai relay-orchestrator --json` carry the rule as the `finish_runner` conformance obligation after `finish_after_pass`, and Order's step 3 and the implementer's role say the same. A project pinned to relay v12 is refused the v13 text with the existing pin message.
+
+### Fixed
+
+- A read-only command such as `slicer show` given `--render` or `--strict` now says it only reads and names `slicer start` and `slicer edit` as where those flags belong, instead of a bare unrecognized-arguments error.
+- promote writes the slice file without --force when an item is marked as having a slice but its file is missing, as the advice from show says (s464).
+
+## [1.22.1] - 2026-11-15
+
+### Added
+
+- `slicer snapshot --parts deps` adds the `deps` part: the value `slicer deps --json` prints for the project. It is opt-in, so a call with no `--parts` prints the same five parts as before. `slicer snapshot --since FILE` takes a previous snapshot reply (`-` reads stdin) and prints `{revision, unchanged: true}` with no value for each part whose revision the file holds for the same project root and part name; a missing or unreadable file, or JSON with no `projects` list, is `usage` (exit 2) before any project is read. Slicer still loads and builds every part (s456).
+- Per-slice changelog entries: `slicer changelog add ID --category NAME (--text TEXT | --stdin) [--replace]` writes `landed-changed/ID.md` (a `category: NAME` line, a blank line, the entry text), so parallel slice branches no longer edit one shared `CHANGELOG.md` and conflict at landing. `slicer changelog assemble [--dry-run]` writes every entry under the Unreleased heading in one layout (a `### CATEGORY` subsection per category in `changelog_categories` order, highest item id first, bullets joined) and deletes the files; `slicer changelog import [--dry-run]` splits an existing Unreleased body into entry files once. Five new config keys, off until `changelog_path` is set: `changelog_path`, `changelog_entries_dir` (default `landed-changed`), `changelog_unreleased_heading`, `changelog_categories` and `changelog_require_entry`. `check` reports a malformed entry file, a file named for no item and two files for one item; with `changelog_require_entry` on, `handoff` and `land` warn on stderr for an item with no entry. This repository adopts it: its entries go in `landed-changed/` (s454).
+- `slicer merge-slice` and the `slicer-slice` merge driver for slice JSON under `.slicer/slices/` (open slices, and the done and retired folders below it). Two branches that each `slicer edit` one slice now merge without hand resolution: object fields merge by name, sections by heading and occurrence, and `notes` as a union by exact text (the lines both sides kept in base order, then the lines only ours added, then the lines only theirs added). A value both sides changed differently, a section one side removed and the other edited, a heading both sides added with different content, or sections both sides reordered differently is refused with `merge_conflict` (exit 2) naming each place, such as `sections/Implement/body`, and the file is left as it was; keep one side with `git checkout --ours|--theirs` and re-apply the other with `slicer edit`. `slicer setup-git` and the hint `slicer init` prints now give eight `git config` lines (two more, for `merge.slicer-slice`). The `.slicer/.gitattributes` template gains `slices/*.json` and `slices/*/*.json` lines; an existing project takes them with `slicer setup-git --attributes`, and a clone needs the two new `git config` lines before Git calls the driver. `slicer verify` warns when the driver is not configured in a clone with sibling worktrees (s451).
+
+### Changed
+
+- The snapshot's schema version is 2. Its `items`, `goals` and `runs` parts now hold exactly what `slicer list --json --lean`, `slicer goals --json` and `slicer relay-run list --json --active` print for the project, so a caller decodes a snapshot part and a command's output with one type. Item rows no longer carry `held` and `blocked` (`status.held` and `status.blocked` still give the ids), `goals.records` is an object of `goal` and `non_goal` lists, and `runs` is `{"runs": [...]}` with each run's `begun_at`, `counts`, `outcome` and full steps (s459).
+- `slicer snapshot --since` answers a part from a `fingerprint` (a hash of the files the part reads) before it loads the project, so an unchanged `goals`, `deps`, `items` or `status` costs no store load and no build. Every part now carries a `fingerprint` key after `revision`, null for `runs` and `health`, which are always built. `revision` keeps its meaning (s457).
+- Startup is faster: `slicer --version` and `--help` import no command handler, no store, checker or renderer, and no `dataclasses`; each command's handler is imported only when that command runs, and `list`, `show` and `next` no longer import the renderer or `ops` unless they use them. `slicer --version` takes about 17 ms where it took about 80 ms, and `list --json --lean` about 87 ms where it took about 102 ms on this repository's store (best of five). Output, stderr and exit codes are byte for byte the same. The parser's base class, flag helpers and exit codes now live in `cli_args` (re-exported by `cli_common`), and the name lists the help prints in `vocab`; `ai.PROMPT_NAMES`, `note_pack.TRUST` and `snapshot.PARTS` keep working. A new test, `test_startup_imports`, guards the module names loaded by `--version`, `--help` and `list` (s455).
+- The relay contract is v12: every role, the read-only ones included, may end its report with up to 3 tool feedback lines about slicer or another tool, and the orchestrator carries them into its run report. The run report gains a `tool feedback` line per entry before `role steps` (`tool feedback: N. ROLE | tool: slicer|ork|NAME | kind: friction|feature|deterministic-check | proposal: TEXT | evidence: TEXT`, `tool feedback: none` when empty, at most 3, counted toward the 30 lines, `evidence` last), `report.lines` gains a `tool_feedback` entry before `role_steps`, and `ai relay --json` and `ai relay-orchestrator --json` gain a `tool_feedback` key (`max_entries`, `kinds`, `fields`) after `conformance` (before `session` under `--session`). The built-in `relay-brief.md` Rules gain a bullet that tells the orchestrator to carry the feedback; a project's customized copy keeps its own text until it adds the bullet. Tool feedback is advisory: it is not a finding, is never gated and is never acted on in the slice, and it does not use `slicer feedback` (s453).
+- Faster lookups: `Index.get` and `Catalog.get` answer from a dict keyed by id, so a miss no longer walks every item. The dict is rebuilt when the list object or its length changes, and each hit is checked against the id asked for. Every answer is the same as the old scan gave, including the first duplicate winning; the lazy slice loading of s312 and s361 is unchanged. A same-length replacement of `items` or `records` must reassign the list, as each docstring now says (s450).
+
+### Fixed
+
+- A slice whose Failing tests names no backticked test is now unspecified: `next`, `plan-parallel` and `ai relay-brief` skip it, and `decide` says so (s458).
+- The release tests pass on Python 3.14: the startup import test no longer counts `dataclasses` and `inspect` against `slicer --version` when a bare argparse `--version` on the same interpreter already loads them, as 3.14's argparse does. 1.22.0 was tagged but never published because this test failed on 3.14; this release carries all of its changes.
+
+## [1.22.0] - 2026-11-14
+
+Tagged `v1.22.0` but never published: the release tests failed on Python 3.14. Its changes shipped in 1.22.1.
 
 ## [1.21.0] - 2026-11-09
 

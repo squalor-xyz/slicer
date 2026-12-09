@@ -70,6 +70,49 @@ class PathsTests(unittest.TestCase):
     self.assertEqual(paths.extract("` src/a.py `"), ["src/a.py"])
     self.assertEqual(paths.extract("`src/a b.py`"), [])
 
+  def test_PathToken_SingleWord_AgreesWithExtract(self) -> None:
+    top_level = {"CHANGELOG.md", "assets"}
+    words = (
+      "src/slicer/config.py", "src/slicer/ops.py:1848", "tests/test_next.py:10-20",
+      "./docs/agents.md", "./engine", "./NEWS.md", "NEWS.md", "CHANGELOG.md", "Makefile/",
+      "assets/template", "next", "files_section", "0.5", "/", "//", "./", "os.path",
+      "and/or", "*.md", "https://example.com/a.json", " src/a.py ",
+    )
+    for word in words:
+      with self.subTest(word=word):
+        found = paths.extract(f"`{word}`", top_level=top_level)
+        self.assertLessEqual(len(found), 1)
+        self.assertEqual(
+          paths.path_token(word, top_level=top_level), found[0] if found else None,
+        )
+
+  def test_Extract_TildeLineAnchor_KeepsThePath(self) -> None:
+    self.assertEqual(paths.extract("`src/a.py:~60`"), ["src/a.py"])
+    self.assertEqual(paths.extract("`src/b.py:~60-75`"), ["src/b.py"])
+    self.assertEqual(paths.path_token("src/a.py:~60"), "src/a.py")
+
+  def test_BadAnchors_CommaListAnchor_NamesSpanAndPath(self) -> None:
+    body = "- `docs/design.md:890-896,2925-2929` — the design, and `src/a.py:12`\n"
+    self.assertEqual(
+      paths.bad_anchors(body), [("docs/design.md:890-896,2925-2929", "docs/design.md")],
+    )
+
+  def test_BadAnchors_ColumnLetterAndDoubleColonAnchors_AreReported(self) -> None:
+    body = "`src/a.py:12:30` `src/a.py:L12` `src/a.py::Cls` `src/a.py:L12` ` CHANGELOG.md:x `"
+    self.assertEqual(paths.bad_anchors(body, top_level={"CHANGELOG.md"}), [
+      ("src/a.py:12:30", "src/a.py"),
+      ("src/a.py:L12", "src/a.py"),
+      ("src/a.py::Cls", "src/a.py"),
+      ("CHANGELOG.md:x", "CHANGELOG.md"),
+    ])
+
+  def test_BadAnchors_GoodAnchorsBarePathsAndNonPaths_AreNotReported(self) -> None:
+    body = (
+      "`src/a.py` `src/a.py:12` `src/a.py:12-20` `src/a.py:~60` "
+      "`https://example.com/x.py` `files_section` `a:b` `NEWS.md:12:30`"
+    )
+    self.assertEqual(paths.bad_anchors(body), [])
+
   def test_Paths_NoBackticks_ReturnsEmpty(self) -> None:
     self.assertEqual(paths.extract(""), [])
     self.assertEqual(paths.extract("only prose, src/a.py"), [])

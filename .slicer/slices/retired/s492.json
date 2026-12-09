@@ -1,0 +1,39 @@
+{
+  "id": "s492",
+  "title": "Fix the S707 test case `wrapText(\"5 more words here\", 8)` before the implementer starts. It cannot break between `5` and `more`; the implementer should use a narrower width such as 4 or 5, which keeps the intent that a count without `+` is not held together",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The spec-check reported this as tool feedback (friction) on slicer in spec check of S707, project ork, item S707:\n\nFix the S707 test case `wrapText(\"5 more words here\", 8)` before the implementer starts. It cannot break between `5` and `more`; the implementer should use a narrower width such as 4 or 5, which keeps the intent that a count without `+` is not held together\n\nEvidence: breakAt at internal/tui/overview.go:1535 breaks at the last single space whose prefix is at most n wide. \"5 more\" is 6 columns, which fits in 8, so the current code and the fixed code both return \"5 more\" / \"words here\". The spec says it breaks between `5` and `more`, so that assertion would fail as written. Width 4 or 5 gives \"5\" / \"more words here\" (then \"more words\" / \"here\" at 5)."
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

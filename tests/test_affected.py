@@ -523,7 +523,7 @@ class AffectedTests(unittest.TestCase):
     path = self.map_file({renamed: ["src/slicer/ops.py:4"], live: ["src/slicer/ops.py:4"]})
     code, out, err = _run(["--map", str(path), "--sha", SHA, "--run", "--lines", "src/slicer/ops.py:4-4"])
     self.assertEqual(code, 2, err)
-    self.assertEqual(out.splitlines(), sorted([renamed, live]))
+    self.assertEqual(out, "selected 2 test(s)\n")
     self.assertIn(f"{renamed} did not load", err)
     self.assertNotIn("ERROR: ", err)
     self.assertIn("Ran 1 test", err)
@@ -536,10 +536,55 @@ class AffectedTests(unittest.TestCase):
     path = self.map_file({first: ["src/slicer/ops.py:4"], second: ["src/slicer/ops.py:4"]})
     code, out, err = _run(["--map", str(path), "--sha", SHA, "--run", "--lines", "src/slicer/ops.py:4-4"])
     self.assertEqual(code, 0, err)
-    self.assertEqual(out.splitlines(), sorted([first, second]))
+    self.assertEqual(out, "selected 2 test(s)\n")
     self.assertIn("Ran 2 tests", err)
     self.assertNotIn("did not load", err)
     self.assertNotIn(DISCOVER, err)
+
+  def test_Run_Default_PrintsTheCountNotTheIds(self) -> None:
+    module = self.id().rsplit(".", 1)[0]
+    first = module + ".test_Diff_Hunks_UseOldNumbersForDeletionsAndNewForAdditions"
+    second = module + ".test_Affected_Imports_StayInsideTheStandardLibrary"
+    path = self.map_file({first: ["src/slicer/ops.py:4"], second: ["src/slicer/ops.py:4"]})
+    code, out, err = _run(["--map", str(path), "--sha", SHA, "--run", "--lines", "src/slicer/ops.py:4-4"])
+    self.assertEqual(code, 0, err)
+    self.assertEqual(out, "selected 2 test(s)\n")
+    self.assertIn("Ran 2 tests", err)
+
+  def test_Run_List_PrintsTheIdsThenRuns(self) -> None:
+    module = self.id().rsplit(".", 1)[0]
+    first = module + ".test_Diff_Hunks_UseOldNumbersForDeletionsAndNewForAdditions"
+    second = module + ".test_Affected_Imports_StayInsideTheStandardLibrary"
+    path = self.map_file({first: ["src/slicer/ops.py:4"], second: ["src/slicer/ops.py:4"]})
+    code, out, err = _run([
+      "--map", str(path), "--sha", SHA, "--run", "--list", "--lines", "src/slicer/ops.py:4-4",
+    ])
+    self.assertEqual(code, 0, err)
+    self.assertEqual(out.splitlines(), sorted([first, second]))
+    self.assertIn("Ran 2 tests", err)
+
+  def test_Run_MergedCapture_PrintsTheCountBeforeUnittestOutput(self) -> None:
+    module = self.id().rsplit(".", 1)[0]
+    first = module + ".test_Diff_Hunks_UseOldNumbersForDeletionsAndNewForAdditions"
+    second = module + ".test_Affected_Imports_StayInsideTheStandardLibrary"
+    path = self.map_file({first: ["src/slicer/ops.py:4"], second: ["src/slicer/ops.py:4"]})
+    proc = subprocess.run(
+      [sys.executable, affected.__file__, "--map", str(path), "--sha", SHA, "--run",
+       "--lines", "src/slicer/ops.py:4-4"],
+      cwd=affected.ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+    )
+    self.assertEqual(proc.returncode, 0, proc.stdout)
+    lines = proc.stdout.splitlines()
+    self.assertEqual(lines[0], "selected 2 test(s)")
+    self.assertIn("Ran 2 tests", proc.stdout)
+
+  def test_Record_List_IsRefused(self) -> None:
+    # A refusal that lets record through would trace the whole suite; fail fast instead.
+    self.enterContext(patch.object(affected, "record", side_effect=AssertionError("record ran")))
+    code, out, err = _run(["record", "--list"])
+    self.assertEqual(code, 2)
+    self.assertEqual(out, "")
+    self.assertIn("record only accepts --map", err)
 
   def test_Run_SelectedModuleFailsToImport_NamesTheErrorAndRunsTheRest(self) -> None:
     directory = Path(tempfile.mkdtemp())

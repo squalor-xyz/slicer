@@ -282,15 +282,188 @@ class ReadinessTests(unittest.TestCase):
       shown = json.loads(repo.run("show", "S01", "--json", "--lean")[1])
       self.assertIs(shown["ready"], True)
 
-  def test_Show_Text_AddsAReadyLineOnlyOnceChecked(self) -> None:
+  def test_Show_Text_NeverChecked_SaysNoSpecCheckRecorded(self) -> None:
     with self.repo() as repo:
       plain = repo.run("show", "S01")[1]
-      self.assertNotIn("Ready:", plain)
+      self.assertIn("Ready: false (no spec check recorded; `slicer ready S01 --by NAME` records one)", plain)
       self.mark(repo)
       checked = repo.run("show", "S01")[1]
-      self.assertRegex(checked, r"Ready: true \(Ada, \d{4}-\d\d-\d\dT")
+      self.assertRegex(checked, r"Ready: true \(Ada, \d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ\)\n")
       repo.run("edit", "S01", "--section", "Check", "--text", "changed")
-      self.assertRegex(repo.run("show", "S01")[1], r"Ready: stale \(Ada, ")
+      self.assertRegex(repo.run("show", "S01")[1],
+                       r"Ready: stale \(Ada, \d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ; the spec changed since the check\)")
+
+  def test_Show_Text_SliceFileMissing_SaysSo(self) -> None:
+    with self.repo() as repo:
+      self.mark(repo)
+      (repo.root / ".slicer" / "slices" / "S01.json").unlink()
+      code, out, err = repo.run("show", "S01")
+      self.assertEqual(code, 0, err)
+      self.assertRegex(out, r"Ready: stale \(Ada, [^;]+; the slice file is missing\)")
+
+  def test_Show_Text_BareRow_HasNoReadyLine(self) -> None:
+    with support.TempRepo() as repo:
+      repo.run("init")
+      repo.run("add", "bare row")
+      out = repo.run("show", "S01")[1]
+      self.assertIn("slicer promote S01", out)
+      self.assertNotIn("Ready:", out)
+
+  def assert_reason_follows_ready(self, obj: dict, reason: str) -> None:
+    self.assertEqual(obj["ready_reason"], reason)
+    keys = list(obj)
+    self.assertEqual(keys[keys.index("ready") + 1], "ready_reason")
+
+  def test_ReadyReason_NeverChecked_IsNotChecked(self) -> None:
+    with self.repo() as repo:
+      payload = json.loads(repo.run("show", "S01", "--json")[1])
+      self.assertIs(payload["ready"], False)
+      self.assert_reason_follows_ready(payload, "not_checked")
+
+  def test_ReadyReason_BareRow_IsNoSlice(self) -> None:
+    with support.TempRepo() as repo:
+      repo.run("init")
+      repo.run("add", "bare row")
+      row = json.loads(repo.run("list", "--json")[1])[0]
+      self.assertIs(row["ready"], False)
+      self.assert_reason_follows_ready(row, "no_slice")
+      shown = json.loads(repo.run("show", "S01", "--json")[1])
+      self.assert_reason_follows_ready(shown, "no_slice")
+
+  def test_ReadyReason_Checked_IsChecked(self) -> None:
+    with self.repo() as repo:
+      code, out, err = repo.run("ready", "S01", "--by", "Ada", "--json")
+      self.assertEqual(code, 0, err)
+      said = json.loads(out)
+      self.assertIs(said["ready"], True)
+      self.assert_reason_follows_ready(said, "checked")
+      shown = json.loads(repo.run("show", "S01", "--json")[1])
+      self.assert_reason_follows_ready(shown, "checked")
+      row = json.loads(repo.run("list", "--json")[1])[0]
+      self.assert_reason_follows_ready(row, "checked")
+      plain = json.loads(repo.run("next", "--json")[1])
+      self.assert_reason_follows_ready(plain, "checked")
+      picked = json.loads(repo.run("next", "--ready", "--json")[1])["item"]
+      self.assert_reason_follows_ready(picked, "checked")
+
+  def test_ReadyReason_SpecEdited_IsSpecChanged(self) -> None:
+    with self.repo() as repo:
+      self.mark(repo)
+      repo.run("edit", "S01", "--section", "Check", "--text", "changed")
+      payload = json.loads(repo.run("show", "S01", "--json")[1])
+      self.assertEqual(payload["ready"], "stale")
+      self.assert_reason_follows_ready(payload, "spec_changed")
+
+  def test_ReadyReason_SliceFileMissing_IsSliceMissing(self) -> None:
+    with self.repo() as repo:
+      self.mark(repo)
+      (repo.root / ".slicer" / "slices" / "S01.json").unlink()
+      code, out, err = repo.run("list", "--json")
+      self.assertEqual(code, 0, err)
+      row = json.loads(out)[0]
+      self.assertEqual(row["ready"], "stale")
+      self.assert_reason_follows_ready(row, "slice_missing")
+
+  def test_ReadyReason_Lean_KeepsTheKey(self) -> None:
+    with self.repo() as repo:
+      shown = json.loads(repo.run("show", "S01", "--json", "--lean")[1])
+      self.assert_reason_follows_ready(shown, "not_checked")
+      row = json.loads(repo.run("list", "--json", "--lean")[1])[0]
+      self.assert_reason_follows_ready(row, "not_checked")
+
+  def test_ReadyReason_NextBatch_EveryItemCarriesIt(self) -> None:
+    with self.repo(2) as repo:
+      self.mark(repo, "S02")
+      expected = {"S01": "not_checked", "S02": "checked"}
+      for ready in ((), ("--ready",)):
+        with self.subTest(ready=ready):
+          code, out, err = repo.run("next", "--batch", "2", *ready, "--json")
+          self.assertEqual(code, 0, err)
+          entries = json.loads(out)["items"]
+          self.assertEqual(len(entries), 2)
+          for entry in entries:
+            item = entry["item"] if ready else entry
+            self.assert_reason_follows_ready(item, expected[item["id"]])
+
+  def stub(self, repo: support.TempRepo, item_id: str = "S02") -> None:
+    """Add a slice whose required sections are all empty, as `promote` writes it."""
+    repo.run("add", "a stub")
+    code, _, err = repo.run("promote", item_id)
+    self.assertEqual(code, 0, err)
+
+  def test_Ready_EmptyRequiredSection_IsUnspecifiedAndWritesNothing(self) -> None:
+    with self.repo() as repo:
+      self.stub(repo)
+      before = repo.read(".slicer/index.json"), repo.read(".slicer/log.jsonl")
+      code, out, _ = repo.run("ready", "S02", "--by", "Ada", "--json")
+      self.assertEqual(code, 2, out)
+      self.assertEqual(self.error_code(out), "unspecified")
+      self.assertIn("missing Implement, Check", out)
+      self.assertIn("slicer edit S02 --section NAME", out)
+      self.assertEqual((repo.read(".slicer/index.json"), repo.read(".slicer/log.jsonl")), before)
+      self.assertIs(self.ready_of(repo, "S02"), False)
+
+  def test_Ready_DoneStub_IsStillUnspecified(self) -> None:
+    with self.repo() as repo:
+      self.stub(repo)
+      self.assertEqual(repo.run("set", "S02", "--status", "done")[0], 0)
+      code, out, _ = repo.run("ready", "S02", "--by", "Ada", "--json")
+      self.assertEqual(code, 2, out)
+      self.assertEqual(self.error_code(out), "unspecified")
+
+  def test_Ready_PlaceholderFailingTests_IsUnspecified(self) -> None:
+    with self.repo() as repo:
+      code, _, err = repo.run("edit", "S01", "--section", "Failing tests", "--text", "add tests later")
+      self.assertEqual(code, 0, err)
+      code, out, _ = repo.run("ready", "S01", "--by", "Ada", "--json")
+      self.assertEqual(code, 2, out)
+      self.assertEqual(self.error_code(out), "unspecified")
+      self.assertIn("missing Failing tests", out)
+      self.assertIs(self.ready_of(repo), False)
+
+  def test_Show_UnspecifiedSlice_JsonListsMissingHeadings(self) -> None:
+    with self.repo() as repo:
+      self.stub(repo)
+      repo.run("edit", "S02", "--section", "Failing tests", "--text", "add tests later")
+      for lean in ((), ("--lean",)):
+        with self.subTest(lean=lean):
+          code, out, err = repo.run("show", "S02", "--json", *lean)
+          self.assertEqual(code, 0, err)
+          payload = json.loads(out)
+          self.assertEqual(payload["unspecified"], ["Implement", "Check", "Failing tests"])
+          keys = list(payload)
+          self.assertEqual(keys[keys.index("ready") + 1:keys.index("ready") + 3],
+                           ["ready_reason", "unspecified"])
+
+  def test_Show_SpecifiedSlice_JsonOmitsUnspecified(self) -> None:
+    with self.repo() as repo:
+      self.stub(repo)
+      self.assertEqual(json.loads(repo.run("show", "S02", "--json")[1])["unspecified"],
+                       ["Implement", "Check"])
+      repo.run("edit", "S02", "--section", "Implement", "--text", "Do the thing.")
+      repo.run("edit", "S02", "--section", "Check", "--text", "The thing works.")
+      self.assertNotIn("unspecified", json.loads(repo.run("show", "S02", "--json")[1]))
+
+  def test_Show_UnspecifiedSlice_TextAddsLineWithEditHints(self) -> None:
+    with self.repo() as repo:
+      self.stub(repo)
+      code, out, err = repo.run("show", "S02")
+      self.assertEqual(code, 0, err)
+      self.assertEqual(
+        out.rstrip("\n").split("\n")[-2:],
+        ["S02 is unspecified: Implement and Check are empty; fill with "
+         "`slicer edit S02 --section Implement` and `slicer edit S02 --section Check`",
+         "Ready: false (no spec check recorded; `slicer ready S02 --by NAME` records one)"],
+      )
+      self.assertNotIn("is unspecified", repo.run("show", "S01")[1])
+
+  def test_Show_DoneStub_ReportsNoUnspecified(self) -> None:
+    with self.repo() as repo:
+      self.stub(repo)
+      self.assertIn("unspecified", json.loads(repo.run("show", "S02", "--json")[1]))
+      self.assertEqual(repo.run("set", "S02", "--status", "done")[0], 0)
+      self.assertNotIn("unspecified", json.loads(repo.run("show", "S02", "--json")[1]))
+      self.assertNotIn("is unspecified", repo.run("show", "S02")[1])
 
 
 class DigestTests(unittest.TestCase):
@@ -383,6 +556,20 @@ class RecordShapeTests(unittest.TestCase):
     sl.sections[0].body = "changed"
     self.assertEqual(model.readiness_of(checked, sl), "stale")
     self.assertEqual(model.readiness_of(checked, None), "stale")
+
+  def test_ReadinessReason_States(self) -> None:
+    sl = model.Slice(id="S01", title="t", sections=[model.Section("Check", "b")])
+    record = model.Readiness("Ada", "2026-10-26T09:00:00Z", "", model.spec_digest(sl))
+    bare = model.Item(id="S01", title="t", status="open", has_slice=False)
+    unchecked = model.Item(id="S01", title="t", status="open", has_slice=True)
+    checked = model.Item(id="S01", title="t", status="open", has_slice=True, readiness=record)
+    self.assertEqual(model.readiness_reason(bare, None), "no_slice")
+    self.assertEqual(model.readiness_reason(unchecked, sl), "not_checked")
+    self.assertEqual(model.readiness_reason(unchecked, None), "not_checked")
+    self.assertEqual(model.readiness_reason(checked, sl), "checked")
+    self.assertEqual(model.readiness_reason(checked, None), "slice_missing")
+    sl.sections[0].body = "changed"
+    self.assertEqual(model.readiness_reason(checked, sl), "spec_changed")
 
 
 class SchemaTests(unittest.TestCase):

@@ -1,0 +1,39 @@
+{
+  "id": "s515",
+  "title": "allow read-only slicer refs in the spec-check sandbox, since S859 Implement step 1 depends on it for drifted anchors",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The spec-check reported this as tool feedback (friction) on slicer in spec check of S859, project ork, item S859:\n\nallow read-only slicer refs in the spec-check sandbox, since S859 Implement step 1 depends on it for drifted anchors\n\nEvidence: `slicer refs S859 --root /home/jon/code/squalor-xyz/ork` was denied: \"Permission for this tool use was denied. It requires approval, and this session has no approval surface\". I found the anchors by reading the files instead."
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

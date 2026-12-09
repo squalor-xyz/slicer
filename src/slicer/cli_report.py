@@ -9,8 +9,11 @@ so a terminal-less run never loads curses. Each handler is attached to its subpa
 from __future__ import annotations
 
 import argparse
+import functools
+import json
 import sys
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from slicer import __version__, ai, model, ops, refs, render, snapshot, store, sync, verify
 from slicer.cli_common import (
@@ -18,6 +21,9 @@ from slicer.cli_common import (
   _log_timestamp, _mutating, _state, _status_tally,
 )
 from slicer.errors import SlicerError, StateError
+
+if TYPE_CHECKING:
+  from slicer.check import CheckReport
 
 
 def cmd_render(args: argparse.Namespace) -> int:
@@ -138,6 +144,35 @@ def cmd_refs(args: argparse.Namespace) -> int:
   return code if code != OK else args._refs_exit
 
 
+def _count(n: int, one: str, many: str) -> str:
+  return f"{n} {one if n == 1 else many}"
+
+
+def _check_failed_line(report: CheckReport) -> str:
+  """The closing line of a failed `check`: each failing check with its count, then only
+  the steps that clear them, so a reader of the last line alone knows what to run."""
+  parts = [
+    _count(n, one, many)
+    for n, one, many in (
+      (len(report.stale_render), "stale render", "stale renders"),
+      (len(report.orphan_render), "orphan render", "orphan renders"),
+      (len(report.stale_sync), "stale sync", "stale syncs"),
+      (len(report.problems), "problem", "problems"),
+    )
+    if n
+  ]
+  commands = []
+  if report.stale_render or report.orphan_render:
+    commands.append("`slicer render`")
+  if report.stale_sync:
+    commands.append("`slicer sync`")
+  steps = ["run " + " and ".join(commands)] if commands else []
+  if report.problems:
+    steps.append("fix each problem line above")
+  steps.append("then re-run")
+  return f"check failed: {', '.join(parts)}; {', '.join(steps)}"
+
+
 def cmd_check(args: argparse.Namespace) -> int:
   state = _state(args)
   report, lines = _check_report(state, show_diff=args.diff)
@@ -146,7 +181,7 @@ def cmd_check(args: argparse.Namespace) -> int:
   elif report.ok:
     lines.append("check passed with warnings")
   else:
-    lines.append("check failed; run `slicer render` and `slicer sync`, then re-run")
+    lines.append(_check_failed_line(report))
   _emit(args, report.to_dict(), "\n".join(lines))
   return OK if report.ok else DRIFT
 
@@ -199,6 +234,22 @@ def cmd_snapshot(args: argparse.Namespace) -> int:
     print("slicer: usage: repeated snapshot part(s) " + ",".join(dict.fromkeys(repeated)) + choose,
           file=sys.stderr)
     return USAGE
+  held: dict[str, dict[str, str]] = {}
+  held_prints: dict[str, dict[str, str]] = {}
+  if args.since is not None:
+    source = "stdin" if args.since == "-" else args.since
+    try:
+      text = sys.stdin.read() if args.since == "-" else Path(args.since).read_text(encoding="utf-8")
+      reply = json.loads(text)
+    except (OSError, ValueError) as exc:  # a missing file, bad UTF-8 or bad JSON
+      print(f"slicer: usage: --since {source}: cannot read a snapshot reply: {exc}", file=sys.stderr)
+      return USAGE
+    if not isinstance(reply, dict) or not isinstance(reply.get("projects"), list):
+      print(f"slicer: usage: --since {source}: not a snapshot reply: no `projects` list",
+            file=sys.stderr)
+      return USAGE
+    held = snapshot.held_revisions(reply)
+    held_prints = snapshot.held_fingerprints(reply)
   projects = []
   exit_code = OK
   for root in snapshot_roots(args):
@@ -217,22 +268,28 @@ def cmd_snapshot(args: argparse.Namespace) -> int:
           raise failure
         if not path.is_dir():
           raise StateError(f"no project directory: {path}", code="no_project")
-        state = store.load(path)
+        project = store.discover(path)
+        state = functools.cache(lambda: store.load(project))  # not before a part needs it
 
-        def read(command):
-          sub = _built_parser().parse_args([command, "--json"])
-          sub._state = state
+        def read(*argv):
+          """What `slicer ARGV... --json` gives for this project, collected and not printed."""
+          sub = _built_parser().parse_args([*argv, "--json"])
+          sub.root = str(project)  # `relay-run` finds its ledger from this, not the cwd
+          if argv[0] != "relay-run":  # its handlers need no loaded state
+            sub._state = state()
           sub._collect = []
           sub.func(sub)
           return sub._collect[-1]
 
-        projects.append(snapshot.build(state, parts, read))
+        key = str(project.resolve())
+        projects.append(snapshot.build(project, state, parts, read, held.get(key),
+                                       held_prints.get(key)))
       except (SlicerError, OSError) as exc:
         code = exc.code if isinstance(exc, SlicerError) else "io"
         exit_code = max(exit_code, _exit_for(code))
         projects.append({"root": str(path), "revision": None, "parts": {},
                          "error": {"code": code, "message": str(exc), "command": "snapshot"}})
-  _dump_json(args, {"snapshot": 1, "slicer": __version__, "contract": ai.RELAY_CONTRACT,
+  _dump_json(args, {"snapshot": snapshot.SCHEMA, "slicer": __version__, "contract": ai.RELAY_CONTRACT,
                     "projects": projects})
   return exit_code
 

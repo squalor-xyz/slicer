@@ -7,7 +7,8 @@ import unittest
 
 import support
 
-ITEM_KEYS = ["attempts", "depends_on", "effective_score", "id", "note_records", "notes", "path", "ready", "status", "title"]
+ITEM_KEYS = ["attempts", "depends_on", "effective_score", "id", "note_records", "notes", "path", "ready",
+             "ready_reason", "status", "title"]
 
 
 class ReadyTests(unittest.TestCase):
@@ -171,6 +172,7 @@ class ReadyTests(unittest.TestCase):
           "title": "work",
           "status": "open",
           "ready": False,
+          "ready_reason": "no_slice",
           "effective_score": 22,
         },
       })
@@ -289,6 +291,7 @@ class ReadyTests(unittest.TestCase):
           "title": "work",
           "status": "open",
           "ready": False,
+          "ready_reason": "not_checked",
           "effective_score": 22,
         },
         "slice": {
@@ -310,6 +313,7 @@ class ReadyTests(unittest.TestCase):
           "title": "bare",
           "status": "open",
           "ready": False,
+          "ready_reason": "no_slice",
           "effective_score": 22,
         },
       })

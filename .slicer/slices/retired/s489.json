@@ -1,0 +1,39 @@
+{
+  "id": "s489",
+  "title": "a Files-section edit should accept a list through a file or stdin; the body with 40 paths had to go through one long --text argument",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261129-193630-b98a276e, project ork, item S252:\n\na Files-section edit should accept a list through a file or stdin; the body with 40 paths had to go through one long --text argument\n\nEvidence: `slicer edit S252 --section Files --text \"...\"` needed every golden path inline"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

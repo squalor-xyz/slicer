@@ -1,0 +1,39 @@
+{
+  "id": "s517",
+  "title": "accept the section body from a file or stdin for slicer edit so a body with backticks needs no shell quoting",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261203-115614-b44a6987, project ork, item S913:\n\naccept the section body from a file or stdin for slicer edit so a body with backticks needs no shell quoting\n\nEvidence: slicer edit S913 --section Files --text \"...\" with backticked paths was denied as multiple operations; single quotes worked but forbid apostrophes"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

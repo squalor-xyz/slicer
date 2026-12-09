@@ -1,0 +1,39 @@
+{
+  "id": "s534",
+  "title": "flag a slice whose Failing tests names a test missing from the Files test file at review time",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The reviewer reported this as tool feedback (deterministic-check) on slicer in ork run ork-20261204-171013-bbeb481e, project slicer-go, item S10:\n\nflag a slice whose Failing tests names a test missing from the Files test file at review time\n\nEvidence: slice lists TestVcs_NotARepo_Cached; vcs_test.go:145 defines TestVcs_NotARepo_NotCached"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

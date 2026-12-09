@@ -399,6 +399,37 @@ class CliTests(unittest.TestCase):
       self.assertEqual(code, 1)
       self.assertIn("wrong folder", out)
 
+  def test_Verify_SliceFileInTheWrongFolder_NamesTheGitMove(self) -> None:
+    with self.repo() as repo:
+      state = repo.state()
+      state.index.require("S02").status = "done"
+      state.save_index()
+      code, out, _ = repo.run("verify")
+      self.assertEqual(code, 1)
+      self.assertIn("wrong folder", out)
+      self.assertIn("git mv .slicer/slices/S02.json .slicer/slices/done/S02.json", out)
+
+  def test_Verify_WrongFolderFixedWithTheNamedGitMove_Passes(self) -> None:
+    with self.repo(git=True) as repo:
+      state = repo.state()
+      state.index.require("S02").status = "done"
+      state.save_index()
+      repo.commit("S02 done, file left open")
+      code, out, _ = repo.run("verify")
+      self.assertEqual(code, 1)
+      line = next((l for l in out.splitlines() if "wrong folder" in l), "")
+      self.assertIn("git mv ", line)
+      command = shlex.split(line.split("git mv ", 1)[1].split(" (", 1)[0])
+      self.assertEqual(len(command), 2, line)
+      moved = repo._git("mv", *command)
+      self.assertEqual(moved.returncode, 0, moved.stderr)
+      code, out, _ = repo.run("verify")
+      self.assertEqual(code, 0, out)
+      status = repo._git("status", "--short").stdout.splitlines()
+      self.assertTrue(
+        any(l.startswith("R") and "S02.json" in l for l in status), status
+      )
+
   def test_Verify_DoneItemAbsentFromHistory_IsWarnedNotFailed(self) -> None:
     with self.repo(git=True) as repo:
       repo.commit("initial import, mentioning nothing")
@@ -942,7 +973,7 @@ class ListBlockedMarkerTests(unittest.TestCase):
 
   def test_List_Json_Unchanged_ByBlockedMarker(self) -> None:
     keys = ["id", "title", "short_title", "status", "has_slice", "depends_on", "notes",
-            "note_records", "claim", "fields", "ready", "in_work_elsewhere"]
+            "note_records", "claim", "fields", "ready", "ready_reason", "in_work_elsewhere"]
     with self.repo() as repo:
       rows = json.loads(repo.run("list", "--json")[1])
       # Blocked and unblocked rows alike carry these keys, in this order.

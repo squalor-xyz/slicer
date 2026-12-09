@@ -260,6 +260,107 @@ class ParserErrorTests(unittest.TestCase):
         self.assertTrue(result.stdout.startswith("usage: slicer"))
         self.assertEqual(result.stderr, "")
 
+  def test_ParserFailure_ShowRenderStrict_NamesStartAndEdit(self) -> None:
+    for argv in (("show", "S01", "--render", "--strict", "--json"),
+                 ("show", "S01", "--render", "--strict")):
+      with self.subTest(argv=argv), patch("slicer.store.load") as load, \
+           patch("slicer.store.project_lock") as lock:
+        code, out, err = self.run_main(argv)
+        self.assertEqual(code, 2)
+        if "--json" in argv:
+          error = json.loads(out)["error"]
+          self.assertEqual(error["code"], "usage")
+          self.assertEqual(error["command"], "show")
+          message = error["message"]
+        else:
+          self.assertEqual(out, "")
+          message = err.split(": error: ", 1)[1].rstrip("\n")
+        self.assertTrue(message.startswith("unrecognized arguments: --render --strict"), message)
+        self.assertIn("only reads", message)
+        self.assertIn("slicer start", message)
+        self.assertIn("slicer edit", message)
+        self.assertEqual(err.count(f": error: {message}\n"), 1)
+        load.assert_not_called()
+        lock.assert_not_called()
+
+  def test_ParserFailure_ReadOnlyCommandRenderOrStrictAlone_NamesStartAndEdit(self) -> None:
+    for argv in (("show", "S01", "--strict"), ("show", "S01", "--render"), ("list", "--render")):
+      with self.subTest(argv=argv):
+        code, out, _ = self.run_main((*argv, "--json"))
+        self.assertEqual(code, 2)
+        message = json.loads(out)["error"]["message"]
+        self.assertIn("slicer start", message)
+        self.assertIn("slicer edit", message)
+
+  def test_ParserFailure_OtherReadOnlyCommandsRender_NamesStartAndEdit(self) -> None:
+    for argv in (("find", "x"), ("deps",), ("status",), ("plan-parallel",), ("stats",),
+                 ("log",), ("sections",)):
+      with self.subTest(argv=argv):
+        code, out, _ = self.run_main((*argv, "--render", "--json"))
+        self.assertEqual(code, 2)
+        message = json.loads(out)["error"]["message"]
+        self.assertTrue(message.startswith("unrecognized arguments: --render; "), message)
+        self.assertIn("slicer start", message)
+
+  def test_ParserFailure_ReadOnlyCommandRenderWithValue_NamesStartAndEdit(self) -> None:
+    for flag in ("--render=yes", "--strict=1"):
+      with self.subTest(flag=flag):
+        code, out, _ = self.run_main(("show", "S01", flag, "--json"))
+        self.assertEqual(code, 2)
+        message = json.loads(out)["error"]["message"]
+        self.assertTrue(message.startswith(f"unrecognized arguments: {flag}; "), message)
+        self.assertIn("slicer start", message)
+
+  def test_ParserFailure_ReadOnlyCommandFlagPrefixOnly_KeepsPlainMessage(self) -> None:
+    code, out, _ = self.run_main(("show", "S01", "--renders", "--json"))
+    self.assertEqual(code, 2)
+    self.assertEqual(json.loads(out)["error"]["message"], "unrecognized arguments: --renders")
+
+  def test_ParserFailure_MutatingCommandUnknownStrict_KeepsPlainMessage(self) -> None:
+    # `changelog add` writes state but takes no --strict; the hint is for read-only commands.
+    code, out, _ = self.run_main(("changelog", "add", "S01", "--text", "x", "--strict", "--json"))
+    self.assertEqual(code, 2)
+    self.assertEqual(json.loads(out)["error"]["message"], "unrecognized arguments: --strict")
+
+  def test_ParserFailure_RenderStrict_KeepsPlainMessage(self) -> None:
+    # These write but carry no `mutates` marker and take no --render/--strict; the hint
+    # would wrongly call them read-only (decision cli.read-only-flag-hint, option 3).
+    for argv, flag in ((("render", "--strict"), "--strict"), (("sync", "--render"), "--render"),
+                       (("feedback", "--render"), "--render"), (("init", "--strict"), "--strict"),
+                       (("setup-git", "--render"), "--render"),
+                       (("relay-run", "end", "R1", "--outcome", "pass", "--strict"), "--strict")):
+      with self.subTest(argv=argv):
+        code, out, _ = self.run_main((*argv, "--json"))
+        self.assertEqual(code, 2)
+        self.assertEqual(json.loads(out)["error"]["message"], f"unrecognized arguments: {flag}")
+
+  def test_ParserFailure_NoCommandRender_KeepsPlainMessage(self) -> None:
+    # `--about` parses without a command, so there is no handler to call read-only.
+    code, out, _ = self.run_main(("--about", "--render", "--json"))
+    self.assertEqual(code, 2)
+    self.assertEqual(json.loads(out)["error"]["message"], "unrecognized arguments: --render")
+
+  def test_ParserFailure_OtherMessageNamingRender_KeepsPlainMessage(self) -> None:
+    # Only argparse's unrecognized-arguments failure gets the hint, not every message
+    # that happens to hold a `--render` token.
+    import argparse
+
+    from slicer.cli import _read_only_flag_hint
+    from slicer.cli_parser import cmd_show
+    self.assertTrue(cmd_show.reads_only)
+    message = "argument --sort: invalid choice: --render"
+    self.assertEqual(_read_only_flag_hint(argparse.Namespace(func=cmd_show), message), message)
+
+  def test_ParserFailure_ReadOnlyCommandOtherUnknownFlag_KeepsPlainMessage(self) -> None:
+    code, out, _ = self.run_main(("show", "S01", "--purge", "--json"))
+    self.assertEqual(code, 2)
+    self.assertEqual(json.loads(out)["error"]["message"], "unrecognized arguments: --purge")
+
+  def test_ParserFailure_MutatingCommandUnknownFlag_KeepsPlainMessage(self) -> None:
+    code, out, _ = self.run_main(("retire", "S01", "--reason", "x", "--purge", "--json"))
+    self.assertEqual(code, 2)
+    self.assertEqual(json.loads(out)["error"]["message"], "unrecognized arguments: --purge")
+
   def test_ParserFailure_MutatingCommand_LeavesTrackingUnchanged(self) -> None:
     with support.TempRepo() as repo:
       repo.run("init")

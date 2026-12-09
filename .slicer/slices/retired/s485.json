@@ -1,0 +1,39 @@
+{
+  "id": "s485",
+  "title": "A follow-up slice filed from a reviewer finding (such as S638) should carry Files, Failing tests, Implement and Check sections, or `slicer show` should say they are unwritten.",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The spec-check reported this as tool feedback (friction) on slicer in spec check of S638, project ork, item S638:\n\nA follow-up slice filed from a reviewer finding (such as S638) should carry Files, Failing tests, Implement and Check sections, or `slicer show` should say they are unwritten.\n\nEvidence: `slicer show S638 --json --lean` returns `\"ready\":false`, and Files, Failing tests, Implement, Check and Git have no body. Only Why is filled. I closed the gaps from `internal/cli/render_test.go:459` and `docs/design.md:834-841`."
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

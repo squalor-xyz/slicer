@@ -11,31 +11,26 @@ from __future__ import annotations
 
 import argparse
 import json
-import shlex
 import sys
 from contextlib import nullcontext
 from datetime import datetime, timezone
 from pathlib import Path
 
-from slicer import cli_common, graph, model, note_pack, ops, queries, render, store
+from slicer import cli_common, graph, model, note_pack, queries, store
 from slicer.cli_common import OK, USAGE, _census, _emit, _item_lookup, _mutating, _state, _status_tally
 from slicer.config import Config
 from slicer.errors import StateError
 
 
 def _unspecified_payload(result: queries.NextResult | queries.BatchResult | queries.ParallelPlan) -> list[dict[str, object]]:
-  return [{"id": item_id, "missing": missing} for item_id, missing in result.unspecified]
+  return [{"id": item_id, "missing": missing} for item_id, missing, _ in result.unspecified]
 
 
 def _unspecified_lines(result: queries.NextResult | queries.BatchResult | queries.ParallelPlan) -> list[str]:
   lines: list[str] = []
-  for item_id, missing in result.unspecified:
-    names = " and ".join(missing)
-    edits = " and ".join(
-      f"`slicer edit {item_id} --section {shlex.quote(name)}`" for name in missing
-    )
-    verb = "is" if len(missing) == 1 else "are"
-    lines.append(f"skipped {item_id}: {names} {verb} empty. Fill them with {edits}.")
+  for item_id, missing, placeholders in result.unspecified:
+    what, edits = cli_common._spec_gap_words(item_id, missing, placeholders)
+    lines.append(f"skipped {item_id}: {what}. Fill them with {edits}.")
   return lines
 
 
@@ -157,7 +152,7 @@ def _next_fields(
   inherited = "^" if eff > item.score else ""
   payload = item.to_dict() | {
     "path": str(path) if path else None, "effective_score": eff,
-    "ready": queries.ready_state(state, item),
+    "ready": queries.ready_state(state, item), "ready_reason": queries.ready_reason(state, item),
   }
   lines = [
     f"{item.id}  {item.display_title()}",
@@ -234,6 +229,7 @@ def _ready_entry(
       "title": item.title,
       "status": item.status,
       "ready": queries.ready_state(state, item),
+      "ready_reason": queries.ready_reason(state, item),
       "depends_on": list(item.depends_on),
       "attempts": item.attempts,
       **_note_fields(item, manifest),
@@ -363,6 +359,8 @@ def _select_next(args: argparse.Namespace, *, locked: bool) -> int:
   item = result.item
   _reject_unknown_sections(args, state, [item])
   if args.start:
+    from slicer import ops
+
     before = _claim_marks([item])
     with (nullcontext() if locked else store.project_lock(state.root)):
       if not locked:
@@ -386,6 +384,8 @@ def _select_next(args: argparse.Namespace, *, locked: bool) -> int:
     else:
       payload = payload | {"slice": sl.to_dict()}
       # The banner names the source file, which is the path this text keeps out.
+      from slicer import render
+
       lines.append(render.slice_body(
         sl, state.config, state.template("slice.md"), item.rendered_notes))
   _emit(args, payload, "\n".join(lines))
@@ -426,6 +426,8 @@ def _cmd_next_batch(
   _reject_unknown_sections(args, state, result.items)
   items = result.items
   if args.start:
+    from slicer import ops
+
     # Empty batches never start. Capped and rendered selection already hold
     # the lock; otherwise take it here. One staged start_many ensures that a
     # failure keeps every id unclaimed: no status, move, or log line.
@@ -665,6 +667,8 @@ def cmd_list(args: argparse.Namespace) -> int:
     items = [i for i in items if i.pass_key == args.pass_key]
   if args.wave is not None:
     # Validation only: `valid_wave` is pure and writes nothing.
+    from slicer import ops
+
     wave = ops.valid_wave(args.wave)
     if wave is None:
       raise StateError("--wave needs an integer >= 1 to filter by", code="usage")
@@ -722,7 +726,8 @@ def cmd_list(args: argparse.Namespace) -> int:
     lines.append(f"{hidden_count} {noun} hidden (done or retired); use --all to show them")
   lines.extend(_sibling_only_lines(only_sibling))
   rows = [
-    i.to_dict() | {"ready": queries.ready_state(state, i), "in_work_elsewhere": elsewhere.get(i.id, [])}
+    i.to_dict() | {"ready": queries.ready_state(state, i), "ready_reason": queries.ready_reason(state, i),
+                   "in_work_elsewhere": elsewhere.get(i.id, [])}
     for i in items
   ]
   if args.envelope:
@@ -958,6 +963,8 @@ def cmd_show(args: argparse.Namespace) -> int:
       "--section Implement. `slicer sections` lists the names",
       code="usage",
     )
+  from slicer import render
+
   resolved = render.citations(state.index, item)
   header = render.header_lines(state.index, item)
   kids = queries.slivers_of(state, item.id)
@@ -969,7 +976,8 @@ def cmd_show(args: argparse.Namespace) -> int:
       lines.append(header)
     lines.append(f"(no slice yet; run `slicer promote {item.id}`)")
     _emit(args, item.to_dict() | _note_fields(item, manifest) | {
-            "ready": queries.ready_state(state, item), "paths": queries.item_file_paths(state, item.id),
+            "ready": queries.ready_state(state, item), "ready_reason": queries.ready_reason(state, item),
+            "paths": queries.item_file_paths(state, item.id),
             "citations": resolved, "slivers": sliver_rows},
           "\n".join(lines + sliver_lines + _ready_line(state, item)
                     + _pack_text(item, sl, manifest, notes=False)))
@@ -977,22 +985,36 @@ def cmd_show(args: argparse.Namespace) -> int:
   text = render.render_slice(
     sl, state.config, state.template("slice.md"), item.rendered_notes, header,
   ).decode("utf-8")
+  # The gap `next` skips on, for an open or started slice; the key and line are absent without one.
+  empty, placeholders = queries.live_spec_gaps(state, item)
+  missing = empty + [heading for heading in placeholders if heading not in empty]
+  gap: dict[str, object] = {"unspecified": missing} if missing else {}
+  gap_lines = []
+  if missing:
+    what, edits = cli_common._spec_gap_words(item.id, missing, placeholders)
+    gap_lines.append(f"{item.id} is unspecified: {what}; fill with {edits}")
   _emit(args, item.to_dict() | _note_fields(item, manifest) | {
-    "ready": queries.ready_state(state, item),
+    "ready": queries.ready_state(state, item), "ready_reason": queries.ready_reason(state, item), **gap,
     "slice": sl.to_dict(), "paths": queries.item_file_paths(state, item.id),
     "citations": resolved, "slivers": sliver_rows,
-  }, "\n".join([text, *sliver_lines, *_ready_line(state, item),
+  }, "\n".join([text, *sliver_lines, *gap_lines, *_ready_line(state, item),
                 *_pack_text(item, sl, manifest, notes=False)]))
   return OK
 
 
 def _ready_line(state: store.State, item: model.Item) -> list[str]:
-  """The one text line `show` adds once a check is recorded; none before that."""
-  if item.readiness is None:
+  """The one text line `show` adds for an item with a slice or a record, saying why it is not
+  ready; none for a row with no slice and no record, whose promote hint already explains it."""
+  reason = queries.ready_reason(state, item)
+  if reason == "no_slice":
     return []
+  if reason == "not_checked":
+    return [f"Ready: false (no spec check recorded; `slicer ready {item.id} --by NAME` records one)"]
   record = item.readiness
-  verdict = "true" if queries.ready_state(state, item) is True else "stale"
-  return [f"Ready: {verdict} ({record.by}, {record.at})"]
+  if reason == "checked":
+    return [f"Ready: true ({record.by}, {record.at})"]
+  why = "the spec changed since the check" if reason == "spec_changed" else "the slice file is missing"
+  return [f"Ready: stale ({record.by}, {record.at}; {why})"]
 
 
 def cmd_status(args: argparse.Namespace) -> int:

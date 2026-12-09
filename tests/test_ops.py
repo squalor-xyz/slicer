@@ -179,6 +179,39 @@ class OpsTests(unittest.TestCase):
       self.assertEqual(code, 2)
       self.assertIn("--force", err)
 
+  def _delete_slice_file(self, repo: support.TempRepo, item_id: str) -> None:
+    path = repo.state().find_slice_file(item_id)
+    self.assertIsNotNone(path)
+    path.unlink()
+    state = repo.state()
+    self.assertTrue(state.index.require(item_id).has_slice)
+    self.assertIsNone(state.find_slice_file(item_id))
+
+  def _check_problems_naming(self, repo: support.TempRepo, item_id: str) -> list[str]:
+    _, out, _ = repo.run("check", "--json")
+    return [p for p in json.loads(out)["problems"] if item_id in p]
+
+  def test_Promote_MarkedButFileMissing_WritesTheFileWithoutForce(self) -> None:
+    with self._fresh() as repo:
+      self._delete_slice_file(repo, "S01")
+      code, _, err = repo.run("promote", "S01")
+      self.assertEqual(code, 0, err)
+      state = repo.state()
+      self.assertIsNotNone(state.find_slice_file("S01"))
+      self.assertEqual([s.heading for s in state.slices["S01"].sections], state.config.sections)
+      self.assertEqual(self._check_problems_naming(repo, "S01"), [])
+
+  def test_Promote_FromSourceMarkedButFileMissing_WritesTheFileWithoutForce(self) -> None:
+    with self._fresh() as repo:
+      self._delete_slice_file(repo, "S01")
+      repo.write("draft.md", "## Work\n\n### Why\nBecause it matters.\n")
+      code, _, err = repo.run("promote", "S01", "--file", str(repo.root / "draft.md"))
+      self.assertEqual(code, 0, err)
+      state = repo.state()
+      self.assertIsNotNone(state.find_slice_file("S01"))
+      self.assertEqual(state.slices["S01"].section("Why").body, "Because it matters.")
+      self.assertEqual(self._check_problems_naming(repo, "S01"), [])
+
   def test_Promote_FromASourceFile_PopulatesTheSections(self) -> None:
     with self.repo() as repo:
       repo.run("add", "a new idea")

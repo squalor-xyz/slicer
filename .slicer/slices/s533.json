@@ -1,0 +1,39 @@
+{
+  "id": "s533",
+  "title": "affected.py could skip a borrowed map when the file it lacks is unchanged by this worktree's own diff, rather than exiting 2",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261204-171422-13f7f893, project slicer, item s469:\n\naffected.py could skip a borrowed map when the file it lacks is unchanged by this worktree's own diff, rather than exiting 2\n\nEvidence: The borrowed s460 map refused because of src/slicer/__init__.py, which this slice never touched (the borrowed commit is older than HEAD)."
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

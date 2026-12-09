@@ -912,6 +912,8 @@ def append(root: Path, event: dict[str, object], *, path: Path | None = None) ->
 
 # The rounds a lane is counted in: the roles that implement, review and gate a slice.
 _ROUND_ROLES = ("implementer", "reviewer", "gate")
+# The counts one run gives a `by_model` row, in the order `_measure` keeps them.
+_MODEL_COUNTS = ("steps", "done", "fail", "gate_pass", "gate_fail", "first_pass", "fix_rounds")
 
 
 def _epoch(text: str) -> int:
@@ -964,20 +966,27 @@ def _measure(run: Run) -> dict[str, object]:
   rounds = [step for step in lane if step.role in _ROUND_ROLES]
   fix: dict[str, bool] = {}
   implementer_rounds = fix_rounds = 0
+  # The step that finished each implementer round, in round order: a rerun replaces the step
+  # it reran, so a round a rerun moved to another model is that model's.
+  finished_by: list[Step] = []
   previous: Step | None = None
   for index, step in enumerate(rounds):
     if step.role != "implementer":
       continue
     if previous is not None and previous.phase == "fail" and previous.reason:
       fix[step.id] = fix[previous.id]  # a rerun after a vendor limit is the same round
+      finished_by[-1] = step
     else:
       implementer_rounds += 1
       before = any(other.role != "implementer" for other in rounds[:index])
       after = any(other.role != "implementer" for other in rounds[index + 1:])
       fix[step.id] = before and after
       fix_rounds += fix[step.id]
+      finished_by.append(step)
     previous = step
   gate_rounds = gate_fails = with_verdict = 0
+  # Each gate step counted as a PASS (False) or a FAIL (True); a rerun is in neither.
+  gate_failed: dict[str, bool] = {}
   for index, step in enumerate(rounds):
     if step.role != "gate":
       continue
@@ -986,11 +995,26 @@ def _measure(run: Run) -> dict[str, object]:
     sent_back = following is not None and following.role == "implementer" and fix[following.id]
     if step.verdict:
       with_verdict += 1
-      gate_fails += step.verdict == "fail"
+      gate_failed[step.id] = step.verdict == "fail"
     elif step.phase == "fail":
-      gate_fails += not step.reason  # a vendor or error reason is a rerun, not a FAIL
+      if not step.reason:  # a vendor or error reason is a rerun, not a FAIL
+        gate_failed[step.id] = True
     else:
-      gate_fails += sent_back
+      gate_failed[step.id] = sent_back
+    gate_fails += gate_failed.get(step.id, False)
+  # Per (role, vendor, model): the counts `stats` sums into `by_model`, in `_MODEL_COUNTS` order.
+  models: dict[tuple[str, str, str], list[int]] = {}
+  for step in lane:
+    row = models.setdefault((step.role, step.vendor, step.model), [0] * len(_MODEL_COUNTS))
+    row[0] += 1
+    row[1] += step.phase == "done"
+    row[2] += step.phase == "fail"
+    row[3] += gate_failed.get(step.id) is False
+    row[4] += gate_failed.get(step.id) is True
+  for number, step in enumerate(finished_by):
+    row = models[(step.role, step.vendor, step.model)]
+    row[5] += number == 0 and run.outcome == "pass" and fix_rounds == 0
+    row[6] += fix[step.id]
   role_seconds: dict[str, list[int]] = {}
   for step in lane:
     seconds = sum(stop - begin for phase, _, begin, stop in _spans(run, step) if phase == "start")
@@ -1008,6 +1032,7 @@ def _measure(run: Run) -> dict[str, object]:
     "role_seconds": role_seconds,
     "has_wait": bool(everything), "wait_seconds": _union_seconds(everything),
     "wait_by": {kind: _union_seconds(spans) for kind, spans in waits.items()},
+    "models": models,
   }
 
 
@@ -1041,6 +1066,14 @@ def stats(runs: list[Run], since: datetime | None) -> dict[str, object]:
     for kind in sorted(WAITING_ON) + sorted(kinds - set(WAITING_ON))
   }
   waits = [int(got["wait_seconds"]) for got in waited]
+  models: dict[tuple[str, str, str], dict[str, int]] = {}
+  for _, got in measured:
+    for key, counts in got["models"].items():
+      total = models.setdefault(key, {name: 0 for name in (*_MODEL_COUNTS, "runs")})
+      for name, count in zip(_MODEL_COUNTS, counts):
+        total[name] += count
+      total["runs"] += 1
+  role_order = {role: n for n, role in enumerate(_ordered_roles({key[0] for key in models}))}
   return {
     "since": None if since is None else stamp(since),
     "runs": {
@@ -1084,5 +1117,14 @@ def stats(runs: list[Run], since: datetime | None) -> dict[str, object]:
         },
       }
       for run, got in rows
+    ],
+    "by_model": [
+      {
+        "role": role, "vendor": vendor, "model": model,
+        **{name: models[role, vendor, model][name] for name in (
+          "steps", "done", "fail", "gate_pass", "gate_fail", "runs", "first_pass", "fix_rounds",
+        )},
+      }
+      for role, vendor, model in sorted(models, key=lambda key: (role_order[key[0]], *key[1:]))
     ],
   }

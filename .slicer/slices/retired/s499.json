@@ -1,0 +1,39 @@
+{
+  "id": "s499",
+  "title": "slicer start --render should not rewrite ROADMAP when the slice does not change the roadmap",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261201-030042-09f208fc, project ork, item S792:\n\nslicer start --render should not rewrite ROADMAP when the slice does not change the roadmap\n\nEvidence: git diff --stat shows 596 lines in each of ROADMAP.html and ROADMAP.md after start, with no slice content change"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}
