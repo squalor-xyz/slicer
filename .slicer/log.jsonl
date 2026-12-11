@@ -3587,3 +3587,6 @@
 {"when": "2026-12-11T12:30:24Z", "item": "s589", "action": "retire", "from": "open", "to": "retired", "note": "duplicate of s534 (dedupe 2026-12-11, owner request)"}
 {"when": "2026-12-11T12:30:24Z", "item": "s529", "action": "retire", "from": "open", "to": "retired", "note": "moved: slicer-go concern, tracked as slicer-go S74"}
 {"when": "2026-12-11T12:30:24Z", "item": "s554", "action": "retire", "from": "open", "to": "retired", "note": "moved: slicer-go concern; slicer-go owns check from here (owner 2026-12-11: slicer-go becomes primary)"}
+{"when": "2026-12-11T12:38:23Z", "item": "s602", "action": "add", "from": "", "to": "open", "note": "accept a Failing tests body that says no tests are added (for example \"None; ...\") without the no-backticked-test warning"}
+{"when": "2026-12-11T12:38:23Z", "item": "s602", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-11T13:15:49Z", "item": "s602", "action": "retire", "from": "open", "to": "retired", "note": "moved to slicer-go S105; Python roadmap frozen (owner 2026-12-11)"}

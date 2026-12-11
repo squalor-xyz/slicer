@@ -1,0 +1,39 @@
+{
+  "id": "s602",
+  "title": "accept a Failing tests body that says no tests are added (for example \"None; ...\") without the no-backticked-test warning",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The gate reported this as tool feedback (friction) on slicer in ork run ork-20261211-123237-d3e0ee6f, project slicer-go, item S81:\n\naccept a Failing tests body that says no tests are added (for example \"None; ...\") without the no-backticked-test warning\n\nEvidence: S104 Failing tests \"None; this slice only deletes tests.\" gives warn: S104 / Failing tests: no backticked test name, and show marks it unspecified"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

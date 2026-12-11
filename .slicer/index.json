@@ -2,7 +2,7 @@
   "version": 11,
   "id_prefix": "s",
   "id_width": 2,
-  "next_id": 602,
+  "next_id": 603,
   "preamble": "",
   "passes": [
     {
@@ -23913,6 +23913,34 @@
         "pass": "",
         "group": "",
         "reason": "duplicate of s548 (dedupe 2026-12-11, owner request)",
+        "importance": 2,
+        "urgency": 2,
+        "effort": null,
+        "attempts": 0
+      }
+    },
+    {
+      "id": "s602",
+      "title": "accept a Failing tests body that says no tests are added (for example \"None; ...\") without the no-backticked-test warning",
+      "short_title": "accept a Failing tests body that says no tests are added (for example \"None; ...\") without the no-backticked-test warning",
+      "status": "retired",
+      "has_slice": true,
+      "depends_on": [],
+      "note_records": [],
+      "claim": null,
+      "fields": {
+        "size": "",
+        "flags": [],
+        "trees": [],
+        "trees_literal": false,
+        "findings": "",
+        "discovered_from": "",
+        "parent": "",
+        "cites": [],
+        "key": "tool-feedback-slicer-f1f7f171",
+        "pass": "",
+        "group": "",
+        "reason": "moved to slicer-go S105; Python roadmap frozen (owner 2026-12-11)",
         "importance": 2,
         "urgency": 2,
         "effort": null,
