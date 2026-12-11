@@ -1,0 +1,39 @@
+{
+  "id": "s600",
+  "title": "do not warn that backticked dotted keys or field names in Check acceptance-criteria prose are not commands; only check the Commands list",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The reviewer reported this as tool feedback (friction) on slicer in ork run ork-20261211-021922-3d7b332c, project ork, item S1752:\n\ndo not warn that backticked dotted keys or field names in Check acceptance-criteria prose are not commands; only check the Commands list\n\nEvidence: slicer check warns \"S1752 / Check: run.dismiss is not a command (in `run.dismiss`)\" for an acceptance-criteria bullet"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

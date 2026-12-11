@@ -1,0 +1,39 @@
+{
+  "id": "s590",
+  "title": "Do not warn when a Check line names a backticked label such as check_command; treat it as plain text",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261210-015139-669a6cb1, project ork, item S1675:\n\nDo not warn when a Check line names a backticked label such as check_command; treat it as plain text\n\nEvidence: slicer check printed \"S1675 / Check: check_command is not a command (in `check_command`)\" for an acceptance criterion, not a command"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

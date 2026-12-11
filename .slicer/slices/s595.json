@@ -1,0 +1,39 @@
+{
+  "id": "s595",
+  "title": "slicer check should treat backticked `Refuted:` and `[fix]` in a Check section as prose, or the spec should be able to quote them without a warning",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261210-233649-987b4786, project ork, item S1745:\n\nslicer check should treat backticked `Refuted:` and `[fix]` in a Check section as prose, or the spec should be able to quote them without a warning\n\nEvidence: slicer check printed \"warn: S1745 / Check: Refuted: is not a command\" and \"[fix] is not a command\" for the unchanged spec text"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

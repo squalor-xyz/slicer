@@ -1,0 +1,39 @@
+{
+  "id": "s596",
+  "title": "slicer check should print only errors plus a count of warnings, or accept a slice-id filter",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261211-013009-601e66c3, project ork, item S1748:\n\nslicer check should print only errors plus a count of warnings, or accept a slice-id filter\n\nEvidence: `slicer check` printed a 42.5KB warning list for other slices and could not be piped to grep"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

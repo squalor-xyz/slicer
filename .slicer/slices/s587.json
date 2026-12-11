@@ -1,0 +1,39 @@
+{
+  "id": "s587",
+  "title": "have slicer check read backticked acceptance wording in a Check section as prose, not as commands",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261210-005417-e7ea5532, project ork, item S1672:\n\nhave slicer check read backticked acceptance wording in a Check section as prose, not as commands\n\nEvidence: slicer check warned that `check_tools found` and `PATH not reported (restart the daemon)` in S1672's Check section are not commands"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

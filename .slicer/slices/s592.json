@@ -1,0 +1,39 @@
+{
+  "id": "s592",
+  "title": "write Check gates that diff against the merge base instead of `main` by name, so they don't fail after main moves on",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The reviewer reported this as tool feedback (deterministic-check) on slicer in ork run ork-20261210-143915-36a2b2bb, project ork, item S1718:\n\nwrite Check gates that diff against the merge base instead of `main` by name, so they don't fail after main moves on\n\nEvidence: the S1718 gate `git diff main -- .github internal/engine ...` picks up S1717 and S1719 commits made after the branch point"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

@@ -1,0 +1,39 @@
+{
+  "id": "s591",
+  "title": "Simplify the test suite: keep tests that definitively prevent breakage, strip questionable or duplicated ones",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "Owner request (Jon, 2026-12-10, from the ork session; ork adj 1116 tests.keep-rule): keep every test that definitively prevents breakage or bad behavior; strip tests that are questionable or whose behavior is already verified at a lower or higher level. Same plan as ork S1699: audit a keep/cut list per package, then child slices per package; add the rule to AGENTS.md and the reviewer prompt."
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

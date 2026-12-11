@@ -1,0 +1,39 @@
+{
+  "id": "s597",
+  "title": "make `slicer changelog add` and `slicer check` print one line per warning for the slice being run, or a count of the others",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261211-013024-6b72e062, project ork, item S1749:\n\nmake `slicer changelog add` and `slicer check` print one line per warning for the slice being run, or a count of the others\n\nEvidence: `slicer check` printed about 40KB of pre-existing \"warn: SNNNN\" lines for unrelated slices, so the result was not visible in the tool output without reading a saved file."
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

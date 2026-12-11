@@ -1,0 +1,39 @@
+{
+  "id": "s598",
+  "title": "warn at spec time when a Files directory path does not exist in the tree",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The reviewer reported this as tool feedback (deterministic-check) on slicer in ork run ork-20261211-013009-601e66c3, project ork, item S1748:\n\nwarn at spec time when a Files directory path does not exist in the tree\n\nEvidence: S1748 Files lists internal/tui/testdata/golden/ but goldens live at testdata/golden/ (checkGolden reads ../../testdata/golden)"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

@@ -1,0 +1,39 @@
+{
+  "id": "s601",
+  "title": "have `slicer check` print only the failing items, or a one-line summary when it passes, instead of every pre-existing warning",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261211-025743-ad5bb3fb, project ork, item S1755:\n\nhave `slicer check` print only the failing items, or a one-line summary when it passes, instead of every pre-existing warning\n\nEvidence: the run printed about 42 KB of warnings for other slices, so the exit status was hard to read"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

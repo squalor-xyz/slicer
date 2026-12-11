@@ -1,0 +1,39 @@
+{
+  "id": "s588",
+  "title": "do not flag backticked output text inside an \"Acceptance criteria\" list as non-commands in Check",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The reviewer reported this as tool feedback (friction) on slicer in ork run ork-20261210-005417-e7ea5532, project ork, item S1672:\n\ndo not flag backticked output text inside an \"Acceptance criteria\" list as non-commands in Check\n\nEvidence: slicer check warns \"S1672 / Check: check_tools is not a command (in `check_tools found`)\" for acceptance-criteria prose"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

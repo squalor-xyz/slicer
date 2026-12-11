@@ -1,0 +1,39 @@
+{
+  "id": "s585",
+  "title": "slicer check --json should list the failing items separately from the warnings, so a red check shows its reason without a 42KB dump",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261209-231222-79d6556c, project ork, item S1683:\n\nslicer check --json should list the failing items separately from the warnings, so a red check shows its reason without a 42KB dump\n\nEvidence: slicer check --json --lean printed 42.7KB with \"ok\":true first; the failing item in the earlier red run was cut from the output"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

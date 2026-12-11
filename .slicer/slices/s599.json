@@ -1,0 +1,39 @@
+{
+  "id": "s599",
+  "title": "make `slicer check` print only the failing or non-slice warnings, or a summary count, so a passing check does not print about 40KB of unrelated warnings",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261211-013024-6b72e062, project ork, item S1749:\n\nmake `slicer check` print only the failing or non-slice warnings, or a summary count, so a passing check does not print about 40KB of unrelated warnings\n\nEvidence: `slicer check` output saved to a file was 42.8KB of \"warn: SNNNN\" lines for unrelated slices, with the result only at the end."
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

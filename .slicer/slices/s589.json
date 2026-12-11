@@ -1,0 +1,39 @@
+{
+  "id": "s589",
+  "title": "`slicer check` should report a Failing tests entry that names a test no _test.go file declares, as an S-numbered error, since the round check reports it and the local check does not",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261210-005428-d4bb3f70, project ork, item S1686:\n\n`slicer check` should report a Failing tests entry that names a test no _test.go file declares, as an S-numbered error, since the round check reports it and the local check does not\n\nEvidence: after the first round, `slicer check --root .../S1686` exited without error and printed no S1686 line, but the round check failed on \"Failing tests names TestPullBeforeFilingRepeatsAfterAFailedPull, which no _test.go file in the worktree declares\""
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

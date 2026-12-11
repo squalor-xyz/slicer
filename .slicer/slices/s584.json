@@ -1,0 +1,39 @@
+{
+  "id": "s584",
+  "title": "slicer check should say which backticked prose in a Check line it treats as a command, or accept prose such as auto.pass without a warning",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261209-231222-79d6556c, project ork, item S1683:\n\nslicer check should say which backticked prose in a Check line it treats as a command, or accept prose such as auto.pass without a warning\n\nEvidence: slicer check warn: S1683 / Check: auto.pass is not a command (in `auto.pass`)"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

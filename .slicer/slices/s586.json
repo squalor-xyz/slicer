@@ -1,0 +1,39 @@
+{
+  "id": "s586",
+  "title": "`slicer check` prints warnings for every slice in the repo, not only the slice being checked, so the output is large and hard to scan for the current slice",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261210-005428-d4bb3f70, project ork, item S1686:\n\n`slicer check` prints warnings for every slice in the repo, not only the slice being checked, so the output is large and hard to scan for the current slice\n\nEvidence: `slicer check --root .../S1686` printed about 44 KB of warnings for S1681, S1672, S1675, S1092, S1094 and other slices; none named S1686"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

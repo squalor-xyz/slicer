@@ -3496,3 +3496,42 @@
 {"when": "2026-12-09T04:43:44Z", "item": "s581", "action": "note", "from": "", "to": "", "note": "possible duplicate of s565, s571", "by": "Jon Robbins"}
 {"when": "2026-12-09T20:53:37Z", "item": "s582", "action": "add", "from": "", "to": "open", "note": "make `slicer check` print a one-line summary and put the per-slice warnings behind a flag"}
 {"when": "2026-12-09T20:53:37Z", "item": "s582", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-09T21:34:39Z", "item": "s583", "action": "add", "from": "", "to": "open", "note": "have slicer check print a one-line result for the slice you pass it, or a summary count, before the per-slice warnings"}
+{"when": "2026-12-09T21:34:39Z", "item": "s583", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-09T23:52:29Z", "item": "s584", "action": "add", "from": "", "to": "open", "note": "slicer check should say which backticked prose in a Check line it treats as a command, or accept prose such as auto.pass without a warning"}
+{"when": "2026-12-09T23:52:29Z", "item": "s584", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-09T23:59:46Z", "item": "s585", "action": "add", "from": "", "to": "open", "note": "slicer check --json should list the failing items separately from the warnings, so a red check shows its reason without a 42KB dump"}
+{"when": "2026-12-09T23:59:46Z", "item": "s585", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-10T01:33:23Z", "item": "s586", "action": "add", "from": "", "to": "open", "note": "`slicer check` prints warnings for every slice in the repo, not only the slice being checked, so the output is large and hard to scan for the current slice"}
+{"when": "2026-12-10T01:33:24Z", "item": "s586", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-10T01:33:57Z", "item": "s587", "action": "add", "from": "", "to": "open", "note": "have slicer check read backticked acceptance wording in a Check section as prose, not as commands"}
+{"when": "2026-12-10T01:33:58Z", "item": "s587", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-10T01:39:48Z", "item": "s588", "action": "add", "from": "", "to": "open", "note": "do not flag backticked output text inside an \"Acceptance criteria\" list as non-commands in Check"}
+{"when": "2026-12-10T01:39:48Z", "item": "s588", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-10T01:39:57Z", "item": "s589", "action": "add", "from": "", "to": "open", "note": "`slicer check` should report a Failing tests entry that names a test no _test.go file declares, as an S-numbered error, since the round check reports it and the local check does not"}
+{"when": "2026-12-10T01:39:57Z", "item": "s589", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-10T02:30:47Z", "item": "s590", "action": "add", "from": "", "to": "open", "note": "Do not warn when a Check line names a backticked label such as check_command; treat it as plain text"}
+{"when": "2026-12-10T02:30:47Z", "item": "s590", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-10T12:47:53Z", "item": "s591", "action": "add", "from": "", "to": "open", "note": "Simplify the test suite: keep tests that definitively prevent breakage, strip questionable or duplicated ones"}
+{"when": "2026-12-10T12:47:53Z", "item": "s591", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-10T12:47:53Z", "item": "s591", "action": "edit", "from": "", "to": "", "note": "Why"}
+{"when": "2026-12-10T15:28:19Z", "item": "s592", "action": "add", "from": "", "to": "open", "note": "write Check gates that diff against the merge base instead of `main` by name, so they don't fail after main moves on"}
+{"when": "2026-12-10T15:28:19Z", "item": "s592", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-10T20:00:35Z", "item": "s593", "action": "add", "from": "", "to": "open", "note": "add a quiet or errors-only mode to slicer check so a reviewer can confirm the exit status without reading about 40KB of warn lines for other slices"}
+{"when": "2026-12-10T20:00:36Z", "item": "s593", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-10T21:14:29Z", "item": "s594", "action": "add", "from": "", "to": "open", "note": "have `slicer check` print only its failures, or a summary line with the exit status, instead of tens of KB of warnings for other slices"}
+{"when": "2026-12-10T21:14:29Z", "item": "s594", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-11T00:30:24Z", "item": "s595", "action": "add", "from": "", "to": "open", "note": "slicer check should treat backticked `Refuted:` and `[fix]` in a Check section as prose, or the spec should be able to quote them without a warning"}
+{"when": "2026-12-11T00:30:24Z", "item": "s595", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-11T02:05:25Z", "item": "s596", "action": "add", "from": "", "to": "open", "note": "slicer check should print only errors plus a count of warnings, or accept a slice-id filter"}
+{"when": "2026-12-11T02:05:26Z", "item": "s596", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-11T02:05:41Z", "item": "s597", "action": "add", "from": "", "to": "open", "note": "make `slicer changelog add` and `slicer check` print one line per warning for the slice being run, or a count of the others"}
+{"when": "2026-12-11T02:05:41Z", "item": "s597", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-11T02:10:27Z", "item": "s598", "action": "add", "from": "", "to": "open", "note": "warn at spec time when a Files directory path does not exist in the tree"}
+{"when": "2026-12-11T02:10:28Z", "item": "s598", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-11T02:14:13Z", "item": "s599", "action": "add", "from": "", "to": "open", "note": "make `slicer check` print only the failing or non-slice warnings, or a summary count, so a passing check does not print about 40KB of unrelated warnings"}
+{"when": "2026-12-11T02:14:14Z", "item": "s599", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-11T02:55:47Z", "item": "s600", "action": "add", "from": "", "to": "open", "note": "do not warn that backticked dotted keys or field names in Check acceptance-criteria prose are not commands; only check the Commands list"}
+{"when": "2026-12-11T02:55:47Z", "item": "s600", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-11T03:36:05Z", "item": "s601", "action": "add", "from": "", "to": "open", "note": "have `slicer check` print only the failing items, or a one-line summary when it passes, instead of every pre-existing warning"}
+{"when": "2026-12-11T03:36:06Z", "item": "s601", "action": "promote", "from": "", "to": "", "note": ""}
