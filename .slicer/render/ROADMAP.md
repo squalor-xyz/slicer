@@ -27,7 +27,7 @@
 - No canonical database or home-directory state store: `~/.slicer/` is not a canonical
   state directory; canonical state stays in git-tracked JSON inside the checkout.
 
-588 items · — 81 · done 452 · retired 55
+588 items · — 29 · done 452 · retired 107
 
 ## v1.24
 
@@ -42,7 +42,7 @@
 | 7 | [s521](slices/s521.md) | Let affected.py --run print only the unittest summary unless asked for the selected test list |  | - |  | discovered from s493 | done |
 | 8 | [s524](slices/s524.md) | when a slice Check line asserts a test count for a -k pattern, have check or spec-check count the existing matches in the tree and warn when the count differs |  | - |  | discovered from s496 | done |
 | 9 | [s528](slices/s528.md) | warn when a backticked span in a Check line is not a runnable command |  | - |  |  | done |
-| 10 | [s529](slices/s529.md) | warn when a slice's Failing tests name a test in a package whose _test.go file is not listed in Files |  | - |  |  | — |
+| 10 | [s529](slices/s529.md) | warn when a slice's Failing tests name a test in a package whose _test.go file is not listed in Files |  | - |  | moved: slicer-go concern, tracked as slicer-go S74 | retired |
 
 ---
 
@@ -630,71 +630,71 @@ Later (revisit after orchestrator use)
 | 415 | [s534](slices/s534.md) | flag a slice whose Failing tests names a test missing from the Files test file at review time |  | - |  |  | — |
 | 416 | [s535](slices/s535.md) | When a spec tells a test to join argparse help on whitespace, also warn that argparse breaks lines after hyphens, or have tests pin COLUMNS |  | - |  | discovered from s487 | — |
 | 417 | [s536](slices/s536.md) | give relay-roles rule-edit a --file option, as slicer edit has, so a rule text with an apostrophe can be passed without double quotes |  | - |  |  | — |
-| 418 | [s537](slices/s537.md) | slicer edit should not re-render unrelated stale ROADMAP files into a slice worktree diff without saying so up front |  | - |  |  | — |
-| 419 | [s538](slices/s538.md) | add --file to slicer relay-roles rule-edit, as slicer edit has, so a rule text with an apostrophe need not be passed in double quotes |  | - |  |  | — |
-| 420 | [s539](slices/s539.md) | slicer edit should not regenerate unrelated stale ROADMAP renders inside a slice worktree, or should say how many lines it rewrote |  | - |  |  | — |
+| 418 | [s537](slices/s537.md) | slicer edit should not re-render unrelated stale ROADMAP files into a slice worktree diff without saying so up front |  | - |  | duplicate of s570 (dedupe 2026-12-11, owner request) | retired |
+| 419 | [s538](slices/s538.md) | add --file to slicer relay-roles rule-edit, as slicer edit has, so a rule text with an apostrophe need not be passed in double quotes |  | - |  | duplicate of s536 (dedupe 2026-12-11, owner request) | retired |
+| 420 | [s539](slices/s539.md) | slicer edit should not regenerate unrelated stale ROADMAP renders inside a slice worktree, or should say how many lines it rewrote |  | - |  | duplicate of s570 (dedupe 2026-12-11, owner request) | retired |
 | 421 | [s540](slices/s540.md) | let `slicer log --item ID --json` take an oldest-first option, so tests and specs that check action order need not reverse the list |  | - |  | discovered from s476 | — |
 | 422 | [s541](slices/s541.md) | affected.py could fall back to the newest clean map at an ancestor that names every changed file instead of refusing on one unnamed __init__.py |  | - |  | discovered from s476 | — |
 | 423 | [s542](slices/s542.md) | allow read-only slicer config KEY and slicer show ID --json --lean in the spec-check shell allowlist so a checker can confirm changelog_path and a cited slice's status |  | - |  | discovered from s514 | — |
 | 424 | [s543](slices/s543.md) | let slicer edit --text accept an escaped apostrophe or read the body from stdin so Files text need not be reworded |  | - |  |  | — |
-| 425 | [s544](slices/s544.md) | have slicer start say which render files it regenerated and why they were stale, or regenerate them in a separate commit-ready step, so the slice diff does not carry thousands of unrelated ROADMAP lines |  | - |  |  | — |
-| 426 | [s545](slices/s545.md) | slicer start should not regenerate unrelated stale ROADMAP renders inside a slice worktree, or should say so before writing |  | - |  |  | — |
-| 427 | [s546](slices/s546.md) | slicer start in a worktree should not rewrite whole render files when only one item changed, so the slice diff stays reviewable |  | - |  |  | — |
+| 425 | [s544](slices/s544.md) | have slicer start say which render files it regenerated and why they were stale, or regenerate them in a separate commit-ready step, so the slice diff does not carry thousands of unrelated ROADMAP lines |  | - |  | duplicate of s570 (dedupe 2026-12-11, owner request) | retired |
+| 426 | [s545](slices/s545.md) | slicer start should not regenerate unrelated stale ROADMAP renders inside a slice worktree, or should say so before writing |  | - |  | duplicate of s570 (dedupe 2026-12-11, owner request) | retired |
+| 427 | [s546](slices/s546.md) | slicer start in a worktree should not rewrite whole render files when only one item changed, so the slice diff stays reviewable |  | - |  | duplicate of s570 (dedupe 2026-12-11, owner request) | retired |
 | 428 | [s547](slices/s547.md) | allow `slicer --root WORKTREE show ID --json --lean` in the spec-check allowlist the same as the plain form, or tell the brief to use the plain form |  | - |  |  | — |
 | 429 | [s548](slices/s548.md) | let slicer check take a flag that limits its warnings to one item, so a slice's check output is not 200 lines of other items' warnings |  | - |  |  | — |
 | 430 | [s549](slices/s549.md) | skip backticked spans in a Check section's Acceptance criteria block in slicer's Check lint, matching ork's adj 448 split |  | - |  |  | — |
-| 431 | [s550](slices/s550.md) | do not warn on backticked non-command spans in Check acceptance-criteria bullets, or have the spec writer avoid them |  | - |  |  | — |
-| 432 | [s551](slices/s551.md) | allow format examples in backticks in a Check's acceptance-criteria lines, or have spec-check rewrite them as plain words |  | - |  |  | — |
-| 433 | [s552](slices/s552.md) | slicer check should not warn on backticked Type.Field and heading spans in a Check section's acceptance-criteria prose |  | - |  |  | — |
-| 434 | [s553](slices/s553.md) | slicer check could offer a flag that limits warnings to the item being checked, so a role sees only its own slice's warnings |  | - |  |  | — |
-| 435 | [s554](slices/s554.md) | port `slicer check` stale-render detection to slicer-go so parity probes can detect stale renders directly |  | - |  |  | — |
-| 436 | [s555](slices/s555.md) | slicer check should not warn on backticked code identifiers inside the acceptance-criteria prose of Check, only on command lines |  | - |  |  | — |
-| 437 | [s556](slices/s556.md) | slicer check should not warn on backticked shell symbols in Check acceptance-criteria prose, only on Commands lines |  | - |  |  | — |
+| 431 | [s550](slices/s550.md) | do not warn on backticked non-command spans in Check acceptance-criteria bullets, or have the spec writer avoid them |  | - |  | duplicate of s549 (dedupe 2026-12-11, owner request) | retired |
+| 432 | [s551](slices/s551.md) | allow format examples in backticks in a Check's acceptance-criteria lines, or have spec-check rewrite them as plain words |  | - |  | duplicate of s549 (dedupe 2026-12-11, owner request) | retired |
+| 433 | [s552](slices/s552.md) | slicer check should not warn on backticked Type.Field and heading spans in a Check section's acceptance-criteria prose |  | - |  | duplicate of s549 (dedupe 2026-12-11, owner request) | retired |
+| 434 | [s553](slices/s553.md) | slicer check could offer a flag that limits warnings to the item being checked, so a role sees only its own slice's warnings |  | - |  | duplicate of s548 (dedupe 2026-12-11, owner request) | retired |
+| 435 | [s554](slices/s554.md) | port `slicer check` stale-render detection to slicer-go so parity probes can detect stale renders directly |  | - |  | moved: slicer-go concern; slicer-go owns check from here (owner 2026-12-11: slicer-go becomes primary) | retired |
+| 436 | [s555](slices/s555.md) | slicer check should not warn on backticked code identifiers inside the acceptance-criteria prose of Check, only on command lines |  | - |  | duplicate of s549 (dedupe 2026-12-11, owner request) | retired |
+| 437 | [s556](slices/s556.md) | slicer check should not warn on backticked shell symbols in Check acceptance-criteria prose, only on Commands lines |  | - |  | duplicate of s549 (dedupe 2026-12-11, owner request) | retired |
 | 438 | [s557](slices/s557.md) | slicer check could warn when a slice says no changelog entry while the project requires one per slice (adj 404) |  | - |  |  | — |
-| 439 | [s558](slices/s558.md) | warn when a slice's text says no changelog entry while adj 404 requires one |  | - |  |  | — |
-| 440 | [s559](slices/s559.md) | do not warn that flag or file-name spans inside a Check acceptance-criteria bullet are not commands |  | - |  |  | — |
-| 441 | [s560](slices/s560.md) | slicer check could take a flag that prints only the warnings for the named slice, so a role's check output stays small |  | - |  |  | — |
-| 442 | [s561](slices/s561.md) | do not warn that plain backticked words in a Check acceptance-criteria bullet are not commands |  | - |  |  | — |
-| 443 | [s562](slices/s562.md) | slicer check warns on a backticked non-command such as SLUG: PROPOSAL in a Check section, which the spec's Failing tests and Check both quote; accept a quoted-literal marker or skip spans in the acceptance-criteria part |  | - |  |  | — |
-| 444 | [s563](slices/s563.md) | let slicer check limit its warnings to one item or print a count for the rest |  | - |  |  | — |
+| 439 | [s558](slices/s558.md) | warn when a slice's text says no changelog entry while adj 404 requires one |  | - |  | duplicate of s557 (dedupe 2026-12-11, owner request) | retired |
+| 440 | [s559](slices/s559.md) | do not warn that flag or file-name spans inside a Check acceptance-criteria bullet are not commands |  | - |  | duplicate of s549 (dedupe 2026-12-11, owner request) | retired |
+| 441 | [s560](slices/s560.md) | slicer check could take a flag that prints only the warnings for the named slice, so a role's check output stays small |  | - |  | duplicate of s548 (dedupe 2026-12-11, owner request) | retired |
+| 442 | [s561](slices/s561.md) | do not warn that plain backticked words in a Check acceptance-criteria bullet are not commands |  | - |  | duplicate of s549 (dedupe 2026-12-11, owner request) | retired |
+| 443 | [s562](slices/s562.md) | slicer check warns on a backticked non-command such as SLUG: PROPOSAL in a Check section, which the spec's Failing tests and Check both quote; accept a quoted-literal marker or skip spans in the acceptance-criteria part |  | - |  | duplicate of s549 (dedupe 2026-12-11, owner request) | retired |
+| 444 | [s563](slices/s563.md) | let slicer check limit its warnings to one item or print a count for the rest |  | - |  | duplicate of s548 (dedupe 2026-12-11, owner request) | retired |
 | 445 | [s564](slices/s564.md) | have `slicer find` search item notes, or say that it does not |  | - |  |  | — |
-| 446 | [s565](slices/s565.md) | let slicer check limit its warnings to one item |  | - |  |  | — |
-| 447 | [s566](slices/s566.md) | have check summarize repeated empty-section warnings so errors and the result are visible |  | - |  |  | — |
+| 446 | [s565](slices/s565.md) | let slicer check limit its warnings to one item |  | - |  | duplicate of s548 (dedupe 2026-12-11, owner request) | retired |
+| 447 | [s566](slices/s566.md) | have check summarize repeated empty-section warnings so errors and the result are visible |  | - |  | duplicate of s548 (dedupe 2026-12-11, owner request) | retired |
 | 448 | [s567](slices/s567.md) | warn when a spec's Implement names another open slice's work and the slice records no dependency on it |  | - |  |  | — |
-| 449 | [s568](slices/s568.md) | let `slicer check` summarize the unspecified-slice warnings in one line unless asked for all |  | - |  |  | — |
-| 450 | [s569](slices/s569.md) | have slicer check summarize unspecified-slice warnings so the result line stays visible |  | - |  |  | — |
+| 449 | [s568](slices/s568.md) | let `slicer check` summarize the unspecified-slice warnings in one line unless asked for all |  | - |  | duplicate of s548 (dedupe 2026-12-11, owner request) | retired |
+| 450 | [s569](slices/s569.md) | have slicer check summarize unspecified-slice warnings so the result line stays visible |  | - |  | duplicate of s548 (dedupe 2026-12-11, owner request) | retired |
 | 451 | [s570](slices/s570.md) | keep roadmap renders out of a slice branch, or rewrite only the lines of the started slice |  | - |  |  | — |
-| 452 | [s571](slices/s571.md) | let slicer check take a slice ID or summarize unspecified-slice warnings to one line |  | - |  |  | — |
-| 453 | [s572](slices/s572.md) | add a slice filter, such as `slicer check --slice S1502`, so the output shows that slice's findings only |  | - |  |  | — |
-| 454 | [s573](slices/s573.md) | add a summary or exit-status-only mode to slicer check so a clean run does not print every warning |  | - |  |  | — |
-| 455 | [s574](slices/s574.md) | have `slicer start --render` not regenerate unrelated render files in the worktree, or list them in its output as a separate step |  | - |  |  | — |
-| 456 | [s575](slices/s575.md) | make `slicer check` print only the non-pass lines for the slice being checked, or summarize the other slices' `warn:` lines as a count |  | - |  |  | — |
-| 457 | [s576](slices/s576.md) | let `slicer check` summarize warnings for other slices, so a run sees its own result without a long listing |  | - |  |  | — |
-| 458 | [s577](slices/s577.md) | have `slicer check` summarize empty-section warnings on success |  | - |  |  | — |
-| 459 | [s578](slices/s578.md) | let slicer check print a warning count by default and the full list only on request |  | - |  |  | — |
-| 460 | [s579](slices/s579.md) | Do not treat bullet lines in a spec's Check section as commands, or say which lines are commands |  | - |  |  | — |
-| 461 | [s580](slices/s580.md) | `slicer check` prints a warning per backticked span in every slice's Check, which buries the output |  | - |  |  | — |
-| 462 | [s581](slices/s581.md) | let slicer check filter its warnings to one slice id |  | - |  |  | — |
-| 463 | [s582](slices/s582.md) | make `slicer check` print a one-line summary and put the per-slice warnings behind a flag |  | - |  |  | — |
-| 464 | [s583](slices/s583.md) | have slicer check print a one-line result for the slice you pass it, or a summary count, before the per-slice warnings |  | - |  |  | — |
-| 465 | [s584](slices/s584.md) | slicer check should say which backticked prose in a Check line it treats as a command, or accept prose such as auto.pass without a warning |  | - |  |  | — |
-| 466 | [s585](slices/s585.md) | slicer check --json should list the failing items separately from the warnings, so a red check shows its reason without a 42KB dump |  | - |  |  | — |
-| 467 | [s586](slices/s586.md) | `slicer check` prints warnings for every slice in the repo, not only the slice being checked, so the output is large and hard to scan for the current slice |  | - |  |  | — |
-| 468 | [s587](slices/s587.md) | have slicer check read backticked acceptance wording in a Check section as prose, not as commands |  | - |  |  | — |
-| 469 | [s588](slices/s588.md) | do not flag backticked output text inside an "Acceptance criteria" list as non-commands in Check |  | - |  |  | — |
-| 470 | [s589](slices/s589.md) | `slicer check` should report a Failing tests entry that names a test no _test.go file declares, as an S-numbered error, since the round check reports it and the local check does not |  | - |  |  | — |
-| 471 | [s590](slices/s590.md) | Do not warn when a Check line names a backticked label such as check_command; treat it as plain text |  | - |  |  | — |
+| 452 | [s571](slices/s571.md) | let slicer check take a slice ID or summarize unspecified-slice warnings to one line |  | - |  | duplicate of s548 (dedupe 2026-12-11, owner request) | retired |
+| 453 | [s572](slices/s572.md) | add a slice filter, such as `slicer check --slice S1502`, so the output shows that slice's findings only |  | - |  | duplicate of s548 (dedupe 2026-12-11, owner request) | retired |
+| 454 | [s573](slices/s573.md) | add a summary or exit-status-only mode to slicer check so a clean run does not print every warning |  | - |  | duplicate of s548 (dedupe 2026-12-11, owner request) | retired |
+| 455 | [s574](slices/s574.md) | have `slicer start --render` not regenerate unrelated render files in the worktree, or list them in its output as a separate step |  | - |  | duplicate of s570 (dedupe 2026-12-11, owner request) | retired |
+| 456 | [s575](slices/s575.md) | make `slicer check` print only the non-pass lines for the slice being checked, or summarize the other slices' `warn:` lines as a count |  | - |  | duplicate of s548 (dedupe 2026-12-11, owner request) | retired |
+| 457 | [s576](slices/s576.md) | let `slicer check` summarize warnings for other slices, so a run sees its own result without a long listing |  | - |  | duplicate of s548 (dedupe 2026-12-11, owner request) | retired |
+| 458 | [s577](slices/s577.md) | have `slicer check` summarize empty-section warnings on success |  | - |  | duplicate of s548 (dedupe 2026-12-11, owner request) | retired |
+| 459 | [s578](slices/s578.md) | let slicer check print a warning count by default and the full list only on request |  | - |  | duplicate of s548 (dedupe 2026-12-11, owner request) | retired |
+| 460 | [s579](slices/s579.md) | Do not treat bullet lines in a spec's Check section as commands, or say which lines are commands |  | - |  | duplicate of s549 (dedupe 2026-12-11, owner request) | retired |
+| 461 | [s580](slices/s580.md) | `slicer check` prints a warning per backticked span in every slice's Check, which buries the output |  | - |  | duplicate of s549 (dedupe 2026-12-11, owner request) | retired |
+| 462 | [s581](slices/s581.md) | let slicer check filter its warnings to one slice id |  | - |  | duplicate of s548 (dedupe 2026-12-11, owner request) | retired |
+| 463 | [s582](slices/s582.md) | make `slicer check` print a one-line summary and put the per-slice warnings behind a flag |  | - |  | duplicate of s548 (dedupe 2026-12-11, owner request) | retired |
+| 464 | [s583](slices/s583.md) | have slicer check print a one-line result for the slice you pass it, or a summary count, before the per-slice warnings |  | - |  | duplicate of s548 (dedupe 2026-12-11, owner request) | retired |
+| 465 | [s584](slices/s584.md) | slicer check should say which backticked prose in a Check line it treats as a command, or accept prose such as auto.pass without a warning |  | - |  | duplicate of s549 (dedupe 2026-12-11, owner request) | retired |
+| 466 | [s585](slices/s585.md) | slicer check --json should list the failing items separately from the warnings, so a red check shows its reason without a 42KB dump |  | - |  | duplicate of s548 (dedupe 2026-12-11, owner request) | retired |
+| 467 | [s586](slices/s586.md) | `slicer check` prints warnings for every slice in the repo, not only the slice being checked, so the output is large and hard to scan for the current slice |  | - |  | duplicate of s548 (dedupe 2026-12-11, owner request) | retired |
+| 468 | [s587](slices/s587.md) | have slicer check read backticked acceptance wording in a Check section as prose, not as commands |  | - |  | duplicate of s549 (dedupe 2026-12-11, owner request) | retired |
+| 469 | [s588](slices/s588.md) | do not flag backticked output text inside an "Acceptance criteria" list as non-commands in Check |  | - |  | duplicate of s549 (dedupe 2026-12-11, owner request) | retired |
+| 470 | [s589](slices/s589.md) | `slicer check` should report a Failing tests entry that names a test no _test.go file declares, as an S-numbered error, since the round check reports it and the local check does not |  | - |  | duplicate of s534 (dedupe 2026-12-11, owner request) | retired |
+| 471 | [s590](slices/s590.md) | Do not warn when a Check line names a backticked label such as check_command; treat it as plain text |  | - |  | duplicate of s549 (dedupe 2026-12-11, owner request) | retired |
 | 472 | [s591](slices/s591.md) | Simplify the test suite: keep tests that definitively prevent breakage, strip questionable or duplicated ones |  | - |  |  | — |
 | 473 | [s592](slices/s592.md) | write Check gates that diff against the merge base instead of `main` by name, so they don't fail after main moves on |  | - |  |  | — |
-| 474 | [s593](slices/s593.md) | add a quiet or errors-only mode to slicer check so a reviewer can confirm the exit status without reading about 40KB of warn lines for other slices |  | - |  |  | — |
-| 475 | [s594](slices/s594.md) | have `slicer check` print only its failures, or a summary line with the exit status, instead of tens of KB of warnings for other slices |  | - |  |  | — |
-| 476 | [s595](slices/s595.md) | slicer check should treat backticked `Refuted:` and `[fix]` in a Check section as prose, or the spec should be able to quote them without a warning |  | - |  |  | — |
-| 477 | [s596](slices/s596.md) | slicer check should print only errors plus a count of warnings, or accept a slice-id filter |  | - |  |  | — |
-| 478 | [s597](slices/s597.md) | make `slicer changelog add` and `slicer check` print one line per warning for the slice being run, or a count of the others |  | - |  |  | — |
+| 474 | [s593](slices/s593.md) | add a quiet or errors-only mode to slicer check so a reviewer can confirm the exit status without reading about 40KB of warn lines for other slices |  | - |  | duplicate of s548 (dedupe 2026-12-11, owner request) | retired |
+| 475 | [s594](slices/s594.md) | have `slicer check` print only its failures, or a summary line with the exit status, instead of tens of KB of warnings for other slices |  | - |  | duplicate of s548 (dedupe 2026-12-11, owner request) | retired |
+| 476 | [s595](slices/s595.md) | slicer check should treat backticked `Refuted:` and `[fix]` in a Check section as prose, or the spec should be able to quote them without a warning |  | - |  | duplicate of s549 (dedupe 2026-12-11, owner request) | retired |
+| 477 | [s596](slices/s596.md) | slicer check should print only errors plus a count of warnings, or accept a slice-id filter |  | - |  | duplicate of s548 (dedupe 2026-12-11, owner request) | retired |
+| 478 | [s597](slices/s597.md) | make `slicer changelog add` and `slicer check` print one line per warning for the slice being run, or a count of the others |  | - |  | duplicate of s548 (dedupe 2026-12-11, owner request) | retired |
 | 479 | [s598](slices/s598.md) | warn at spec time when a Files directory path does not exist in the tree |  | - |  |  | — |
-| 480 | [s599](slices/s599.md) | make `slicer check` print only the failing or non-slice warnings, or a summary count, so a passing check does not print about 40KB of unrelated warnings |  | - |  |  | — |
-| 481 | [s600](slices/s600.md) | do not warn that backticked dotted keys or field names in Check acceptance-criteria prose are not commands; only check the Commands list |  | - |  |  | — |
-| 482 | [s601](slices/s601.md) | have `slicer check` print only the failing items, or a one-line summary when it passes, instead of every pre-existing warning |  | - |  |  | — |
+| 480 | [s599](slices/s599.md) | make `slicer check` print only the failing or non-slice warnings, or a summary count, so a passing check does not print about 40KB of unrelated warnings |  | - |  | duplicate of s548 (dedupe 2026-12-11, owner request) | retired |
+| 481 | [s600](slices/s600.md) | do not warn that backticked dotted keys or field names in Check acceptance-criteria prose are not commands; only check the Commands list |  | - |  | duplicate of s549 (dedupe 2026-12-11, owner request) | retired |
+| 482 | [s601](slices/s601.md) | have `slicer check` print only the failing items, or a one-line summary when it passes, instead of every pre-existing warning |  | - |  | duplicate of s548 (dedupe 2026-12-11, owner request) | retired |
 
 ---
 

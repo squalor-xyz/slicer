@@ -3535,3 +3535,55 @@
 {"when": "2026-12-11T02:55:47Z", "item": "s600", "action": "promote", "from": "", "to": "", "note": ""}
 {"when": "2026-12-11T03:36:05Z", "item": "s601", "action": "add", "from": "", "to": "open", "note": "have `slicer check` print only the failing items, or a one-line summary when it passes, instead of every pre-existing warning"}
 {"when": "2026-12-11T03:36:06Z", "item": "s601", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-11T12:30:15Z", "item": "s553", "action": "retire", "from": "open", "to": "retired", "note": "duplicate of s548 (dedupe 2026-12-11, owner request)"}
+{"when": "2026-12-11T12:30:15Z", "item": "s560", "action": "retire", "from": "open", "to": "retired", "note": "duplicate of s548 (dedupe 2026-12-11, owner request)"}
+{"when": "2026-12-11T12:30:16Z", "item": "s563", "action": "retire", "from": "open", "to": "retired", "note": "duplicate of s548 (dedupe 2026-12-11, owner request)"}
+{"when": "2026-12-11T12:30:16Z", "item": "s565", "action": "retire", "from": "open", "to": "retired", "note": "duplicate of s548 (dedupe 2026-12-11, owner request)"}
+{"when": "2026-12-11T12:30:16Z", "item": "s566", "action": "retire", "from": "open", "to": "retired", "note": "duplicate of s548 (dedupe 2026-12-11, owner request)"}
+{"when": "2026-12-11T12:30:16Z", "item": "s568", "action": "retire", "from": "open", "to": "retired", "note": "duplicate of s548 (dedupe 2026-12-11, owner request)"}
+{"when": "2026-12-11T12:30:16Z", "item": "s569", "action": "retire", "from": "open", "to": "retired", "note": "duplicate of s548 (dedupe 2026-12-11, owner request)"}
+{"when": "2026-12-11T12:30:16Z", "item": "s571", "action": "retire", "from": "open", "to": "retired", "note": "duplicate of s548 (dedupe 2026-12-11, owner request)"}
+{"when": "2026-12-11T12:30:17Z", "item": "s572", "action": "retire", "from": "open", "to": "retired", "note": "duplicate of s548 (dedupe 2026-12-11, owner request)"}
+{"when": "2026-12-11T12:30:17Z", "item": "s573", "action": "retire", "from": "open", "to": "retired", "note": "duplicate of s548 (dedupe 2026-12-11, owner request)"}
+{"when": "2026-12-11T12:30:17Z", "item": "s575", "action": "retire", "from": "open", "to": "retired", "note": "duplicate of s548 (dedupe 2026-12-11, owner request)"}
+{"when": "2026-12-11T12:30:17Z", "item": "s576", "action": "retire", "from": "open", "to": "retired", "note": "duplicate of s548 (dedupe 2026-12-11, owner request)"}
+{"when": "2026-12-11T12:30:17Z", "item": "s577", "action": "retire", "from": "open", "to": "retired", "note": "duplicate of s548 (dedupe 2026-12-11, owner request)"}
+{"when": "2026-12-11T12:30:17Z", "item": "s578", "action": "retire", "from": "open", "to": "retired", "note": "duplicate of s548 (dedupe 2026-12-11, owner request)"}
+{"when": "2026-12-11T12:30:18Z", "item": "s581", "action": "retire", "from": "open", "to": "retired", "note": "duplicate of s548 (dedupe 2026-12-11, owner request)"}
+{"when": "2026-12-11T12:30:18Z", "item": "s582", "action": "retire", "from": "open", "to": "retired", "note": "duplicate of s548 (dedupe 2026-12-11, owner request)"}
+{"when": "2026-12-11T12:30:18Z", "item": "s583", "action": "retire", "from": "open", "to": "retired", "note": "duplicate of s548 (dedupe 2026-12-11, owner request)"}
+{"when": "2026-12-11T12:30:18Z", "item": "s585", "action": "retire", "from": "open", "to": "retired", "note": "duplicate of s548 (dedupe 2026-12-11, owner request)"}
+{"when": "2026-12-11T12:30:18Z", "item": "s586", "action": "retire", "from": "open", "to": "retired", "note": "duplicate of s548 (dedupe 2026-12-11, owner request)"}
+{"when": "2026-12-11T12:30:19Z", "item": "s593", "action": "retire", "from": "open", "to": "retired", "note": "duplicate of s548 (dedupe 2026-12-11, owner request)"}
+{"when": "2026-12-11T12:30:19Z", "item": "s594", "action": "retire", "from": "open", "to": "retired", "note": "duplicate of s548 (dedupe 2026-12-11, owner request)"}
+{"when": "2026-12-11T12:30:19Z", "item": "s596", "action": "retire", "from": "open", "to": "retired", "note": "duplicate of s548 (dedupe 2026-12-11, owner request)"}
+{"when": "2026-12-11T12:30:19Z", "item": "s597", "action": "retire", "from": "open", "to": "retired", "note": "duplicate of s548 (dedupe 2026-12-11, owner request)"}
+{"when": "2026-12-11T12:30:19Z", "item": "s599", "action": "retire", "from": "open", "to": "retired", "note": "duplicate of s548 (dedupe 2026-12-11, owner request)"}
+{"when": "2026-12-11T12:30:19Z", "item": "s601", "action": "retire", "from": "open", "to": "retired", "note": "duplicate of s548 (dedupe 2026-12-11, owner request)"}
+{"when": "2026-12-11T12:30:20Z", "item": "s550", "action": "retire", "from": "open", "to": "retired", "note": "duplicate of s549 (dedupe 2026-12-11, owner request)"}
+{"when": "2026-12-11T12:30:20Z", "item": "s551", "action": "retire", "from": "open", "to": "retired", "note": "duplicate of s549 (dedupe 2026-12-11, owner request)"}
+{"when": "2026-12-11T12:30:20Z", "item": "s552", "action": "retire", "from": "open", "to": "retired", "note": "duplicate of s549 (dedupe 2026-12-11, owner request)"}
+{"when": "2026-12-11T12:30:20Z", "item": "s555", "action": "retire", "from": "open", "to": "retired", "note": "duplicate of s549 (dedupe 2026-12-11, owner request)"}
+{"when": "2026-12-11T12:30:20Z", "item": "s556", "action": "retire", "from": "open", "to": "retired", "note": "duplicate of s549 (dedupe 2026-12-11, owner request)"}
+{"when": "2026-12-11T12:30:20Z", "item": "s559", "action": "retire", "from": "open", "to": "retired", "note": "duplicate of s549 (dedupe 2026-12-11, owner request)"}
+{"when": "2026-12-11T12:30:21Z", "item": "s561", "action": "retire", "from": "open", "to": "retired", "note": "duplicate of s549 (dedupe 2026-12-11, owner request)"}
+{"when": "2026-12-11T12:30:21Z", "item": "s562", "action": "retire", "from": "open", "to": "retired", "note": "duplicate of s549 (dedupe 2026-12-11, owner request)"}
+{"when": "2026-12-11T12:30:21Z", "item": "s579", "action": "retire", "from": "open", "to": "retired", "note": "duplicate of s549 (dedupe 2026-12-11, owner request)"}
+{"when": "2026-12-11T12:30:21Z", "item": "s580", "action": "retire", "from": "open", "to": "retired", "note": "duplicate of s549 (dedupe 2026-12-11, owner request)"}
+{"when": "2026-12-11T12:30:21Z", "item": "s584", "action": "retire", "from": "open", "to": "retired", "note": "duplicate of s549 (dedupe 2026-12-11, owner request)"}
+{"when": "2026-12-11T12:30:21Z", "item": "s587", "action": "retire", "from": "open", "to": "retired", "note": "duplicate of s549 (dedupe 2026-12-11, owner request)"}
+{"when": "2026-12-11T12:30:22Z", "item": "s588", "action": "retire", "from": "open", "to": "retired", "note": "duplicate of s549 (dedupe 2026-12-11, owner request)"}
+{"when": "2026-12-11T12:30:22Z", "item": "s590", "action": "retire", "from": "open", "to": "retired", "note": "duplicate of s549 (dedupe 2026-12-11, owner request)"}
+{"when": "2026-12-11T12:30:22Z", "item": "s595", "action": "retire", "from": "open", "to": "retired", "note": "duplicate of s549 (dedupe 2026-12-11, owner request)"}
+{"when": "2026-12-11T12:30:22Z", "item": "s600", "action": "retire", "from": "open", "to": "retired", "note": "duplicate of s549 (dedupe 2026-12-11, owner request)"}
+{"when": "2026-12-11T12:30:22Z", "item": "s537", "action": "retire", "from": "open", "to": "retired", "note": "duplicate of s570 (dedupe 2026-12-11, owner request)"}
+{"when": "2026-12-11T12:30:23Z", "item": "s539", "action": "retire", "from": "open", "to": "retired", "note": "duplicate of s570 (dedupe 2026-12-11, owner request)"}
+{"when": "2026-12-11T12:30:23Z", "item": "s544", "action": "retire", "from": "open", "to": "retired", "note": "duplicate of s570 (dedupe 2026-12-11, owner request)"}
+{"when": "2026-12-11T12:30:23Z", "item": "s545", "action": "retire", "from": "open", "to": "retired", "note": "duplicate of s570 (dedupe 2026-12-11, owner request)"}
+{"when": "2026-12-11T12:30:23Z", "item": "s546", "action": "retire", "from": "open", "to": "retired", "note": "duplicate of s570 (dedupe 2026-12-11, owner request)"}
+{"when": "2026-12-11T12:30:23Z", "item": "s574", "action": "retire", "from": "open", "to": "retired", "note": "duplicate of s570 (dedupe 2026-12-11, owner request)"}
+{"when": "2026-12-11T12:30:23Z", "item": "s538", "action": "retire", "from": "open", "to": "retired", "note": "duplicate of s536 (dedupe 2026-12-11, owner request)"}
+{"when": "2026-12-11T12:30:24Z", "item": "s558", "action": "retire", "from": "open", "to": "retired", "note": "duplicate of s557 (dedupe 2026-12-11, owner request)"}
+{"when": "2026-12-11T12:30:24Z", "item": "s589", "action": "retire", "from": "open", "to": "retired", "note": "duplicate of s534 (dedupe 2026-12-11, owner request)"}
+{"when": "2026-12-11T12:30:24Z", "item": "s529", "action": "retire", "from": "open", "to": "retired", "note": "moved: slicer-go concern, tracked as slicer-go S74"}
+{"when": "2026-12-11T12:30:24Z", "item": "s554", "action": "retire", "from": "open", "to": "retired", "note": "moved: slicer-go concern; slicer-go owns check from here (owner 2026-12-11: slicer-go becomes primary)"}
