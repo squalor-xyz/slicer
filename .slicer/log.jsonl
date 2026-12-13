@@ -3590,3 +3590,55 @@
 {"when": "2026-12-11T12:38:23Z", "item": "s602", "action": "add", "from": "", "to": "open", "note": "accept a Failing tests body that says no tests are added (for example \"None; ...\") without the no-backticked-test warning"}
 {"when": "2026-12-11T12:38:23Z", "item": "s602", "action": "promote", "from": "", "to": "", "note": ""}
 {"when": "2026-12-11T13:15:49Z", "item": "s602", "action": "retire", "from": "open", "to": "retired", "note": "moved to slicer-go S105; Python roadmap frozen (owner 2026-12-11)"}
+{"when": "2026-12-11T21:22:51Z", "item": "s603", "action": "add", "from": "", "to": "open", "note": "allow `slicer show SLICE` from a worktree without `--root` naming the main checkout, or document the worktree form"}
+{"when": "2026-12-11T21:22:51Z", "item": "s603", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-11T21:26:59Z", "item": "s604", "action": "add", "from": "", "to": "open", "note": "let `slicer show SLICE --root DIR` accept the main checkout path when run from a worktree, or document the worktree-local form"}
+{"when": "2026-12-11T21:26:59Z", "item": "s604", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-11T21:26:59Z", "item": "s604", "action": "note", "from": "", "to": "", "note": "possible duplicate of s603", "by": "Jon Robbins"}
+{"when": "2026-12-11T23:10:32Z", "item": "s605", "action": "add", "from": "", "to": "open", "note": "in a Check section, read a backticked span under \"Acceptance criteria:\" as a literal, not a command"}
+{"when": "2026-12-11T23:10:32Z", "item": "s605", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-11T23:19:37Z", "item": "s606", "action": "add", "from": "", "to": "open", "note": "add a quiet or errors-only mode to slicer check so a pass or fail result fits in one line"}
+{"when": "2026-12-11T23:19:38Z", "item": "s606", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-12T01:16:43Z", "item": "s607", "action": "add", "from": "", "to": "open", "note": "give `slicer check` a filter or a per-slice mode so a run shows only one slice's lines"}
+{"when": "2026-12-12T01:16:43Z", "item": "s607", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-12T02:09:40Z", "item": "s608", "action": "add", "from": "", "to": "open", "note": "have `slicer check` print a one-line summary of warnings per slice, or only the warnings for the slice under check, so the output stays short"}
+{"when": "2026-12-12T02:09:40Z", "item": "s608", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-12T02:18:15Z", "item": "s609", "action": "add", "from": "", "to": "open", "note": "have `slicer check` print only the warnings for the slice under check, or a one-line count of other warnings, so the output stays short"}
+{"when": "2026-12-12T02:18:15Z", "item": "s609", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-12T02:18:15Z", "item": "s609", "action": "note", "from": "", "to": "", "note": "possible duplicate of s608", "by": "Jon Robbins"}
+{"when": "2026-12-12T02:29:35Z", "item": "s610", "action": "add", "from": "", "to": "open", "note": "make slicer edit apply every --section flag in one call, or refuse more than one"}
+{"when": "2026-12-12T02:29:36Z", "item": "s610", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-12T03:03:21Z", "item": "s611", "action": "add", "from": "", "to": "open", "note": "have `slicer start` regenerate only the render files for the slice it starts, or report the unrelated re-renders separately"}
+{"when": "2026-12-12T03:03:22Z", "item": "s611", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-12T03:04:32Z", "item": "s612", "action": "add", "from": "", "to": "open", "note": "skip backticked spans in a Check section that are not commands, or say in the warning which text to change"}
+{"when": "2026-12-12T03:04:32Z", "item": "s612", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-12T03:06:34Z", "item": "s613", "action": "add", "from": "", "to": "open", "note": "in slicer check, skip a backticked JS or Go identifier in a Check prose line (not a Commands bullet) instead of warning that it is not a command"}
+{"when": "2026-12-12T03:06:34Z", "item": "s613", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-12T05:18:58Z", "item": "s614", "action": "add", "from": "", "to": "open", "note": "slicer check should not treat backticked prose in a Check acceptance-criteria bullet as a command, or should say which bullets it reads as commands"}
+{"when": "2026-12-12T05:18:58Z", "item": "s614", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-12T05:22:14Z", "item": "s615", "action": "add", "from": "", "to": "open", "note": "do not read a backticked glob inside Check acceptance-criteria prose as a Check command"}
+{"when": "2026-12-12T05:22:14Z", "item": "s615", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-12T05:26:05Z", "item": "s616", "action": "add", "from": "", "to": "open", "note": "give slicer check a flag that limits warnings to one slice, so a reviewer can confirm its exit status without 37 KB of output about other slices"}
+{"when": "2026-12-12T05:26:05Z", "item": "s616", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-12T06:13:50Z", "item": "s617", "action": "add", "from": "", "to": "open", "note": "let slicer check print only errors and a warning count by default, or take an item filter for warnings"}
+{"when": "2026-12-12T06:13:50Z", "item": "s617", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-12T15:50:13Z", "item": "s618", "action": "add", "from": "", "to": "open", "note": "have `slicer check` print only warnings and errors for the current slice, or write its full output into the worktree, so the exit status is readable in-workspace"}
+{"when": "2026-12-12T15:50:13Z", "item": "s618", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-12T16:47:33Z", "item": "s619", "action": "add", "from": "", "to": "open", "note": "make `slicer check` print only warnings for the slice being checked, or summarize repo-wide warnings by count"}
+{"when": "2026-12-12T16:47:33Z", "item": "s619", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-12T16:52:56Z", "item": "s620", "action": "add", "from": "", "to": "open", "note": "give `slicer check` a per-slice scope or a summary count that names the slice's own warnings"}
+{"when": "2026-12-12T16:52:56Z", "item": "s620", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-12T17:37:18Z", "item": "s621", "action": "add", "from": "", "to": "open", "note": "let `slicer check` take a slice ID or print only the warnings for the slice being checked"}
+{"when": "2026-12-12T17:37:19Z", "item": "s621", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-12T17:37:19Z", "item": "s621", "action": "note", "from": "", "to": "", "note": "possible duplicate of s619", "by": "Jon Robbins"}
+{"when": "2026-12-12T18:25:38Z", "item": "s622", "action": "add", "from": "", "to": "open", "note": "have `slicer check` print a one-line summary with its exit status and the count of warnings per slice, not the full warn list"}
+{"when": "2026-12-12T18:25:39Z", "item": "s622", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-12T19:16:44Z", "item": "s623", "action": "add", "from": "", "to": "open", "note": "have `slicer check` print only the warnings for the slice it checks, or a count of the others, not the whole list"}
+{"when": "2026-12-12T19:16:44Z", "item": "s623", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-12T23:42:29Z", "item": "s624", "action": "add", "from": "", "to": "open", "note": "have `slicer check` put its final pass or fail line first, or print the warning count, so the summary is not buried in the warning list"}
+{"when": "2026-12-12T23:42:29Z", "item": "s624", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-13T00:41:08Z", "item": "s625", "action": "add", "from": "", "to": "open", "note": "have `slicer check` print only warnings for the slice under check, or a summary count, by default"}
+{"when": "2026-12-13T00:41:09Z", "item": "s625", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-13T00:41:09Z", "item": "s625", "action": "note", "from": "", "to": "", "note": "possible duplicate of s608, s609, s623", "by": "Jon Robbins"}
+{"when": "2026-12-13T05:34:25Z", "item": "s626", "action": "add", "from": "", "to": "open", "note": "add a summary-only mode to `slicer check` (counts and errors, no per-slice warnings) so a run does not receive a 40 KB warnings list for unrelated slices"}
+{"when": "2026-12-13T05:34:25Z", "item": "s626", "action": "promote", "from": "", "to": "", "note": ""}

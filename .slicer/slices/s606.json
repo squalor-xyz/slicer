@@ -1,0 +1,39 @@
+{
+  "id": "s606",
+  "title": "add a quiet or errors-only mode to slicer check so a pass or fail result fits in one line",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The reviewer reported this as tool feedback (friction) on slicer in ork run ork-20261211-231255-5aa71d4e, project ork, item S1232:\n\nadd a quiet or errors-only mode to slicer check so a pass or fail result fits in one line\n\nEvidence: slicer check --json printed 41.2KB of warnings for other slices; --quiet is rejected as an unrecognized argument"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

@@ -1,0 +1,39 @@
+{
+  "id": "s621",
+  "title": "let `slicer check` take a slice ID or print only the warnings for the slice being checked",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261212-170001-370cbffd, project ork, item S1264:\n\nlet `slicer check` take a slice ID or print only the warnings for the slice being checked\n\nEvidence: a plain `slicer check` run printed about 42.5 KB of warnings across all slices, which made it hard to see whether any warning concerns S1264"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

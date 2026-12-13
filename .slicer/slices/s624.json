@@ -1,0 +1,39 @@
+{
+  "id": "s624",
+  "title": "have `slicer check` put its final pass or fail line first, or print the warning count, so the summary is not buried in the warning list",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261212-230201-6ab856f6, project ork, item S1824:\n\nhave `slicer check` put its final pass or fail line first, or print the warning count, so the summary is not buried in the warning list\n\nEvidence: the run printed about 44 KB of warn lines and the summary line \"check passed with warnings\" appeared only near the end of the saved output."
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

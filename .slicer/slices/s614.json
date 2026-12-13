@@ -1,0 +1,39 @@
+{
+  "id": "s614",
+  "title": "slicer check should not treat backticked prose in a Check acceptance-criteria bullet as a command, or should say which bullets it reads as commands",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261212-035653-de03badd, project ork, item S1269:\n\nslicer check should not treat backticked prose in a Check acceptance-criteria bullet as a command, or should say which bullets it reads as commands\n\nEvidence: `warn: S1269 / Check: *.md is not a command (in `*.md`)` from `slicer check` on S1269, where the backticked `*.md` is in the acceptance-criteria text"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

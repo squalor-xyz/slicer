@@ -1,0 +1,39 @@
+{
+  "id": "s603",
+  "title": "allow `slicer show SLICE` from a worktree without `--root` naming the main checkout, or document the worktree form",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261211-204606-5a53c9df, project ork, item S1737:\n\nallow `slicer show SLICE` from a worktree without `--root` naming the main checkout, or document the worktree form\n\nEvidence: PreToolUse:Bash hook error: Bash token \"/home/jon/code/squalor-xyz/ork\" is outside worktree /home/jon/code/squalor-xyz/ork/.worktrees/S1737"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

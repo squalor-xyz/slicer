@@ -1,0 +1,39 @@
+{
+  "id": "s622",
+  "title": "have `slicer check` print a one-line summary with its exit status and the count of warnings per slice, not the full warn list",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261212-174419-a3bc40df, project ork, item S1272:\n\nhave `slicer check` print a one-line summary with its exit status and the count of warnings per slice, not the full warn list\n\nEvidence: `slicer check` output was 42.5KB of warn lines for other slices, which made its exit status and any S1272 line hard to confirm from the output."
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

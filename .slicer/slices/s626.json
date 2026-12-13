@@ -1,0 +1,39 @@
+{
+  "id": "s626",
+  "title": "add a summary-only mode to `slicer check` (counts and errors, no per-slice warnings) so a run does not receive a 40 KB warnings list for unrelated slices",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261213-051408-982e713b, project ork, item S1857:\n\nadd a summary-only mode to `slicer check` (counts and errors, no per-slice warnings) so a run does not receive a 40 KB warnings list for unrelated slices\n\nEvidence: `slicer check --root ... --json --lean` returned ok:true with a 43.5KB warnings array"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

@@ -1,0 +1,39 @@
+{
+  "id": "s612",
+  "title": "skip backticked spans in a Check section that are not commands, or say in the warning which text to change",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261212-022746-221dfaef, project ork, item S1267:\n\nskip backticked spans in a Check section that are not commands, or say in the warning which text to change\n\nEvidence: `slicer check` warned \"S1267 / Check: modelTable.hidden is not a command\" for a backticked identifier in the brief's Check acceptance criteria."
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

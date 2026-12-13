@@ -1,0 +1,39 @@
+{
+  "id": "s625",
+  "title": "have `slicer check` print only warnings for the slice under check, or a summary count, by default",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261213-000333-98c573fc, project ork, item S1827:\n\nhave `slicer check` print only warnings for the slice under check, or a summary count, by default\n\nEvidence: `slicer check` output was about 44KB of warn lines for other slices, which made the exit code and the S1827 result hard to see."
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

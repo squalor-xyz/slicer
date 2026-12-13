@@ -1,0 +1,39 @@
+{
+  "id": "s619",
+  "title": "make `slicer check` print only warnings for the slice being checked, or summarize repo-wide warnings by count",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261212-160528-9388d595, project ork, item S1121:\n\nmake `slicer check` print only warnings for the slice being checked, or summarize repo-wide warnings by count\n\nEvidence: the output of `slicer check --root` was about 42KB of repo-wide warnings, so the slice's own result is hard to find in it"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

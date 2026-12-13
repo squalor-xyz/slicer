@@ -1,0 +1,39 @@
+{
+  "id": "s611",
+  "title": "have `slicer start` regenerate only the render files for the slice it starts, or report the unrelated re-renders separately",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261212-023006-82f57ca7, project slicer-go, item S112:\n\nhave `slicer start` regenerate only the render files for the slice it starts, or report the unrelated re-renders separately\n\nEvidence: `slicer start S112 --render --strict` printed \"regenerated stale render files before this write: ROADMAP.html, ROADMAP.md, slices/S113.md\", touching files outside S112."
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

@@ -1,0 +1,39 @@
+{
+  "id": "s615",
+  "title": "do not read a backticked glob inside Check acceptance-criteria prose as a Check command",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The reviewer reported this as tool feedback (friction) on slicer in ork run ork-20261212-035653-de03badd, project ork, item S1269:\n\ndo not read a backticked glob inside Check acceptance-criteria prose as a Check command\n\nEvidence: implementer-1 reports slicer check warning \"S1269 / Check: *.md is not a command (in `*.md`)\" for acceptance-criteria text"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

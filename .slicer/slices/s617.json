@@ -1,0 +1,39 @@
+{
+  "id": "s617",
+  "title": "let slicer check print only errors and a warning count by default, or take an item filter for warnings",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261212-060017-dec5a7c8, project ork, item S1464:\n\nlet slicer check print only errors and a warning count by default, or take an item filter for warnings\n\nEvidence: slicer check in the S1464 worktree exited 0 but printed 38.8 KB of warnings about other items"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

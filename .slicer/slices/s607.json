@@ -1,0 +1,39 @@
+{
+  "id": "s607",
+  "title": "give `slicer check` a filter or a per-slice mode so a run shows only one slice's lines",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261212-003424-f66de34f, project ork, item S1775:\n\ngive `slicer check` a filter or a per-slice mode so a run shows only one slice's lines\n\nEvidence: a single `slicer check --root DIR` printed a repo-wide warning list (about 40 KB, saved to a file) with no way to limit it to S1775."
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

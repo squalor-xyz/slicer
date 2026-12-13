@@ -1,0 +1,39 @@
+{
+  "id": "s620",
+  "title": "give `slicer check` a per-slice scope or a summary count that names the slice's own warnings",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261212-160941-bd2255f6, project ork, item S1227:\n\ngive `slicer check` a per-slice scope or a summary count that names the slice's own warnings\n\nEvidence: `slicer check S1227 --root ...` failed with \"unrecognized arguments: S1227\"; a full run printed 42.3 KB of warnings for other slices, so the slice's own warnings cannot be read from the run output"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

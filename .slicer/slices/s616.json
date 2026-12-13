@@ -1,0 +1,39 @@
+{
+  "id": "s616",
+  "title": "give slicer check a flag that limits warnings to one slice, so a reviewer can confirm its exit status without 37 KB of output about other slices",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The reviewer reported this as tool feedback (friction) on slicer in ork run ork-20261212-051954-0ad4bab9, project ork, item S1273:\n\ngive slicer check a flag that limits warnings to one slice, so a reviewer can confirm its exit status without 37 KB of output about other slices\n\nEvidence: slicer check --json --lean printed 37.5KB of warnings, almost all \"Implement, Check: empty\" for other slices"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

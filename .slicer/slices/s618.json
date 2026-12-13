@@ -1,0 +1,39 @@
+{
+  "id": "s618",
+  "title": "have `slicer check` print only warnings and errors for the current slice, or write its full output into the worktree, so the exit status is readable in-workspace",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261212-151426-2bf5a131, project ork, item S1781:\n\nhave `slicer check` print only warnings and errors for the current slice, or write its full output into the worktree, so the exit status is readable in-workspace\n\nEvidence: `slicer check` output was 37.5 KB and was saved outside the worktree, so it could not be read in-workspace"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

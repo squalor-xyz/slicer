@@ -1,0 +1,39 @@
+{
+  "id": "s605",
+  "title": "in a Check section, read a backticked span under \"Acceptance criteria:\" as a literal, not a command",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The reviewer reported this as tool feedback (friction) on slicer in ork run ork-20261211-230447-46cff20f, project ork, item S1141:\n\nin a Check section, read a backticked span under \"Acceptance criteria:\" as a literal, not a command\n\nEvidence: slicer check warns \"S1141 / Check: Args: is not a command (in `Args: []string{\"-C\", W, \"status\"}`)\" for an acceptance bullet"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}
