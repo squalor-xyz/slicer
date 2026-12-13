@@ -2,7 +2,7 @@
   "version": 11,
   "id_prefix": "s",
   "id_width": 2,
-  "next_id": 628,
+  "next_id": 629,
   "preamble": "",
   "passes": [
     {
@@ -24681,8 +24681,8 @@
     },
     {
       "id": "s627",
-      "title": "convert the Python slicer into a straight passthrough wrapper that execs the slicer-go binary",
-      "short_title": "convert the Python slicer into a straight passthrough wrapper that execs the slicer-go binary",
+      "title": "Wrap slicer-go: exec wrapper, platform wheel builder and a publish workflow triggered by slicer-go's release dispatch",
+      "short_title": "Wrap slicer-go: exec wrapper, platform wheel builder and a publish workflow triggered by slicer-go's release dispatch",
       "status": "open",
       "has_slice": true,
       "depends_on": [],
@@ -24714,11 +24714,25 @@
           "retracted_by": "",
           "retracted_at": "",
           "retracted_reason": ""
+        },
+        {
+          "id": "5964856a-e158-4c5f-bd38-e5c1ae656ee5",
+          "kind": "",
+          "text": "**2026-12-13** — Owner call (Jon Robbins, ork session 2026-12-13): a slicer-go release triggers this repo to publish via repository_dispatch (fine-grained token, this repo only, saved as a slicer-go secret, made by hand). This repo's publish workflow downloads the Go binaries from the slicer-go release, checks SHA256SUMS, builds one stdlib-only wheel per Go target with an exec wrapper, sets the version to slicer-go's, publishes squalor-slicer via trusted publishing (environment pypi) and creates its GitHub release. Wrapper source and wheel build live here, superseding the call that they live in slicer-go. Still holding: name squalor-slicer, install.sh pip shim, Python implementation deleted keeping one wrapper test, parity harness retired when the wrapper ships. Split: deletion and install.sh go to a child slice.",
+          "created_at": "2026-12-13T06:22:59Z",
+          "attempt": 0,
+          "by": "Jon Robbins",
+          "verified_by": "",
+          "verified_at": "",
+          "stale_after": "",
+          "retracted_by": "",
+          "retracted_at": "",
+          "retracted_reason": ""
         }
       ],
       "claim": null,
       "fields": {
-        "size": "",
+        "size": "M",
         "flags": [],
         "trees": [],
         "trees_literal": false,
@@ -24732,7 +24746,52 @@
         "reason": "",
         "importance": 2,
         "urgency": 2,
-        "effort": null,
+        "effort": 2,
+        "attempts": 0
+      }
+    },
+    {
+      "id": "s628",
+      "title": "Delete the Python implementation and make install.sh a pip shim (after the first wrapper release)",
+      "short_title": "Delete the Python implementation and make install.sh a pip shim (after the first wrapper release)",
+      "status": "open",
+      "has_slice": true,
+      "depends_on": [
+        "s627"
+      ],
+      "note_records": [
+        {
+          "id": "90befa94-ffcb-4b86-a297-ad9fc0262146",
+          "kind": "",
+          "text": "**2026-12-13** — Owner calls (Jon Robbins, ork session 2026-12-13): Python implementation deleted keeping one wrapper test; install.sh becomes a pip shim; parity harness retired when the wrapper ships. Split out of s627 after the decision that this repo builds and publishes the wrapper wheels on a slicer-go release dispatch.",
+          "created_at": "2026-12-13T06:23:14Z",
+          "attempt": 0,
+          "by": "Jon Robbins",
+          "verified_by": "",
+          "verified_at": "",
+          "stale_after": "",
+          "retracted_by": "",
+          "retracted_at": "",
+          "retracted_reason": ""
+        }
+      ],
+      "claim": null,
+      "fields": {
+        "size": "S",
+        "flags": [],
+        "trees": [],
+        "trees_literal": false,
+        "findings": "",
+        "discovered_from": "",
+        "parent": "s627",
+        "cites": [],
+        "key": "",
+        "pass": "",
+        "group": "",
+        "reason": "",
+        "importance": 2,
+        "urgency": 2,
+        "effort": 1,
         "attempts": 0
       }
     }

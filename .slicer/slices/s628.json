@@ -1,0 +1,39 @@
+{
+  "id": "s628",
+  "title": "Delete the Python implementation and make install.sh a pip shim (after the first wrapper release)",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "S",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "Not in this slice: retiring slicer-go's parity harness (slicer-go side).",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "Owner calls (Jon Robbins, ork session 2026-12-13): the Python implementation is deleted, keeping one wrapper test; install.sh becomes a pip shim that runs pip install squalor-slicer; slicer-go's parity harness is retired when the wrapper ships. Runs after s627 has published the first wrapper release, so pip users already get slicer-go."
+    },
+    {
+      "heading": "Files",
+      "body": "- `src/slicer/` (deleted, all Python implementation modules)\n- `tests/` (every test except `tests/test_wrapper.py` deleted)\n- `install.sh`\n- `pyproject.toml`\n- `.github/workflows/publish.yml`\n- `README.md`\n- `AGENTS.md`\n- `RELEASING.md`"
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": "- Delete src/slicer and every test except tests/test_wrapper.py.\n- install.sh: replace its body with a shim that runs python3 -m pip install --user --upgrade squalor-slicer and prints the installed slicer --version; no other behavior.\n- pyproject.toml: drop the setuptools package and script config that pointed at src; the wheels come only from packaging/build_wheels.py.\n- publish.yml: remove the tag-push trigger and the setuptools build; its test job runs only the wrapper test; slicer check in CI runs the slicer-go binary from the downloaded release instead of PYTHONPATH=src.\n- README.md, AGENTS.md, RELEASING.md: say slicer is slicer-go behind a pip wrapper and releases start from slicer-go."
+    },
+    {
+      "heading": "Check",
+      "body": "Acceptance criteria: no Python implementation remains, the only test is the wrapper test and it passes, install.sh only installs squalor-slicer with pip, and the publish workflow has no tag-push or setuptools path.\n\n- `python3 -m unittest discover -s tests -t tests` exits 0.\n- `sh -n install.sh` exits 0.\n- `git ls-files src` prints nothing."
+    },
+    {
+      "heading": "Git",
+      "body": "One commit: `s628: delete the Python implementation; install.sh becomes a pip shim`."
+    }
+  ],
+  "notes": []
+}

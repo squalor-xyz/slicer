@@ -3705,3 +3705,23 @@
 {"when": "2026-12-13T06:13:28Z", "item": "s627", "action": "edit", "from": "", "to": "", "note": "Files"}
 {"when": "2026-12-13T06:13:28Z", "item": "s627", "action": "edit", "from": "", "to": "", "note": "Check"}
 {"when": "2026-12-13T06:19:46Z", "item": "s627", "action": "note", "from": "", "to": "", "note": "Owner call (Jon Robbins, ork session 2026-12-13): install.sh", "by": "Jon Robbins"}
+{"when": "2026-12-13T06:22:57Z", "item": "s627", "action": "edit", "from": "", "to": "", "note": "Why"}
+{"when": "2026-12-13T06:22:57Z", "item": "s627", "action": "edit", "from": "", "to": "", "note": "Files"}
+{"when": "2026-12-13T06:22:58Z", "item": "s627", "action": "edit", "from": "", "to": "", "note": "Failing tests"}
+{"when": "2026-12-13T06:22:58Z", "item": "s627", "action": "edit", "from": "", "to": "", "note": "Implement"}
+{"when": "2026-12-13T06:22:58Z", "item": "s627", "action": "edit", "from": "", "to": "", "note": "Check"}
+{"when": "2026-12-13T06:22:58Z", "item": "s627", "action": "edit", "from": "", "to": "", "note": "Git"}
+{"when": "2026-12-13T06:22:58Z", "item": "s627", "action": "edit", "from": "", "to": "", "note": "boundary"}
+{"when": "2026-12-13T06:22:58Z", "item": "s627", "action": "set", "from": "", "to": "", "note": "title convert the Python slicer into a straight passthrough wrapper that execs the slicer-go binary→Wrap slicer-go: exec wrapper, platform wheel builder and a publish workflow triggered by slicer-go's release dispatch; size -→M; effort -→2; short_title convert the Python slicer into a straight passthrough wrapper that execs the slicer-go binary→Wrap slicer-go: exec wrapper, platform wheel builder and a publish workflow triggered by slicer-go's release dispatch"}
+{"when": "2026-12-13T06:22:59Z", "item": "s627", "action": "note", "from": "", "to": "", "note": "Owner call (Jon Robbins, ork session 2026-12-13): a slicer-g", "by": "Jon Robbins"}
+{"when": "2026-12-13T06:23:13Z", "item": "s628", "action": "add", "from": "", "to": "open", "note": "Delete the Python implementation and make install.sh a pip shim (after the first wrapper release)"}
+{"when": "2026-12-13T06:23:14Z", "item": "s628", "action": "note", "from": "", "to": "", "note": "Owner calls (Jon Robbins, ork session 2026-12-13): Python im", "by": "Jon Robbins"}
+{"when": "2026-12-13T06:23:21Z", "item": "s628", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-13T06:23:21Z", "item": "s628", "action": "edit", "from": "", "to": "", "note": "Why"}
+{"when": "2026-12-13T06:23:22Z", "item": "s628", "action": "edit", "from": "", "to": "", "note": "Files"}
+{"when": "2026-12-13T06:23:22Z", "item": "s628", "action": "edit", "from": "", "to": "", "note": "Implement"}
+{"when": "2026-12-13T06:23:22Z", "item": "s628", "action": "edit", "from": "", "to": "", "note": "Check"}
+{"when": "2026-12-13T06:23:22Z", "item": "s628", "action": "edit", "from": "", "to": "", "note": "Failing tests"}
+{"when": "2026-12-13T06:23:22Z", "item": "s628", "action": "edit", "from": "", "to": "", "note": "Git"}
+{"when": "2026-12-13T06:23:22Z", "item": "s628", "action": "edit", "from": "", "to": "", "note": "boundary"}
+{"when": "2026-12-13T06:23:26Z", "item": "s628", "action": "edit", "from": "", "to": "", "note": "Failing tests"}
