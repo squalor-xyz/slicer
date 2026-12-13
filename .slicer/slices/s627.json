@@ -1,0 +1,39 @@
+{
+  "id": "s627",
+  "title": "convert the Python slicer into a straight passthrough wrapper that execs the slicer-go binary",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "Owner 2026-12-13 (Jon): \"Really the only things that should be in the python slicer would be to convert it to a straight passthrough wrapper of slicer-go.\" slicer-go is primary; Python parity was frozen at 1.24.0 (owner 2026-12-11). Every other open Python item was moved to slicer-go or retired on 2026-12-13."
+    },
+    {
+      "heading": "Files",
+      "body": "- `src/slicer/cli.py` (`main` becomes the passthrough)\n- `src/slicer/__main__.py`\n- `pyproject.toml` (keep the `slicer = \"slicer.cli:main\"` entry point)\n- `README.md`, `AGENTS.md`, `install.sh` (say that slicer is now slicer-go behind a wrapper)\n- `tests/` (scope depends on open question 5)"
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": "Open design questions (owner decides before this slice is specced further; recommendations marked):\n1. Binary discovery: (a) `SLICER_GO_BIN` env var, then `slicer-go` on PATH (recommended); (b) PATH only; (c) a path recorded in config.\n2. Binary name: the Go binary is also called `slicer`, so a wrapper named `slicer` on PATH can find itself. (a) look for the name `slicer-go` and skip any path that resolves to this wrapper (recommended); (b) require the env var.\n3. Version pinning: (a) no pin, pass through whatever is found (recommended); (b) a minimum version checked via `--version`; (c) an exact pin.\n4. Go binary missing: (a) exit 127 with a one-line message naming the install command (recommended); (b) fall back to the old Python implementation; (c) download it.\n5. Python code and tests: (a) delete the Python implementation and its tests, keep one wrapper test (recommended, but see 6); (b) keep the code unused for one release; (c) keep everything.\n6. slicer-go's parity harness reads the Python source (`SLICER_PY_SRC=../slicer/src`). Deleting it breaks `TestParity`. (a) pin the parity reference to tag 1.24.0 / a frozen checkout before deleting (recommended); (b) retire the parity harness in slicer-go; (c) keep the Python source.\n7. Install path: (a) install.sh installs the Go release binary and the wrapper stays for pip users (recommended); (b) drop the Python package from install.sh.\n\nOnce decided: `main(argv)` resolves the binary and calls `os.execv(bin, [bin, *argv])` (on Windows, `subprocess.run` and exit with its code); no argument parsing in Python."
+    },
+    {
+      "heading": "Check",
+      "body": "Acceptance criteria:\n- `slicer ARGS` run through the Python entry point gives the same stdout, stderr and exit code as the slicer-go binary with the same ARGS, for `--version`, `list`, `show ID --json` and a failing command.\n- With no Go binary found, the wrapper behaves as decided in question 4.\n- The `slicer` console script and `python -m slicer` both still work.\n\nCommands:\n- `python3 -m unittest discover -s tests -t tests`\n- `slicer check`"
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

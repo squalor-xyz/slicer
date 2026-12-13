@@ -27,7 +27,7 @@
 - No canonical database or home-directory state store: `~/.slicer/` is not a canonical
   state directory; canonical state stays in git-tracked JSON inside the checkout.
 
-613 items · — 53 · done 452 · retired 108
+614 items · — 1 · done 452 · retired 161
 
 ## v1.24
 
@@ -573,30 +573,30 @@ Later (revisit after orchestrator use)
 |---|---|---|---|---|---|---|---|
 | 359 | S03 | Export back to a legacy markdown index for anything still expecting one | M | - | slicer | legacy export: no known consumer; the project moved off the legacy markdown format (S01), and it is absent from the recorded goals | retired |
 | 360 | [S158](slices/S158.md) | Accept near-miss legacy layouts in migrate | M | 2 | slicer | agents-repo request R8: --index, skip non-slice files, ASCII --, trailing-newline normalisation, column mapping; requester is not migrating · The agents-repo requester froze their tree and is not migrating. migrate stays exact-layout only; a near-miss tree uses import. S157 covers pointing a refusal at the format doc. | retired |
-| 361 | [s461](slices/s461.md) | list --touching PATH | S | 1 |  | ork docs/review-2026-11-12-workflow.md F5: reviewers read slicer list --json --lean (85139 bytes for ork) to find the few items a diff affects. | — |
+| 361 | [s461](slices/s461.md) | list --touching PATH | S | 1 |  | ork docs/review-2026-11-12-workflow.md F5: reviewers read slicer list --json --lean (85139 bytes for ork) to find the few items a diff affects. · duplicate of slicer-go S82 (already copied/covered); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) | retired |
 | 362 | [s462](slices/s462.md) | the relay prompt should not pass --render --strict to slicer show, or show should accept those flags |  | - |  | Not a slicer bug: slicer's prompts only pair --render --strict with start/edit and name show as 'show ID --json --lean' (ai.py:18,187,855). Fix the ork prompt or model habit. Triage 2026-11-18. | retired |
 | 363 | [s463](slices/s463.md) | slicer show should accept --render --strict or the relay prompt should not name that form on show |  | - |  | Duplicate of s462; same cause (not a slicer bug). Triage 2026-11-18. | retired |
 | 364 | [s465](slices/s465.md) | do not record has_slice until the slice file exists, and have promote --force keep an existing Why body |  | - |  | Overlaps s464. promote already writes the slice file before the index (ops.py:726-728); the ork mismatch came from a git merge (5f9e52bd) that dropped slice files. Keeping a Why that exists only in git history is outside slicer. Triage 2026-11-18. | retired |
 | 365 | [s466](slices/s466.md) | a Check line of the form git diff --stat -- PATH should also list untracked files, or the spec template should use git status --short PATH |  | - |  | Not slicer's: slicer's source and docs never suggest git diff --stat in Check lines; the line was in ork's S390 spec. Triage 2026-11-18. | retired |
 | 366 | [s467](slices/s467.md) | write Check lines about new goldens as git status --short PATH, since git diff --stat skips untracked files |  | - |  | Duplicate of s466; same cause (spec authoring in ork). Triage 2026-11-18. | retired |
 | 367 | [s468](slices/s468.md) | when a spec edit re-anchors a count in one section, slicer check could flag the same stale number in other sections of that slice |  | - |  | Speculative: slicer check has no number-consistency logic and a cross-section stale-count heuristic would be noisy. Triage 2026-11-18. | retired |
-| 368 | [s470](slices/s470.md) | have the merge of main into a slice branch check that every item marked as having a slice still has its slice file, so a missing scaffold is caught before a land round and needs no model repair |  | - |  |  | — |
-| 369 | [s471](slices/s471.md) | have `slicer show --lean` list the manifest path or the open Q-ids a spec cites, so a checker can read them |  | - |  |  | — |
+| 368 | [s470](slices/s470.md) | have the merge of main into a slice branch check that every item marked as having a slice still has its slice file, so a missing scaffold is caught before a land round and needs no model repair |  | - |  | duplicate of slicer-go S83 (already copied/covered); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) | retired |
+| 369 | [s471](slices/s471.md) | have `slicer show --lean` list the manifest path or the open Q-ids a spec cites, so a checker can read them |  | - |  | duplicate of slicer-go S84 (already copied/covered); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) | retired |
 | 370 | [s472](slices/s472.md) | warn in `slicer check` when a spec's Files and Failing tests line anchors point at lines that no longer hold the cited symbol |  | - |  | covered by slicer refs, which reports path:N anchors that no longer hold their identifier (owner decision 2026-12-04) | retired |
 | 371 | [s474](slices/s474.md) | warn when an owner note says to fill empty sections but the sections are still empty |  | - |  | duplicate, merged into s473 (owner decision 2026-12-03) | retired |
 | 372 | [s475](slices/s475.md) | have `slicer show` warn or fail `ready` when Files, Failing tests, Implement and Check are all empty on a tool-feedback slice, so the spec-check can name the gap without a manual read |  | - |  | duplicate, merged into s473 (owner decision 2026-12-03) | retired |
 | 373 | [s477](slices/s477.md) | have `slicer add` or `slicer check` flag a slice whose Why, Files, Failing tests, Implement and Check bodies are all empty, so an empty stub is not queued into a wave |  | - |  | duplicate, merged into s473 (owner decision 2026-12-03) | retired |
 | 374 | [s478](slices/s478.md) | have `slicer show` or `slicer check` flag a slice whose Files, Failing tests, Implement and Check sections are all empty, so a filed tool-feedback stub is visibly unspecced before a wave |  | - |  | duplicate, merged into s473 (owner decision 2026-12-03) | retired |
-| 375 | [s480](slices/s480.md) | check that each adj id a slice cites has a title matching the decision it is cited for |  | - |  |  | — |
+| 375 | [s480](slices/s480.md) | check that each adj id a slice cites has a title matching the decision it is cited for |  | - |  | duplicate of slicer-go S85 (already copied/covered); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) | retired |
 | 376 | [s481](slices/s481.md) | flag Check lines whose path argument does not exist in the worktree |  | - |  | duplicate, merged into s479 (owner decision 2026-12-03) | retired |
 | 377 | [s482](slices/s482.md) | flag Check lines whose path arguments do not exist in the worktree before round 1 (see S615) |  | - |  | duplicate, merged into s479 (owner decision 2026-12-03) | retired |
-| 378 | [s483](slices/s483.md) | flag a slice whose Not in this slice boundary names scope that an owner note on the same slice merged in |  | - |  |  | — |
+| 378 | [s483](slices/s483.md) | flag a slice whose Not in this slice boundary names scope that an owner note on the same slice merged in |  | - |  | duplicate of slicer-go S86 (already copied/covered); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) | retired |
 | 379 | [s484](slices/s484.md) | when slices are merged (here S624 and S625 into S611), carry the merged slice's Files, Failing tests, Implement and Check sections over, or flag that they are empty |  | - |  | covered by s473 (1.23.0): check and show now flag a slice whose required sections are empty (owner decision 2026-12-04) | retired |
 | 380 | [s485](slices/s485.md) | A follow-up slice filed from a reviewer finding (such as S638) should carry Files, Failing tests, Implement and Check sections, or `slicer show` should say they are unwritten. |  | - |  | covered by s473 (1.23.0): check and show now flag a slice whose required sections are empty (owner decision 2026-12-04) | retired |
 | 381 | [s486](slices/s486.md) | `slicer show` on a slice filed from tool feedback prints only Why and empty section headings; warn at filing or at show time that Files, Failing tests, Implement and Check are empty |  | - |  | duplicate, merged into s473 (owner decision 2026-12-03) | retired |
 | 382 | [s488](slices/s488.md) | check that each `go test -run NAME` Check line names a test that exists, because a missing name exits 0 with "no tests to run" |  | - |  | duplicate, merged into s479 (owner decision 2026-12-03) | retired |
 | 383 | [s489](slices/s489.md) | a Files-section edit should accept a list through a file or stdin; the body with 40 paths had to go through one long --text argument |  | - |  | already done: `slicer edit --file FILE` and `--stdin` read the section body (owner decision 2026-12-03) | retired |
-| 384 | [s490](slices/s490.md) | flag a spec Implement step whose stated reason contradicts the code path, e.g. a claim about which ipc code changes CLI output |  | - |  |  | — |
+| 384 | [s490](slices/s490.md) | flag a spec Implement step whose stated reason contradicts the code path, e.g. a claim about which ipc code changes CLI output |  | - |  | duplicate of slicer-go S87 (already copied/covered); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) | retired |
 | 385 | [s491](slices/s491.md) | the spec's helper signature for filesScopeHarnessWith could not compile as written; a spec check for signatures that name test-local paths would catch it |  | - |  | filed in the wrong project: about an ork item, not slicer (owner decision 2026-12-03) | retired |
 | 386 | [s492](slices/s492.md) | Fix the S707 test case `wrapText("5 more words here", 8)` before the implementer starts. It cannot break between `5` and `more`; the implementer should use a narrower width such as 4 or 5, which keeps the intent that a count without `+` is not held together |  | - |  | filed in the wrong project: about an ork item, not slicer (owner decision 2026-12-03) | retired |
 | 387 | [s494](slices/s494.md) | let changelog add read the text from a file or stdin so backticks in the text do not trip shell command-substitution checks |  | - |  | already done: `slicer changelog add --stdin` reads the entry text from stdin (owner decision 2026-12-03) | retired |
@@ -610,7 +610,7 @@ Later (revisit after orchestrator use)
 | 395 | [s506](slices/s506.md) | accept show --render --strict or say those flags are start-only |  | - |  | duplicate, merged into s500 (owner decision 2026-12-03) | retired |
 | 396 | [s508](slices/s508.md) | a merge that brings in a retired slice should leave that slice file in the retired folder |  | - |  | duplicate, merged into s507 (owner decision 2026-12-04) | retired |
 | 397 | [s509](slices/s509.md) | let slicer edit read the section body from a file or stdin so text with both backticks and an apostrophe can be written without shell quoting |  | - |  | already done: `slicer edit --file FILE` and `--stdin` read the section body (owner decision 2026-12-03) | retired |
-| 398 | [s510](slices/s510.md) | Flag spec text that quotes a list's last element when the cited file shows a later element |  | - |  |  | — |
+| 398 | [s510](slices/s510.md) | Flag spec text that quotes a list's last element when the cited file shows a later element |  | - |  | duplicate of slicer-go S88 (already copied/covered); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) | retired |
 | 399 | [s511](slices/s511.md) | re-anchor Files line ranges when a dependency lands |  | - |  | covered by slicer refs --fix, which rewrites moved anchors (owner decision 2026-12-04) | retired |
 | 400 | [s512](slices/s512.md) | when a slice's dependency has landed, flag Files line anchors that the dependency's own changes moved, so specs written before the dependency landed get refreshed anchors |  | - |  | covered by slicer refs --fix, which rewrites moved anchors (owner decision 2026-12-04) | retired |
 | 401 | [s513](slices/s513.md) | allow the read-only `slicer refs ID --root DIR` in spec-check sessions so anchor drift is resolved by the tool instead of by hand |  | - |  | belongs in ork: moved to ork S1121 (owner decision 2026-12-04) | retired |
@@ -618,31 +618,31 @@ Later (revisit after orchestrator use)
 | 403 | [s516](slices/s516.md) | let slicer edit read a section body from a file or stdin so a section with both single quotes and backticks can be re-anchored under a no-heredoc allowlist |  | - |  | already done: `slicer edit --file FILE` and `--stdin` read the section body (owner decision 2026-12-03) | retired |
 | 404 | [s517](slices/s517.md) | accept the section body from a file or stdin for slicer edit so a body with backticks needs no shell quoting |  | - |  | already done: `slicer edit --file FILE` and `--stdin` read the section body (owner decision 2026-12-03) | retired |
 | 405 | [s519](slices/s519.md) | slice specs that tell the implementer to run `slicer changelog add` should use single-quoted text with no apostrophe, so the relay rule and the spec agree |  | - |  | duplicate, merged into s514 (owner decision 2026-12-04) · discovered from s464 | retired |
-| 406 | [s522](slices/s522.md) | name in the slice spec the tests that hold literal copies of a list the slice changes, or have the spec checker flag them |  | - |  |  | — |
+| 406 | [s522](slices/s522.md) | name in the slice spec the tests that hold literal copies of a list the slice changes, or have the spec checker flag them |  | - |  | duplicate of slicer-go S89 (already copied/covered); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) | retired |
 | 407 | [s523](slices/s523.md) | Make ork read slicer's stored `key` (and `tool`) from `feedback --json` instead of recomputing it as tool `slicer`. |  | 1 |  | belongs in ork: moved to ork S1122 (owner decision 2026-12-04) · discovered from s493 | retired |
 | 408 | [s525](slices/s525.md) | warn when a spec Check line states a test count for a -k pattern that matches more test names in the tree than the count |  | - |  | duplicate, merged into s524 (owner decision 2026-12-04) · discovered from s496 | retired |
 | 409 | [s526](slices/s526.md) | warn when a spec Check line states a test count for a -k pattern that matches a different number of test names in the tree |  | - |  | duplicate, merged into s524 (owner decision 2026-12-04) · discovered from s496 | retired |
 | 410 | [s527](slices/s527.md) | when a slice's Files or paths names a changelog directory, check it against the configured changelog_entries_dir |  | - |  | duplicate, merged into s514 (owner decision 2026-12-04) · discovered from s500 | retired |
-| 411 | [s530](slices/s530.md) | check's -k test-name warning mishandles a pattern with an inner wildcard |  | - |  |  | — |
-| 412 | [s531](slices/s531.md) | keep a column-0 # line inside a fenced block in a section body instead of reading it as a heading |  | - |  | discovered from s528 | — |
-| 413 | [s532](slices/s532.md) | flag a slice whose owner note decides a renamed test or a wider scope that its Failing tests or Implement text does not yet carry |  | - |  |  | — |
-| 414 | [s533](slices/s533.md) | affected.py could skip a borrowed map when the file it lacks is unchanged by this worktree's own diff, rather than exiting 2 |  | - |  | discovered from s469 | — |
-| 415 | [s534](slices/s534.md) | flag a slice whose Failing tests names a test missing from the Files test file at review time |  | - |  |  | — |
-| 416 | [s535](slices/s535.md) | When a spec tells a test to join argparse help on whitespace, also warn that argparse breaks lines after hyphens, or have tests pin COLUMNS |  | - |  | discovered from s487 | — |
-| 417 | [s536](slices/s536.md) | give relay-roles rule-edit a --file option, as slicer edit has, so a rule text with an apostrophe can be passed without double quotes |  | - |  |  | — |
+| 411 | [s530](slices/s530.md) | check's -k test-name warning mishandles a pattern with an inner wildcard |  | - |  | duplicate of slicer-go S90 (already copied/covered); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) | retired |
+| 412 | [s531](slices/s531.md) | keep a column-0 # line inside a fenced block in a section body instead of reading it as a heading |  | - |  | duplicate of slicer-go S91 (already copied/covered); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) · discovered from s528 | retired |
+| 413 | [s532](slices/s532.md) | flag a slice whose owner note decides a renamed test or a wider scope that its Failing tests or Implement text does not yet carry |  | - |  | duplicate of slicer-go S92 (already copied/covered); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) | retired |
+| 414 | [s533](slices/s533.md) | affected.py could skip a borrowed map when the file it lacks is unchanged by this worktree's own diff, rather than exiting 2 |  | - |  | obsolete: Python-internal (tests/affected.py borrowed-map logic); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) · discovered from s469 | retired |
+| 415 | [s534](slices/s534.md) | flag a slice whose Failing tests names a test missing from the Files test file at review time |  | - |  | duplicate of slicer-go S93 (already copied/covered); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) | retired |
+| 416 | [s535](slices/s535.md) | When a spec tells a test to join argparse help on whitespace, also warn that argparse breaks lines after hyphens, or have tests pin COLUMNS |  | - |  | obsolete: Python-internal (argparse help wrapping); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) · discovered from s487 | retired |
+| 417 | [s536](slices/s536.md) | give relay-roles rule-edit a --file option, as slicer edit has, so a rule text with an apostrophe can be passed without double quotes |  | - |  | duplicate of slicer-go S94 (already copied/covered); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) | retired |
 | 418 | [s537](slices/s537.md) | slicer edit should not re-render unrelated stale ROADMAP files into a slice worktree diff without saying so up front |  | - |  | duplicate of s570 (dedupe 2026-12-11, owner request) | retired |
 | 419 | [s538](slices/s538.md) | add --file to slicer relay-roles rule-edit, as slicer edit has, so a rule text with an apostrophe need not be passed in double quotes |  | - |  | duplicate of s536 (dedupe 2026-12-11, owner request) | retired |
 | 420 | [s539](slices/s539.md) | slicer edit should not regenerate unrelated stale ROADMAP renders inside a slice worktree, or should say how many lines it rewrote |  | - |  | duplicate of s570 (dedupe 2026-12-11, owner request) | retired |
-| 421 | [s540](slices/s540.md) | let `slicer log --item ID --json` take an oldest-first option, so tests and specs that check action order need not reverse the list |  | - |  | discovered from s476 | — |
-| 422 | [s541](slices/s541.md) | affected.py could fall back to the newest clean map at an ancestor that names every changed file instead of refusing on one unnamed __init__.py |  | - |  | discovered from s476 | — |
-| 423 | [s542](slices/s542.md) | allow read-only slicer config KEY and slicer show ID --json --lean in the spec-check shell allowlist so a checker can confirm changelog_path and a cited slice's status |  | - |  | discovered from s514 | — |
-| 424 | [s543](slices/s543.md) | let slicer edit --text accept an escaped apostrophe or read the body from stdin so Files text need not be reworded |  | - |  |  | — |
+| 421 | [s540](slices/s540.md) | let `slicer log --item ID --json` take an oldest-first option, so tests and specs that check action order need not reverse the list |  | - |  | duplicate of slicer-go S95 (already copied/covered); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) · discovered from s476 | retired |
+| 422 | [s541](slices/s541.md) | affected.py could fall back to the newest clean map at an ancestor that names every changed file instead of refusing on one unnamed __init__.py |  | - |  | obsolete: Python-internal (tests/affected.py borrowed-map fallback); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) · discovered from s476 | retired |
+| 423 | [s542](slices/s542.md) | allow read-only slicer config KEY and slicer show ID --json --lean in the spec-check shell allowlist so a checker can confirm changelog_path and a cited slice's status |  | - |  | moved to slicer-go S121; Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) · discovered from s514 | retired |
+| 424 | [s543](slices/s543.md) | let slicer edit --text accept an escaped apostrophe or read the body from stdin so Files text need not be reworded |  | - |  | duplicate of slicer-go S96 (already copied/covered); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) | retired |
 | 425 | [s544](slices/s544.md) | have slicer start say which render files it regenerated and why they were stale, or regenerate them in a separate commit-ready step, so the slice diff does not carry thousands of unrelated ROADMAP lines |  | - |  | duplicate of s570 (dedupe 2026-12-11, owner request) | retired |
 | 426 | [s545](slices/s545.md) | slicer start should not regenerate unrelated stale ROADMAP renders inside a slice worktree, or should say so before writing |  | - |  | duplicate of s570 (dedupe 2026-12-11, owner request) | retired |
 | 427 | [s546](slices/s546.md) | slicer start in a worktree should not rewrite whole render files when only one item changed, so the slice diff stays reviewable |  | - |  | duplicate of s570 (dedupe 2026-12-11, owner request) | retired |
-| 428 | [s547](slices/s547.md) | allow `slicer --root WORKTREE show ID --json --lean` in the spec-check allowlist the same as the plain form, or tell the brief to use the plain form |  | - |  |  | — |
-| 429 | [s548](slices/s548.md) | let slicer check take a flag that limits its warnings to one item, so a slice's check output is not 200 lines of other items' warnings |  | - |  |  | — |
-| 430 | [s549](slices/s549.md) | skip backticked spans in a Check section's Acceptance criteria block in slicer's Check lint, matching ork's adj 448 split |  | - |  |  | — |
+| 428 | [s547](slices/s547.md) | allow `slicer --root WORKTREE show ID --json --lean` in the spec-check allowlist the same as the plain form, or tell the brief to use the plain form |  | - |  | duplicate of slicer-go S121 (already copied/covered); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) | retired |
+| 429 | [s548](slices/s548.md) | let slicer check take a flag that limits its warnings to one item, so a slice's check output is not 200 lines of other items' warnings |  | - |  | duplicate of slicer-go S75 (already copied/covered); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) | retired |
+| 430 | [s549](slices/s549.md) | skip backticked spans in a Check section's Acceptance criteria block in slicer's Check lint, matching ork's adj 448 split |  | - |  | duplicate of slicer-go S97 (already copied/covered); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) | retired |
 | 431 | [s550](slices/s550.md) | do not warn on backticked non-command spans in Check acceptance-criteria bullets, or have the spec writer avoid them |  | - |  | duplicate of s549 (dedupe 2026-12-11, owner request) | retired |
 | 432 | [s551](slices/s551.md) | allow format examples in backticks in a Check's acceptance-criteria lines, or have spec-check rewrite them as plain words |  | - |  | duplicate of s549 (dedupe 2026-12-11, owner request) | retired |
 | 433 | [s552](slices/s552.md) | slicer check should not warn on backticked Type.Field and heading spans in a Check section's acceptance-criteria prose |  | - |  | duplicate of s549 (dedupe 2026-12-11, owner request) | retired |
@@ -650,20 +650,20 @@ Later (revisit after orchestrator use)
 | 435 | [s554](slices/s554.md) | port `slicer check` stale-render detection to slicer-go so parity probes can detect stale renders directly |  | - |  | moved: slicer-go concern; slicer-go owns check from here (owner 2026-12-11: slicer-go becomes primary) | retired |
 | 436 | [s555](slices/s555.md) | slicer check should not warn on backticked code identifiers inside the acceptance-criteria prose of Check, only on command lines |  | - |  | duplicate of s549 (dedupe 2026-12-11, owner request) | retired |
 | 437 | [s556](slices/s556.md) | slicer check should not warn on backticked shell symbols in Check acceptance-criteria prose, only on Commands lines |  | - |  | duplicate of s549 (dedupe 2026-12-11, owner request) | retired |
-| 438 | [s557](slices/s557.md) | slicer check could warn when a slice says no changelog entry while the project requires one per slice (adj 404) |  | - |  |  | — |
+| 438 | [s557](slices/s557.md) | slicer check could warn when a slice says no changelog entry while the project requires one per slice (adj 404) |  | - |  | duplicate of slicer-go S98 (already copied/covered); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) | retired |
 | 439 | [s558](slices/s558.md) | warn when a slice's text says no changelog entry while adj 404 requires one |  | - |  | duplicate of s557 (dedupe 2026-12-11, owner request) | retired |
 | 440 | [s559](slices/s559.md) | do not warn that flag or file-name spans inside a Check acceptance-criteria bullet are not commands |  | - |  | duplicate of s549 (dedupe 2026-12-11, owner request) | retired |
 | 441 | [s560](slices/s560.md) | slicer check could take a flag that prints only the warnings for the named slice, so a role's check output stays small |  | - |  | duplicate of s548 (dedupe 2026-12-11, owner request) | retired |
 | 442 | [s561](slices/s561.md) | do not warn that plain backticked words in a Check acceptance-criteria bullet are not commands |  | - |  | duplicate of s549 (dedupe 2026-12-11, owner request) | retired |
 | 443 | [s562](slices/s562.md) | slicer check warns on a backticked non-command such as SLUG: PROPOSAL in a Check section, which the spec's Failing tests and Check both quote; accept a quoted-literal marker or skip spans in the acceptance-criteria part |  | - |  | duplicate of s549 (dedupe 2026-12-11, owner request) | retired |
 | 444 | [s563](slices/s563.md) | let slicer check limit its warnings to one item or print a count for the rest |  | - |  | duplicate of s548 (dedupe 2026-12-11, owner request) | retired |
-| 445 | [s564](slices/s564.md) | have `slicer find` search item notes, or say that it does not |  | - |  |  | — |
+| 445 | [s564](slices/s564.md) | have `slicer find` search item notes, or say that it does not |  | - |  | duplicate of slicer-go S99 (already copied/covered); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) | retired |
 | 446 | [s565](slices/s565.md) | let slicer check limit its warnings to one item |  | - |  | duplicate of s548 (dedupe 2026-12-11, owner request) | retired |
 | 447 | [s566](slices/s566.md) | have check summarize repeated empty-section warnings so errors and the result are visible |  | - |  | duplicate of s548 (dedupe 2026-12-11, owner request) | retired |
-| 448 | [s567](slices/s567.md) | warn when a spec's Implement names another open slice's work and the slice records no dependency on it |  | - |  |  | — |
+| 448 | [s567](slices/s567.md) | warn when a spec's Implement names another open slice's work and the slice records no dependency on it |  | - |  | duplicate of slicer-go S100 (already copied/covered); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) | retired |
 | 449 | [s568](slices/s568.md) | let `slicer check` summarize the unspecified-slice warnings in one line unless asked for all |  | - |  | duplicate of s548 (dedupe 2026-12-11, owner request) | retired |
 | 450 | [s569](slices/s569.md) | have slicer check summarize unspecified-slice warnings so the result line stays visible |  | - |  | duplicate of s548 (dedupe 2026-12-11, owner request) | retired |
-| 451 | [s570](slices/s570.md) | keep roadmap renders out of a slice branch, or rewrite only the lines of the started slice |  | - |  |  | — |
+| 451 | [s570](slices/s570.md) | keep roadmap renders out of a slice branch, or rewrite only the lines of the started slice |  | - |  | duplicate of slicer-go S101 (already copied/covered); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) | retired |
 | 452 | [s571](slices/s571.md) | let slicer check take a slice ID or summarize unspecified-slice warnings to one line |  | - |  | duplicate of s548 (dedupe 2026-12-11, owner request) | retired |
 | 453 | [s572](slices/s572.md) | add a slice filter, such as `slicer check --slice S1502`, so the output shows that slice's findings only |  | - |  | duplicate of s548 (dedupe 2026-12-11, owner request) | retired |
 | 454 | [s573](slices/s573.md) | add a summary or exit-status-only mode to slicer check so a clean run does not print every warning |  | - |  | duplicate of s548 (dedupe 2026-12-11, owner request) | retired |
@@ -684,150 +684,151 @@ Later (revisit after orchestrator use)
 | 469 | [s588](slices/s588.md) | do not flag backticked output text inside an "Acceptance criteria" list as non-commands in Check |  | - |  | duplicate of s549 (dedupe 2026-12-11, owner request) | retired |
 | 470 | [s589](slices/s589.md) | `slicer check` should report a Failing tests entry that names a test no _test.go file declares, as an S-numbered error, since the round check reports it and the local check does not |  | - |  | duplicate of s534 (dedupe 2026-12-11, owner request) | retired |
 | 471 | [s590](slices/s590.md) | Do not warn when a Check line names a backticked label such as check_command; treat it as plain text |  | - |  | duplicate of s549 (dedupe 2026-12-11, owner request) | retired |
-| 472 | [s591](slices/s591.md) | Simplify the test suite: keep tests that definitively prevent breakage, strip questionable or duplicated ones |  | - |  |  | — |
-| 473 | [s592](slices/s592.md) | write Check gates that diff against the merge base instead of `main` by name, so they don't fail after main moves on |  | - |  |  | — |
+| 472 | [s591](slices/s591.md) | Simplify the test suite: keep tests that definitively prevent breakage, strip questionable or duplicated ones |  | - |  | duplicate of slicer-go S81 (already copied/covered); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) | retired |
+| 473 | [s592](slices/s592.md) | write Check gates that diff against the merge base instead of `main` by name, so they don't fail after main moves on |  | - |  | duplicate of slicer-go S102 (already copied/covered); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) | retired |
 | 474 | [s593](slices/s593.md) | add a quiet or errors-only mode to slicer check so a reviewer can confirm the exit status without reading about 40KB of warn lines for other slices |  | - |  | duplicate of s548 (dedupe 2026-12-11, owner request) | retired |
 | 475 | [s594](slices/s594.md) | have `slicer check` print only its failures, or a summary line with the exit status, instead of tens of KB of warnings for other slices |  | - |  | duplicate of s548 (dedupe 2026-12-11, owner request) | retired |
 | 476 | [s595](slices/s595.md) | slicer check should treat backticked `Refuted:` and `[fix]` in a Check section as prose, or the spec should be able to quote them without a warning |  | - |  | duplicate of s549 (dedupe 2026-12-11, owner request) | retired |
 | 477 | [s596](slices/s596.md) | slicer check should print only errors plus a count of warnings, or accept a slice-id filter |  | - |  | duplicate of s548 (dedupe 2026-12-11, owner request) | retired |
 | 478 | [s597](slices/s597.md) | make `slicer changelog add` and `slicer check` print one line per warning for the slice being run, or a count of the others |  | - |  | duplicate of s548 (dedupe 2026-12-11, owner request) | retired |
-| 479 | [s598](slices/s598.md) | warn at spec time when a Files directory path does not exist in the tree |  | - |  |  | — |
+| 479 | [s598](slices/s598.md) | warn at spec time when a Files directory path does not exist in the tree |  | - |  | duplicate of slicer-go S103 (already copied/covered); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) | retired |
 | 480 | [s599](slices/s599.md) | make `slicer check` print only the failing or non-slice warnings, or a summary count, so a passing check does not print about 40KB of unrelated warnings |  | - |  | duplicate of s548 (dedupe 2026-12-11, owner request) | retired |
 | 481 | [s600](slices/s600.md) | do not warn that backticked dotted keys or field names in Check acceptance-criteria prose are not commands; only check the Commands list |  | - |  | duplicate of s549 (dedupe 2026-12-11, owner request) | retired |
 | 482 | [s601](slices/s601.md) | have `slicer check` print only the failing items, or a one-line summary when it passes, instead of every pre-existing warning |  | - |  | duplicate of s548 (dedupe 2026-12-11, owner request) | retired |
 | 483 | [s602](slices/s602.md) | accept a Failing tests body that says no tests are added (for example "None; ...") without the no-backticked-test warning |  | - |  | moved to slicer-go S105; Python roadmap frozen (owner 2026-12-11) | retired |
-| 484 | [s603](slices/s603.md) | allow `slicer show SLICE` from a worktree without `--root` naming the main checkout, or document the worktree form |  | - |  |  | — |
-| 485 | [s604](slices/s604.md) | let `slicer show SLICE --root DIR` accept the main checkout path when run from a worktree, or document the worktree-local form |  | - |  |  | — |
-| 486 | [s605](slices/s605.md) | in a Check section, read a backticked span under "Acceptance criteria:" as a literal, not a command |  | - |  |  | — |
-| 487 | [s606](slices/s606.md) | add a quiet or errors-only mode to slicer check so a pass or fail result fits in one line |  | - |  |  | — |
-| 488 | [s607](slices/s607.md) | give `slicer check` a filter or a per-slice mode so a run shows only one slice's lines |  | - |  |  | — |
-| 489 | [s608](slices/s608.md) | have `slicer check` print a one-line summary of warnings per slice, or only the warnings for the slice under check, so the output stays short |  | - |  |  | — |
-| 490 | [s609](slices/s609.md) | have `slicer check` print only the warnings for the slice under check, or a one-line count of other warnings, so the output stays short |  | - |  |  | — |
-| 491 | [s610](slices/s610.md) | make slicer edit apply every --section flag in one call, or refuse more than one |  | - |  |  | — |
-| 492 | [s611](slices/s611.md) | have `slicer start` regenerate only the render files for the slice it starts, or report the unrelated re-renders separately |  | - |  |  | — |
-| 493 | [s612](slices/s612.md) | skip backticked spans in a Check section that are not commands, or say in the warning which text to change |  | - |  |  | — |
-| 494 | [s613](slices/s613.md) | in slicer check, skip a backticked JS or Go identifier in a Check prose line (not a Commands bullet) instead of warning that it is not a command |  | - |  |  | — |
-| 495 | [s614](slices/s614.md) | slicer check should not treat backticked prose in a Check acceptance-criteria bullet as a command, or should say which bullets it reads as commands |  | - |  |  | — |
-| 496 | [s615](slices/s615.md) | do not read a backticked glob inside Check acceptance-criteria prose as a Check command |  | - |  |  | — |
-| 497 | [s616](slices/s616.md) | give slicer check a flag that limits warnings to one slice, so a reviewer can confirm its exit status without 37 KB of output about other slices |  | - |  |  | — |
-| 498 | [s617](slices/s617.md) | let slicer check print only errors and a warning count by default, or take an item filter for warnings |  | - |  |  | — |
-| 499 | [s618](slices/s618.md) | have `slicer check` print only warnings and errors for the current slice, or write its full output into the worktree, so the exit status is readable in-workspace |  | - |  |  | — |
-| 500 | [s619](slices/s619.md) | make `slicer check` print only warnings for the slice being checked, or summarize repo-wide warnings by count |  | - |  |  | — |
-| 501 | [s620](slices/s620.md) | give `slicer check` a per-slice scope or a summary count that names the slice's own warnings |  | - |  |  | — |
-| 502 | [s621](slices/s621.md) | let `slicer check` take a slice ID or print only the warnings for the slice being checked |  | - |  |  | — |
-| 503 | [s622](slices/s622.md) | have `slicer check` print a one-line summary with its exit status and the count of warnings per slice, not the full warn list |  | - |  |  | — |
-| 504 | [s623](slices/s623.md) | have `slicer check` print only the warnings for the slice it checks, or a count of the others, not the whole list |  | - |  |  | — |
-| 505 | [s624](slices/s624.md) | have `slicer check` put its final pass or fail line first, or print the warning count, so the summary is not buried in the warning list |  | - |  |  | — |
-| 506 | [s625](slices/s625.md) | have `slicer check` print only warnings for the slice under check, or a summary count, by default |  | - |  |  | — |
-| 507 | [s626](slices/s626.md) | add a summary-only mode to `slicer check` (counts and errors, no per-slice warnings) so a run does not receive a 40 KB warnings list for unrelated slices |  | - |  |  | — |
+| 484 | [s603](slices/s603.md) | allow `slicer show SLICE` from a worktree without `--root` naming the main checkout, or document the worktree form |  | - |  | moved to slicer-go S118; Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) | retired |
+| 485 | [s604](slices/s604.md) | let `slicer show SLICE --root DIR` accept the main checkout path when run from a worktree, or document the worktree-local form |  | - |  | duplicate of slicer-go S118 (already copied/covered); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) | retired |
+| 486 | [s605](slices/s605.md) | in a Check section, read a backticked span under "Acceptance criteria:" as a literal, not a command |  | - |  | duplicate of slicer-go S97 (already copied/covered); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) | retired |
+| 487 | [s606](slices/s606.md) | add a quiet or errors-only mode to slicer check so a pass or fail result fits in one line |  | - |  | duplicate of slicer-go S75 (already copied/covered); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) | retired |
+| 488 | [s607](slices/s607.md) | give `slicer check` a filter or a per-slice mode so a run shows only one slice's lines |  | - |  | duplicate of slicer-go S75 (already copied/covered); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) | retired |
+| 489 | [s608](slices/s608.md) | have `slicer check` print a one-line summary of warnings per slice, or only the warnings for the slice under check, so the output stays short |  | - |  | duplicate of slicer-go S75 (already copied/covered); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) | retired |
+| 490 | [s609](slices/s609.md) | have `slicer check` print only the warnings for the slice under check, or a one-line count of other warnings, so the output stays short |  | - |  | duplicate of slicer-go S75 (already copied/covered); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) | retired |
+| 491 | [s610](slices/s610.md) | make slicer edit apply every --section flag in one call, or refuse more than one |  | - |  | moved to slicer-go S119; Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) | retired |
+| 492 | [s611](slices/s611.md) | have `slicer start` regenerate only the render files for the slice it starts, or report the unrelated re-renders separately |  | - |  | duplicate of slicer-go S101 (already copied/covered); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) | retired |
+| 493 | [s612](slices/s612.md) | skip backticked spans in a Check section that are not commands, or say in the warning which text to change |  | - |  | duplicate of slicer-go S97 (already copied/covered); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) | retired |
+| 494 | [s613](slices/s613.md) | in slicer check, skip a backticked JS or Go identifier in a Check prose line (not a Commands bullet) instead of warning that it is not a command |  | - |  | moved to slicer-go S120; Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) | retired |
+| 495 | [s614](slices/s614.md) | slicer check should not treat backticked prose in a Check acceptance-criteria bullet as a command, or should say which bullets it reads as commands |  | - |  | duplicate of slicer-go S97 (already copied/covered); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) | retired |
+| 496 | [s615](slices/s615.md) | do not read a backticked glob inside Check acceptance-criteria prose as a Check command |  | - |  | duplicate of slicer-go S97 (already copied/covered); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) | retired |
+| 497 | [s616](slices/s616.md) | give slicer check a flag that limits warnings to one slice, so a reviewer can confirm its exit status without 37 KB of output about other slices |  | - |  | duplicate of slicer-go S75 (already copied/covered); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) | retired |
+| 498 | [s617](slices/s617.md) | let slicer check print only errors and a warning count by default, or take an item filter for warnings |  | - |  | duplicate of slicer-go S75 (already copied/covered); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) | retired |
+| 499 | [s618](slices/s618.md) | have `slicer check` print only warnings and errors for the current slice, or write its full output into the worktree, so the exit status is readable in-workspace |  | - |  | duplicate of slicer-go S75 (already copied/covered); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) | retired |
+| 500 | [s619](slices/s619.md) | make `slicer check` print only warnings for the slice being checked, or summarize repo-wide warnings by count |  | - |  | duplicate of slicer-go S75 (already copied/covered); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) | retired |
+| 501 | [s620](slices/s620.md) | give `slicer check` a per-slice scope or a summary count that names the slice's own warnings |  | - |  | duplicate of slicer-go S75 (already copied/covered); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) | retired |
+| 502 | [s621](slices/s621.md) | let `slicer check` take a slice ID or print only the warnings for the slice being checked |  | - |  | duplicate of slicer-go S75 (already copied/covered); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) | retired |
+| 503 | [s622](slices/s622.md) | have `slicer check` print a one-line summary with its exit status and the count of warnings per slice, not the full warn list |  | - |  | duplicate of slicer-go S75 (already copied/covered); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) | retired |
+| 504 | [s623](slices/s623.md) | have `slicer check` print only the warnings for the slice it checks, or a count of the others, not the whole list |  | - |  | duplicate of slicer-go S75 (already copied/covered); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) | retired |
+| 505 | [s624](slices/s624.md) | have `slicer check` put its final pass or fail line first, or print the warning count, so the summary is not buried in the warning list |  | - |  | duplicate of slicer-go S75 (already copied/covered); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) | retired |
+| 506 | [s625](slices/s625.md) | have `slicer check` print only warnings for the slice under check, or a summary count, by default |  | - |  | duplicate of slicer-go S75 (already copied/covered); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) | retired |
+| 507 | [s626](slices/s626.md) | add a summary-only mode to `slicer check` (counts and errors, no per-slice warnings) so a run does not receive a 40 KB warnings list for unrelated slices |  | - |  | duplicate of slicer-go S75 (already copied/covered); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) | retired |
+| 508 | [s627](slices/s627.md) | convert the Python slicer into a straight passthrough wrapper that execs the slicer-go binary |  | - |  |  | — |
 
 ---
 
 | # | Slice | Title | Size | Effort | Trees | Findings | Status |
 |---|---|---|---|---|---|---|---|
-| 508 | [S36](slices/S36.md) | No single where-am-I overview | M | - | slicer | review; ergonomics | done |
-| 509 | [S37](slices/S37.md) | The CLI rebuilds its whole argparse tree on every invocation | S | - | slicer | profiled; I first misattributed this to store.load | done |
-| 510 | [S65](slices/S65.md) | find does not show which field or snippet matched |  | - | slicer | dogfooding S15: slicer find lists matching items but not where the term hit (esp. body matches), so you re-open the slice to see why. Show the matched field + a short snippet in text and --json. | done |
-| 511 | [S64](slices/S64.md) | slicer log has no per-item filter |  | - | slicer | dogfooding: after note/done I wanted one item's history, but log takes only --limit and shows everything. Add slicer log --item ID (repeatable) to scope history; pairs with find and note. | done |
-| 512 | [S20](slices/S20.md) | History records that something changed, never what | M | - | slicer | agent surface | done |
-| 513 | [S19](slices/S19.md) | Dependencies can only be asked about one item at a time | M | - | slicer | agent surface | done |
-| 514 | [S35](slices/S35.md) | remove --purge has no dry-run | S | - | slicer | review; safety | done |
-| 515 | [S33](slices/S33.md) | stats cannot show progress | M | - | slicer | review; reporting | done |
-| 516 | S68 | no item-level notes/context without a slice |  | - | slicer | dogfooding S06/S18: a bare idea row cannot take a note (note needs a slice) and --findings only replaces. You must promote to record context. Consider item-level notes independent of a slice. | done |
-| 517 | [S67](slices/S67.md) | slicer next output is terse |  | - | slicer | dogfooding: next prints id/title/path only — not the effective score, why it is next, or what blocks it, and there is no one-shot to start it. Consider showing score/blockers (text) and/or a --start flag. | done |
-| 518 | [S02](slices/S02.md) | Trial run on a second repo with no legacy tree to import | S | - | slicer |  | done |
-| 519 | [S51](slices/S51.md) | A mutating command still says "now run slicer render" after --render already rendered | S | - | slicer | dogfooding S50 | done |
-| 520 | [S66](slices/S66.md) | done --note and note mean different things (log vs slice) |  | - | slicer | dogfooding S18: 'done --note' writes only log.jsonl; 'slicer note' writes the slice. Same word, two destinations — easy to confuse. Align naming/help, or surface log notes somewhere visible. | done |
-| 521 | [S63](slices/S63.md) | TUI: view, edit and add slice notes |  | - | slicer | split from S18: CLI slicer note landed; TUI should show notes and let e edit one, plus an affordance to add a note (list-entry add, unlike edit-in-place fields/sections). | done |
-| 522 | [S42](slices/S42.md) | TUI reordering and re-prioritizing are one step at a time | S | - | slicer | dogfooding; reorder at scale | done |
-| 523 | [S52](slices/S52.md) | Document onboarding and AI-assisted roadmap workflows | M | - | docs | documentation review; user workflow | done |
-| 524 | [S27](slices/S27.md) | Corrupted or mis-encoded tracking files crash instead of reporting | M | - | slicer | review; sibling of S22 | done |
-| 525 | [S29](slices/S29.md) | migrate silently overwrites an existing roadmap | S | - | slicer | review; data loss | done |
-| 526 | [S28](slices/S28.md) | A low next_id silently mints a duplicate id | S | - | slicer | review; core invariant | done |
-| 527 | [S30](slices/S30.md) | verify misses several inconsistent states | M | - | slicer | review; gate completeness | done |
-| 528 | [S38](slices/S38.md) | Priority and criticality scoring: the score as data | M | - | slicer | user request; Eisenhower matrix | done |
-| 529 | [S39](slices/S39.md) | Priority propagation and next picks the highest effective score | M | - | slicer | user request; critical-path propagation | done |
-| 530 | [S44](slices/S44.md) | No way to mark an item in-progress, so the queue cannot show what is in flight | M | - | slicer | dogfooding; the flow gap | done |
-| 531 | [S23](slices/S23.md) | park hardcodes the literal parked status | S | - | slicer | found probing edge cases | done |
-| 532 | [S12](slices/S12.md) | flags and group have no CLI setter | S | - | slicer | found auditing the machine interface | done |
-| 533 | [S32](slices/S32.md) | add cannot set deps or short-title; park and unpark cannot take a note | S | - | slicer | review; daily friction | done |
-| 534 | [S45](slices/S45.md) | A mutating command should be able to render in the same step | S | - | slicer | dogfooding; done->render->check every commit | done |
-| 535 | [S47](slices/S47.md) | Extend --render to the prose mutating commands | S | - | slicer | follow-on from S45, which scoped prose out | done |
-| 536 | [S49](slices/S49.md) | import and migrate should honour --render too | S | - | slicer | the two bulk-load holdouts from S45/S47 | done |
-| 537 | [S46](slices/S46.md) | edit should take an inline value, not only a file, stdin, or the editor | S | - | slicer | dogfooding; a temp file per section edit | done |
-| 538 | [S43](slices/S43.md) | verify's git cross-check emits permanent, unclearable warnings | S | - | slicer | dogfooding; felt every run | done |
-| 539 | [S13](slices/S13.md) | move X --before X drops the item from the in-memory index | S | - | slicer | severity revised: cosmetic since the error envelope landed | done |
-| 540 | [S24](slices/S24.md) | move --to silently clamps an out-of-range position | S | - | slicer | found probing edge cases | done |
-| 541 | [S40](slices/S40.md) | The TUI can browse and edit but not create or set fields | M | - | slicer | dogfooding; biggest TUI gap | done |
-| 542 | [S41](slices/S41.md) | The TUI has no search, filter, jump, or help | M | - | slicer | dogfooding; navigation at scale | done |
-| 543 | [S25](slices/S25.md) | An item id is used as a file path without validation | M | - | slicer | path traversal; found planning S21 | done |
-| 544 | [S01](slices/S01.md) | Split slicer into its own repository | M | - | slicer | owner: the split is what proves nothing project-specific is compiled in | done |
-| 545 | S04 | TUI: edit a section in place instead of handing off to the CLI | M | - | slicer |  | done |
-| 546 | S05 | No command removes a roadmap item; a mistyped add needs index.json | S | - | slicer | found while verifying prose add-pass | done |
-| 547 | S07 | Copyright holder is unnamed in LICENSE and pyproject | S | - | slicer | owner: needs a legal name | done |
-| 548 | [S08](slices/S08.md) | set --findings updates the index row but not the slice file; check does not notice | M | - | slicer | found while splitting the repo | done |
-| 549 | S09 | No bulk-load command: a plain list of planned features needs a shell loop over add | S | - | slicer | found while writing the getting-started guide | done |
-| 550 | [S10](slices/S10.md) | id.prefix and id.width in config.json are silently inert after init | S | - | slicer | found while writing docs/configuration.md | done |
-| 551 | [S11](slices/S11.md) | set --status changes the field without moving the slice file | S | - | slicer | found auditing the machine interface | done |
-| 552 | [S14](slices/S14.md) | The TUI help line advertises a key that does something else | S | - | slicer | found auditing the machine interface | done |
-| 553 | [S15](slices/S15.md) | Nothing searches anything | M | - | slicer | agent surface | done |
-| 554 | [S16](slices/S16.md) | Status changes are one item per process | M | - | slicer | agent surface | done |
-| 555 | [S17](slices/S17.md) | edit always replaces; there is no way to append | S | - | slicer | agent surface | done |
-| 556 | [S18](slices/S18.md) | An item has nowhere to put a note | M | - | slicer | agent surface | done |
-| 557 | [S21](slices/S21.md) | User text reaches the roadmap table unvalidated | M | - | slicer | found probing edge cases | done |
-| 558 | [S22](slices/S22.md) | Config errors escape as Python tracebacks | M | - | slicer | found probing edge cases | done |
-| 559 | [S26](slices/S26.md) | A retired row eats a middot from its findings | S | - | slicer | found planning S21 | done |
-| 560 | [S31](slices/S31.md) | Operations are not atomic across files, and nothing locks | M | - | slicer | review; robustness | done |
-| 561 | [S34](slices/S34.md) | Filing a detailed slice takes promote plus one edit per section | M | - | slicer | review; agent workflow | done |
-| 562 | [S48](slices/S48.md) | The scope boundary is fragile prose, not a structured field | M | - | slicer | reproduced closing S47; a section edit silently dropped it | done |
-| 563 | [S53](slices/S53.md) | Argument-parser failures bypass JSON error envelopes | S | - | cli | S46 planning; slicer edit --json prints argparse usage only | done |
-| 564 | [S54](slices/S54.md) | Tests inherit enclosing project state when temporary directories are inside the workspace | S | - | tests | S52 validation; three failures with workspace-local TMPDIR | done |
-| 565 | [S55](slices/S55.md) | TUI color and visual polish: status, priority, focus, and feedback | M | - | slicer | user request: clearer TUI with color | done |
-| 566 | [S56](slices/S56.md) | Track project goals and non-goals for AI-assisted planning |  | - | slicer | user request: explicit product direction for AI-assisted planning | done |
-| 567 | [S57](slices/S57.md) | Provide slicer ai instructions for agent onboarding |  | - | slicer | user request: discoverable agent onboarding from the installed tool | done |
-| 568 | [S58](slices/S58.md) | Provide a simple install path without cloning the repository |  | - | slicer | user request: easier installation for casual users while retaining clone-based installs | done |
-| 569 | [S59](slices/S59.md) | Support slicer next -n N to return the slice N positions after the current next slice (-n 1 returns next+1) |  | - |  |  | done |
-| 570 | [S60](slices/S60.md) | List more keyboard shortcuts in the TUI |  | - |  |  | done |
-| 571 | [S61](slices/S61.md) | Make slicer ui and slicer tui both open the TUI |  | - |  |  | done |
-| 572 | [S62](slices/S62.md) | Parallel branches conflict on .slicer/log.jsonl and generated render/ files |  | - | slicer | dogfooding: landing S60 onto main (which had S06) hit a log.jsonl merge conflict; generated .slicer/render/ files also conflict and must be re-rendered, not merged. Consider a union merge driver / .gitattributes for log.jsonl and a regenerate-on-merge story for render/. | done |
-| 573 | [S69](slices/S69.md) | No way to bulk-reorder or persist a score sort (queue reorder is one move at a time) |  | - | slicer | dogfooding re-sort: reordering the queue needs one 'move --to' per item; list --sort score is view-only. Consider 'slicer sort --by score' to persist, or move accepting a full order / multiple ids. | done |
-| 574 | [S70](slices/S70.md) | Render an HTML roadmap file alongside the markdown |  | - | slicer | user request: generate an HTML roadmap. render/ emits ROADMAP.md today; an HTML version is browser-viewable/shareable without a markdown renderer. Design: separate render target (e.g. render/ROADMAP.html) vs a dedicated command; templating and styling with stdlib only (no new deps); whether it participates in render/check staleness. | done |
-| 575 | [S71](slices/S71.md) | set --depends-on '' stores an empty-string dependency instead of clearing |  | - | slicer | dogfooding S02 (greenfield): 'slicer set ID --depends-on ""' sets depends_on=[''], a phantom 'depends on unknown id ' that fails check/verify. Empty --depends-on should clear to []. import/add may share the parse. Bug. | done |
-| 576 | [S82](slices/S82.md) | Make flags a first-class, filterable tag axis | M | - | slicer |  | done |
-| 577 | [S83](slices/S83.md) | Show the inherited pass in add's output | S | - | cli |  | done |
-| 578 | [S86](slices/S86.md) | Accept a roadmap preamble in an import outline | M | - | cli | user feedback on import | done |
-| 579 | [S87](slices/S87.md) | Print the next slice id without allocating it | S | - | cli | user request for a next-id command | done |
-| 580 | [S93](slices/S93.md) | Read only the sections an agent implements against | S | - | cli | AI credit-flow review | done |
-| 581 | [S95](slices/S95.md) | Package the slicer driving loop as fixed agent skills for Claude, Codex, and Grok | M | - | docs | AI credit-flow review | done |
-| 582 | [S96](slices/S96.md) | Add optional effort estimates and effort sorting | M | - | slicer, cli, tui, docs | user request | done |
-| 583 | [S97](slices/S97.md) | Rank the TUI queue and choose a sort field and direction | M | - | tui, slicer, docs | user request | done |
-| 584 | [S98](slices/S98.md) | Default to a one-call slice pickup in agent guidance | S | - | docs | AI credit-flow review | done |
-| 585 | [S99](slices/S99.md) | Surface targeted slice reads in the short agent guide | S | - | docs | AI credit-flow review | done |
-| 586 | [S100](slices/S100.md) | Clarify when to start a slice in agent workflows | S | - | docs | AI credit-flow review | done |
-| 587 | [S101](slices/S101.md) | Add a compact ready-to-work CLI context bundle | M | - | cli | AI credit-flow review | done |
-| 588 | [S102](slices/S102.md) | Do not hand next a slice that does not say what done means |  | - | slicer |  | done |
-| 589 | [S103](slices/S103.md) | Keep a failed render from landing done |  | - | slicer |  | done |
-| 590 | [S104](slices/S104.md) | Let set clear an optional field without a one-off sentinel |  | - | slicer |  | done |
-| 591 | [S105](slices/S105.md) | Choose whether render success is required for a mutation |  | - |  |  | done |
-| 592 | [S109](slices/S109.md) | Stop generated roadmap files from conflict-marking on merge | M | 2 | slicer | credit review | done |
-| 593 | [S110](slices/S110.md) | Roll back a partial render when done --render fails | S | 2 | slicer | credit review | done |
-| 594 | [S111](slices/S111.md) | Roll migrate back when a required render fails | M | 2 | slicer | credit review | done |
-| 595 | [S112](slices/S112.md) | Label list columns and say when rows are hidden | S | 1 | slicer | credit review | done |
-| 596 | [S113](slices/S113.md) | Detect concurrent work on a slice across branches and worktrees |  | - |  |  | done |
-| 597 | [S114](slices/S114.md) | Claim a slice and surface claimed / in-work items in list |  | - |  |  | done |
-| 598 | [S115](slices/S115.md) | Point the contributor guide at the bounded pickup | S | 1 | slicer | S107 | done |
-| 599 | [S116](slices/S116.md) | Reject slice examples that name a removed flag | M | 2 | slicer | S107 | done |
-| 600 | [S117](slices/S117.md) | Make the test suite robust to colorized argparse output |  | - |  |  | done |
-| 601 | [S118](slices/S118.md) | Configure the render merge driver in one step |  | - |  |  | done |
-| 602 | [S119](slices/S119.md) | Guard against parallel merges into the shared main checkout |  | - |  |  | done |
-| 603 | [S120](slices/S120.md) | Warn when slicer runs code from outside the discovered project |  | - |  |  | done |
-| 604 | [S121](slices/S121.md) | Add slicer setup-git to configure the render merge driver on any clone |  | - |  |  | done |
-| 605 | [S122](slices/S122.md) | Surface items in-work in a sibling worktree in slicer list |  | - |  |  | done |
-| 606 | [S123](slices/S123.md) | Warn in verify when the render merge driver is not configured |  | - |  |  | done |
-| 607 | [S124](slices/S124.md) | Add Python 3.14 to the CI test matrix |  | 1 |  |  | done |
-| 608 | [S125](slices/S125.md) | Tame the verify render-driver warning for solo projects |  | 2 |  |  | done |
-| 609 | [s245](slices/s245.md) | slicer verify must confirm that an item's done state landed on a branch | S | 1 | src/slicer, tests, docs | DataBall slice relays db-07 to db-09, owner 2026-10-10 | done |
-| 610 | [s246](slices/s246.md) | slicer must check and refresh file:line references in slice text | M | 2 | src/slicer, tests, docs | DataBall slice relays db-07 to db-10, owner 2026-10-10 | done |
-| 611 | [s250](slices/s250.md) | slicer merge-index must union note records appended on both sides | S | 1 | src/slicer, tests | DataBall db-23 landing, owner 2026-10-11 | done |
-| 612 | [s460](slices/s460.md) | Engine may run the finish step (relay v13) | S | 1 |  | ork docs/review-2026-11-12-workflow.md F3: 65 finish steps in five days were model rounds of two commands, median 12 s; one failed on vendor credits (ork S315). Owner decision: ork adj 407 (engine.finish-runner), 2026-11-17. | done |
-| 613 | [s518](slices/s518.md) | relay-run stats --json: add a by_model aggregate (role, vendor, model) | S | - |  |  | done |
+| 509 | [S36](slices/S36.md) | No single where-am-I overview | M | - | slicer | review; ergonomics | done |
+| 510 | [S37](slices/S37.md) | The CLI rebuilds its whole argparse tree on every invocation | S | - | slicer | profiled; I first misattributed this to store.load | done |
+| 511 | [S65](slices/S65.md) | find does not show which field or snippet matched |  | - | slicer | dogfooding S15: slicer find lists matching items but not where the term hit (esp. body matches), so you re-open the slice to see why. Show the matched field + a short snippet in text and --json. | done |
+| 512 | [S64](slices/S64.md) | slicer log has no per-item filter |  | - | slicer | dogfooding: after note/done I wanted one item's history, but log takes only --limit and shows everything. Add slicer log --item ID (repeatable) to scope history; pairs with find and note. | done |
+| 513 | [S20](slices/S20.md) | History records that something changed, never what | M | - | slicer | agent surface | done |
+| 514 | [S19](slices/S19.md) | Dependencies can only be asked about one item at a time | M | - | slicer | agent surface | done |
+| 515 | [S35](slices/S35.md) | remove --purge has no dry-run | S | - | slicer | review; safety | done |
+| 516 | [S33](slices/S33.md) | stats cannot show progress | M | - | slicer | review; reporting | done |
+| 517 | S68 | no item-level notes/context without a slice |  | - | slicer | dogfooding S06/S18: a bare idea row cannot take a note (note needs a slice) and --findings only replaces. You must promote to record context. Consider item-level notes independent of a slice. | done |
+| 518 | [S67](slices/S67.md) | slicer next output is terse |  | - | slicer | dogfooding: next prints id/title/path only — not the effective score, why it is next, or what blocks it, and there is no one-shot to start it. Consider showing score/blockers (text) and/or a --start flag. | done |
+| 519 | [S02](slices/S02.md) | Trial run on a second repo with no legacy tree to import | S | - | slicer |  | done |
+| 520 | [S51](slices/S51.md) | A mutating command still says "now run slicer render" after --render already rendered | S | - | slicer | dogfooding S50 | done |
+| 521 | [S66](slices/S66.md) | done --note and note mean different things (log vs slice) |  | - | slicer | dogfooding S18: 'done --note' writes only log.jsonl; 'slicer note' writes the slice. Same word, two destinations — easy to confuse. Align naming/help, or surface log notes somewhere visible. | done |
+| 522 | [S63](slices/S63.md) | TUI: view, edit and add slice notes |  | - | slicer | split from S18: CLI slicer note landed; TUI should show notes and let e edit one, plus an affordance to add a note (list-entry add, unlike edit-in-place fields/sections). | done |
+| 523 | [S42](slices/S42.md) | TUI reordering and re-prioritizing are one step at a time | S | - | slicer | dogfooding; reorder at scale | done |
+| 524 | [S52](slices/S52.md) | Document onboarding and AI-assisted roadmap workflows | M | - | docs | documentation review; user workflow | done |
+| 525 | [S27](slices/S27.md) | Corrupted or mis-encoded tracking files crash instead of reporting | M | - | slicer | review; sibling of S22 | done |
+| 526 | [S29](slices/S29.md) | migrate silently overwrites an existing roadmap | S | - | slicer | review; data loss | done |
+| 527 | [S28](slices/S28.md) | A low next_id silently mints a duplicate id | S | - | slicer | review; core invariant | done |
+| 528 | [S30](slices/S30.md) | verify misses several inconsistent states | M | - | slicer | review; gate completeness | done |
+| 529 | [S38](slices/S38.md) | Priority and criticality scoring: the score as data | M | - | slicer | user request; Eisenhower matrix | done |
+| 530 | [S39](slices/S39.md) | Priority propagation and next picks the highest effective score | M | - | slicer | user request; critical-path propagation | done |
+| 531 | [S44](slices/S44.md) | No way to mark an item in-progress, so the queue cannot show what is in flight | M | - | slicer | dogfooding; the flow gap | done |
+| 532 | [S23](slices/S23.md) | park hardcodes the literal parked status | S | - | slicer | found probing edge cases | done |
+| 533 | [S12](slices/S12.md) | flags and group have no CLI setter | S | - | slicer | found auditing the machine interface | done |
+| 534 | [S32](slices/S32.md) | add cannot set deps or short-title; park and unpark cannot take a note | S | - | slicer | review; daily friction | done |
+| 535 | [S45](slices/S45.md) | A mutating command should be able to render in the same step | S | - | slicer | dogfooding; done->render->check every commit | done |
+| 536 | [S47](slices/S47.md) | Extend --render to the prose mutating commands | S | - | slicer | follow-on from S45, which scoped prose out | done |
+| 537 | [S49](slices/S49.md) | import and migrate should honour --render too | S | - | slicer | the two bulk-load holdouts from S45/S47 | done |
+| 538 | [S46](slices/S46.md) | edit should take an inline value, not only a file, stdin, or the editor | S | - | slicer | dogfooding; a temp file per section edit | done |
+| 539 | [S43](slices/S43.md) | verify's git cross-check emits permanent, unclearable warnings | S | - | slicer | dogfooding; felt every run | done |
+| 540 | [S13](slices/S13.md) | move X --before X drops the item from the in-memory index | S | - | slicer | severity revised: cosmetic since the error envelope landed | done |
+| 541 | [S24](slices/S24.md) | move --to silently clamps an out-of-range position | S | - | slicer | found probing edge cases | done |
+| 542 | [S40](slices/S40.md) | The TUI can browse and edit but not create or set fields | M | - | slicer | dogfooding; biggest TUI gap | done |
+| 543 | [S41](slices/S41.md) | The TUI has no search, filter, jump, or help | M | - | slicer | dogfooding; navigation at scale | done |
+| 544 | [S25](slices/S25.md) | An item id is used as a file path without validation | M | - | slicer | path traversal; found planning S21 | done |
+| 545 | [S01](slices/S01.md) | Split slicer into its own repository | M | - | slicer | owner: the split is what proves nothing project-specific is compiled in | done |
+| 546 | S04 | TUI: edit a section in place instead of handing off to the CLI | M | - | slicer |  | done |
+| 547 | S05 | No command removes a roadmap item; a mistyped add needs index.json | S | - | slicer | found while verifying prose add-pass | done |
+| 548 | S07 | Copyright holder is unnamed in LICENSE and pyproject | S | - | slicer | owner: needs a legal name | done |
+| 549 | [S08](slices/S08.md) | set --findings updates the index row but not the slice file; check does not notice | M | - | slicer | found while splitting the repo | done |
+| 550 | S09 | No bulk-load command: a plain list of planned features needs a shell loop over add | S | - | slicer | found while writing the getting-started guide | done |
+| 551 | [S10](slices/S10.md) | id.prefix and id.width in config.json are silently inert after init | S | - | slicer | found while writing docs/configuration.md | done |
+| 552 | [S11](slices/S11.md) | set --status changes the field without moving the slice file | S | - | slicer | found auditing the machine interface | done |
+| 553 | [S14](slices/S14.md) | The TUI help line advertises a key that does something else | S | - | slicer | found auditing the machine interface | done |
+| 554 | [S15](slices/S15.md) | Nothing searches anything | M | - | slicer | agent surface | done |
+| 555 | [S16](slices/S16.md) | Status changes are one item per process | M | - | slicer | agent surface | done |
+| 556 | [S17](slices/S17.md) | edit always replaces; there is no way to append | S | - | slicer | agent surface | done |
+| 557 | [S18](slices/S18.md) | An item has nowhere to put a note | M | - | slicer | agent surface | done |
+| 558 | [S21](slices/S21.md) | User text reaches the roadmap table unvalidated | M | - | slicer | found probing edge cases | done |
+| 559 | [S22](slices/S22.md) | Config errors escape as Python tracebacks | M | - | slicer | found probing edge cases | done |
+| 560 | [S26](slices/S26.md) | A retired row eats a middot from its findings | S | - | slicer | found planning S21 | done |
+| 561 | [S31](slices/S31.md) | Operations are not atomic across files, and nothing locks | M | - | slicer | review; robustness | done |
+| 562 | [S34](slices/S34.md) | Filing a detailed slice takes promote plus one edit per section | M | - | slicer | review; agent workflow | done |
+| 563 | [S48](slices/S48.md) | The scope boundary is fragile prose, not a structured field | M | - | slicer | reproduced closing S47; a section edit silently dropped it | done |
+| 564 | [S53](slices/S53.md) | Argument-parser failures bypass JSON error envelopes | S | - | cli | S46 planning; slicer edit --json prints argparse usage only | done |
+| 565 | [S54](slices/S54.md) | Tests inherit enclosing project state when temporary directories are inside the workspace | S | - | tests | S52 validation; three failures with workspace-local TMPDIR | done |
+| 566 | [S55](slices/S55.md) | TUI color and visual polish: status, priority, focus, and feedback | M | - | slicer | user request: clearer TUI with color | done |
+| 567 | [S56](slices/S56.md) | Track project goals and non-goals for AI-assisted planning |  | - | slicer | user request: explicit product direction for AI-assisted planning | done |
+| 568 | [S57](slices/S57.md) | Provide slicer ai instructions for agent onboarding |  | - | slicer | user request: discoverable agent onboarding from the installed tool | done |
+| 569 | [S58](slices/S58.md) | Provide a simple install path without cloning the repository |  | - | slicer | user request: easier installation for casual users while retaining clone-based installs | done |
+| 570 | [S59](slices/S59.md) | Support slicer next -n N to return the slice N positions after the current next slice (-n 1 returns next+1) |  | - |  |  | done |
+| 571 | [S60](slices/S60.md) | List more keyboard shortcuts in the TUI |  | - |  |  | done |
+| 572 | [S61](slices/S61.md) | Make slicer ui and slicer tui both open the TUI |  | - |  |  | done |
+| 573 | [S62](slices/S62.md) | Parallel branches conflict on .slicer/log.jsonl and generated render/ files |  | - | slicer | dogfooding: landing S60 onto main (which had S06) hit a log.jsonl merge conflict; generated .slicer/render/ files also conflict and must be re-rendered, not merged. Consider a union merge driver / .gitattributes for log.jsonl and a regenerate-on-merge story for render/. | done |
+| 574 | [S69](slices/S69.md) | No way to bulk-reorder or persist a score sort (queue reorder is one move at a time) |  | - | slicer | dogfooding re-sort: reordering the queue needs one 'move --to' per item; list --sort score is view-only. Consider 'slicer sort --by score' to persist, or move accepting a full order / multiple ids. | done |
+| 575 | [S70](slices/S70.md) | Render an HTML roadmap file alongside the markdown |  | - | slicer | user request: generate an HTML roadmap. render/ emits ROADMAP.md today; an HTML version is browser-viewable/shareable without a markdown renderer. Design: separate render target (e.g. render/ROADMAP.html) vs a dedicated command; templating and styling with stdlib only (no new deps); whether it participates in render/check staleness. | done |
+| 576 | [S71](slices/S71.md) | set --depends-on '' stores an empty-string dependency instead of clearing |  | - | slicer | dogfooding S02 (greenfield): 'slicer set ID --depends-on ""' sets depends_on=[''], a phantom 'depends on unknown id ' that fails check/verify. Empty --depends-on should clear to []. import/add may share the parse. Bug. | done |
+| 577 | [S82](slices/S82.md) | Make flags a first-class, filterable tag axis | M | - | slicer |  | done |
+| 578 | [S83](slices/S83.md) | Show the inherited pass in add's output | S | - | cli |  | done |
+| 579 | [S86](slices/S86.md) | Accept a roadmap preamble in an import outline | M | - | cli | user feedback on import | done |
+| 580 | [S87](slices/S87.md) | Print the next slice id without allocating it | S | - | cli | user request for a next-id command | done |
+| 581 | [S93](slices/S93.md) | Read only the sections an agent implements against | S | - | cli | AI credit-flow review | done |
+| 582 | [S95](slices/S95.md) | Package the slicer driving loop as fixed agent skills for Claude, Codex, and Grok | M | - | docs | AI credit-flow review | done |
+| 583 | [S96](slices/S96.md) | Add optional effort estimates and effort sorting | M | - | slicer, cli, tui, docs | user request | done |
+| 584 | [S97](slices/S97.md) | Rank the TUI queue and choose a sort field and direction | M | - | tui, slicer, docs | user request | done |
+| 585 | [S98](slices/S98.md) | Default to a one-call slice pickup in agent guidance | S | - | docs | AI credit-flow review | done |
+| 586 | [S99](slices/S99.md) | Surface targeted slice reads in the short agent guide | S | - | docs | AI credit-flow review | done |
+| 587 | [S100](slices/S100.md) | Clarify when to start a slice in agent workflows | S | - | docs | AI credit-flow review | done |
+| 588 | [S101](slices/S101.md) | Add a compact ready-to-work CLI context bundle | M | - | cli | AI credit-flow review | done |
+| 589 | [S102](slices/S102.md) | Do not hand next a slice that does not say what done means |  | - | slicer |  | done |
+| 590 | [S103](slices/S103.md) | Keep a failed render from landing done |  | - | slicer |  | done |
+| 591 | [S104](slices/S104.md) | Let set clear an optional field without a one-off sentinel |  | - | slicer |  | done |
+| 592 | [S105](slices/S105.md) | Choose whether render success is required for a mutation |  | - |  |  | done |
+| 593 | [S109](slices/S109.md) | Stop generated roadmap files from conflict-marking on merge | M | 2 | slicer | credit review | done |
+| 594 | [S110](slices/S110.md) | Roll back a partial render when done --render fails | S | 2 | slicer | credit review | done |
+| 595 | [S111](slices/S111.md) | Roll migrate back when a required render fails | M | 2 | slicer | credit review | done |
+| 596 | [S112](slices/S112.md) | Label list columns and say when rows are hidden | S | 1 | slicer | credit review | done |
+| 597 | [S113](slices/S113.md) | Detect concurrent work on a slice across branches and worktrees |  | - |  |  | done |
+| 598 | [S114](slices/S114.md) | Claim a slice and surface claimed / in-work items in list |  | - |  |  | done |
+| 599 | [S115](slices/S115.md) | Point the contributor guide at the bounded pickup | S | 1 | slicer | S107 | done |
+| 600 | [S116](slices/S116.md) | Reject slice examples that name a removed flag | M | 2 | slicer | S107 | done |
+| 601 | [S117](slices/S117.md) | Make the test suite robust to colorized argparse output |  | - |  |  | done |
+| 602 | [S118](slices/S118.md) | Configure the render merge driver in one step |  | - |  |  | done |
+| 603 | [S119](slices/S119.md) | Guard against parallel merges into the shared main checkout |  | - |  |  | done |
+| 604 | [S120](slices/S120.md) | Warn when slicer runs code from outside the discovered project |  | - |  |  | done |
+| 605 | [S121](slices/S121.md) | Add slicer setup-git to configure the render merge driver on any clone |  | - |  |  | done |
+| 606 | [S122](slices/S122.md) | Surface items in-work in a sibling worktree in slicer list |  | - |  |  | done |
+| 607 | [S123](slices/S123.md) | Warn in verify when the render merge driver is not configured |  | - |  |  | done |
+| 608 | [S124](slices/S124.md) | Add Python 3.14 to the CI test matrix |  | 1 |  |  | done |
+| 609 | [S125](slices/S125.md) | Tame the verify render-driver warning for solo projects |  | 2 |  |  | done |
+| 610 | [s245](slices/s245.md) | slicer verify must confirm that an item's done state landed on a branch | S | 1 | src/slicer, tests, docs | DataBall slice relays db-07 to db-09, owner 2026-10-10 | done |
+| 611 | [s246](slices/s246.md) | slicer must check and refresh file:line references in slice text | M | 2 | src/slicer, tests, docs | DataBall slice relays db-07 to db-10, owner 2026-10-10 | done |
+| 612 | [s250](slices/s250.md) | slicer merge-index must union note records appended on both sides | S | 1 | src/slicer, tests | DataBall db-23 landing, owner 2026-10-11 | done |
+| 613 | [s460](slices/s460.md) | Engine may run the finish step (relay v13) | S | 1 |  | ork docs/review-2026-11-12-workflow.md F3: 65 finish steps in five days were model rounds of two commands, median 12 s; one failed on vendor credits (ork S315). Owner decision: ork adj 407 (engine.finish-runner), 2026-11-17. | done |
+| 614 | [s518](slices/s518.md) | relay-run stats --json: add a by_model aggregate (role, vendor, model) | S | - |  |  | done |
