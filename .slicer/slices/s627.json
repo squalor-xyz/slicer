@@ -16,7 +16,7 @@
     },
     {
       "heading": "Files",
-      "body": "- `src/slicer/cli.py` (`main` becomes the passthrough)\n- `src/slicer/__main__.py`\n- `pyproject.toml` (keep the `slicer = \"slicer.cli:main\"` entry point)\n- `README.md`, `AGENTS.md`, `install.sh` (say that slicer is now slicer-go behind a wrapper)\n- `tests/` (scope depends on open question 5)"
+      "body": "- `src/slicer/cli.py` (`main` becomes the passthrough)\n- `src/slicer/__main__.py`\n- `pyproject.toml` (keep the `slicer = \"slicer.cli:main\"` entry point)\n- `README.md`, `AGENTS.md`, `install.sh` (say that slicer is now slicer-go behind a wrapper)\n- `tests/test_wrapper.py` (new; the one wrapper test kept)"
     },
     {
       "heading": "Failing tests",
@@ -28,7 +28,7 @@
     },
     {
       "heading": "Check",
-      "body": "Acceptance criteria:\n- `slicer ARGS` run through the Python entry point gives the same stdout, stderr and exit code as the slicer-go binary with the same ARGS, for `--version`, `list`, `show ID --json` and a failing command.\n- With no Go binary found, the wrapper behaves as decided in question 4.\n- The `slicer` console script and `python -m slicer` both still work.\n\nCommands:\n- `python3 -m unittest discover -s tests -t tests`\n- `slicer check`"
+      "body": "\nAcceptance criteria:\n- `slicer ARGS` run through the Python entry point gives the same stdout, stderr and exit code as the slicer-go binary with the same ARGS, for the version flag, `list`, `show ID --json` and a failing command.\n- With no Go binary found, the wrapper behaves as decided in question 4.\n- The `slicer` console script and `python -m slicer` both still work.\n\nCommands:\n- `python3 -m unittest discover -s tests -t tests`\n- `slicer check`"
     },
     {
       "heading": "Git",
