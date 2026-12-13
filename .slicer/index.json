@@ -24686,7 +24686,22 @@
       "status": "open",
       "has_slice": true,
       "depends_on": [],
-      "note_records": [],
+      "note_records": [
+        {
+          "id": "918e4688-faac-4ffc-8386-8d707866be6a",
+          "kind": "",
+          "text": "**2026-12-13** — Owner calls (Jon Robbins, ork session 2026-12-13): distribution = platform wheels built by slicer-go release CI with the Go binary inside (pip install slicer just works; versions locked); the Python implementation is deleted, keeping one wrapper test; slicer-go's parity harness is retired when the wrapper ships. Supersedes the PATH/SLICER_GO_BIN/exit-127 discovery options above. Remaining open: install.sh.",
+          "created_at": "2026-12-13T05:53:31Z",
+          "attempt": 0,
+          "by": "Jon Robbins",
+          "verified_by": "",
+          "verified_at": "",
+          "stale_after": "",
+          "retracted_by": "",
+          "retracted_at": "",
+          "retracted_reason": ""
+        }
+      ],
       "claim": null,
       "fields": {
         "size": "",
