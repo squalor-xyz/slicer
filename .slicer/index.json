@@ -24700,6 +24700,20 @@
           "retracted_by": "",
           "retracted_at": "",
           "retracted_reason": ""
+        },
+        {
+          "id": "a917aefa-85f1-4f94-ac5e-7fdef95e99f3",
+          "kind": "",
+          "text": "**2026-12-13** — Owner call (Jon Robbins, ork session 2026-12-13): install.sh becomes a pip shim that runs pip install squalor-slicer.",
+          "created_at": "2026-12-13T06:19:46Z",
+          "attempt": 0,
+          "by": "Jon Robbins",
+          "verified_by": "",
+          "verified_at": "",
+          "stale_after": "",
+          "retracted_by": "",
+          "retracted_at": "",
+          "retracted_reason": ""
         }
       ],
       "claim": null,
