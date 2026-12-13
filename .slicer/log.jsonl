@@ -3725,3 +3725,4 @@
 {"when": "2026-12-13T06:23:22Z", "item": "s628", "action": "edit", "from": "", "to": "", "note": "Git"}
 {"when": "2026-12-13T06:23:22Z", "item": "s628", "action": "edit", "from": "", "to": "", "note": "boundary"}
 {"when": "2026-12-13T06:23:26Z", "item": "s628", "action": "edit", "from": "", "to": "", "note": "Failing tests"}
+{"when": "2026-12-13T06:23:41Z", "item": "s628", "action": "note", "from": "", "to": "", "note": "Land only after slicer-go S123 (retire parity harness) lands", "by": "Jon Robbins"}
