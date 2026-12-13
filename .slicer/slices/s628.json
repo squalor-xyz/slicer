@@ -16,7 +16,7 @@
     },
     {
       "heading": "Files",
-      "body": "- `src/slicer/` (deleted, all Python implementation modules)\n- `tests/` (every test except `tests/test_wrapper.py` deleted)\n- `install.sh`\n- `pyproject.toml`\n- `.github/workflows/publish.yml`\n- `README.md`\n- `AGENTS.md`\n- `RELEASING.md`"
+      "body": "\n- `src/slicer` (deleted, all Python implementation modules)\n- `tests` (every test except `tests/test_wrapper.py` deleted)\n- `install.sh`\n- `pyproject.toml`\n- `.github/workflows/publish.yml`\n- `README.md`\n- `AGENTS.md`\n- `RELEASING.md`"
     },
     {
       "heading": "Failing tests",
