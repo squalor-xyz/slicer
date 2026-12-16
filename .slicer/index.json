@@ -24683,7 +24683,7 @@
       "id": "s627",
       "title": "Wrap slicer-go: exec wrapper, platform wheel builder and a tag-triggered publish of the matching slicer-go release",
       "short_title": "Wrap slicer-go: exec wrapper, platform wheel builder and a tag-triggered publish of the matching slicer-go release",
-      "status": "started",
+      "status": "review",
       "has_slice": true,
       "depends_on": [],
       "note_records": [
@@ -24758,10 +24758,7 @@
           "retracted_reason": ""
         }
       ],
-      "claim": {
-        "owner": "Jon Robbins",
-        "at": "2026-12-16T13:37:38Z"
-      },
+      "claim": null,
       "readiness": {
         "by": "Claude Code",
         "at": "2026-12-16T13:37:38Z",
@@ -24848,7 +24845,7 @@
         "trees_literal": false,
         "findings": "",
         "discovered_from": "",
-        "parent": "s627",
+        "parent": "",
         "cites": [],
         "key": "",
         "pass": "",

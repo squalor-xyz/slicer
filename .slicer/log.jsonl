@@ -3824,3 +3824,5 @@
 {"when": "2026-12-16T13:37:38Z", "item": "s627", "action": "ready", "from": "", "to": "", "note": "spec read against publish.yml, RELEASING.md and the v1.25.0 release assets", "by": "Claude Code"}
 {"when": "2026-12-16T13:37:38Z", "item": "s627", "action": "status", "from": "open", "to": "started", "note": "", "by": "Jon Robbins"}
 {"when": "2026-12-16T13:42:54Z", "item": "s627", "action": "note", "from": "", "to": "", "note": "Ready for review: suite passes (3672 tests); wheels built fr", "by": "Jon Robbins"}
+{"when": "2026-12-16T13:43:15Z", "item": "s628", "action": "set", "from": "", "to": "", "note": "parent s627→-"}
+{"when": "2026-12-16T13:43:15Z", "item": "s627", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
