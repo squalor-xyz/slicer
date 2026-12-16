@@ -27,7 +27,7 @@
 - No canonical database or home-directory state store: `~/.slicer/` is not a canonical
   state directory; canonical state stays in git-tracked JSON inside the checkout.
 
-652 items · — 39 · done 452 · retired 161
+652 items · — 38 · done 452 · retired 161 · started 1
 
 ## v1.24
 
@@ -720,7 +720,7 @@ Later (revisit after orchestrator use)
 | 505 | [s624](slices/s624.md) | have `slicer check` put its final pass or fail line first, or print the warning count, so the summary is not buried in the warning list |  | - |  | duplicate of slicer-go S75 (already copied/covered); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) | retired |
 | 506 | [s625](slices/s625.md) | have `slicer check` print only warnings for the slice under check, or a summary count, by default |  | - |  | duplicate of slicer-go S75 (already copied/covered); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) | retired |
 | 507 | [s626](slices/s626.md) | add a summary-only mode to `slicer check` (counts and errors, no per-slice warnings) so a run does not receive a 40 KB warnings list for unrelated slices |  | - |  | duplicate of slicer-go S75 (already copied/covered); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13) | retired |
-| 508 | [s627](slices/s627.md) | Wrap slicer-go: exec wrapper, platform wheel builder and a tag-triggered publish of the matching slicer-go release | M | 2 |  |  | — |
+| 508 | [s627](slices/s627.md) | Wrap slicer-go: exec wrapper, platform wheel builder and a tag-triggered publish of the matching slicer-go release | M | 2 |  |  | started |
 | 509 | [s628](slices/s628.md) | Delete the Python implementation and make install.sh a pip shim (after the first wrapper release) | S | 1 |  | sliver of s627 | — |
 | 510 | [s629](slices/s629.md) | when a slice adds a `check` warning, flag parity scenario fixtures that would trigger it and are not listed in Files |  | - |  |  | — |
 | 511 | [s630](slices/s630.md) | state in the Implement section that a missing size is nil or empty text, since loaded items hold an empty text |  | - |  |  | — |

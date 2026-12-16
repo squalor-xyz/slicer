@@ -44,7 +44,7 @@
   happens through git, not a live shared service.<br>
 - No canonical database or home-directory state store: `~/.slicer/` is not a canonical<br>
   state directory; canonical state stays in git-tracked JSON inside the checkout.</p></div></section>
-<p class="summary">652 items · — 39 · done 452 · retired 161</p>
+<p class="summary">652 items · — 38 · done 452 · retired 161 · started 1</p>
 <h2>v1.24</h2>
 <table><thead><tr><th>#</th><th>ID</th><th>Title</th><th>Size</th><th>Effort</th><th>Trees</th><th>Findings</th><th>Status</th></tr></thead><tbody>
 <tr class="done"><td>1</td><td>s469</td><td>slicer check should warn when a Files entry has an anchor that is not :N or :N-M, so the path is not silently dropped</td><td></td><td>-</td><td></td><td></td><td class="status">done</td></tr>
@@ -631,7 +631,7 @@
 <tr class="retired"><td>505</td><td>s624</td><td>have `slicer check` put its final pass or fail line first, or print the warning count, so the summary is not buried in the warning list</td><td></td><td>-</td><td></td><td>duplicate of slicer-go S75 (already copied/covered); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13)</td><td class="status">retired</td></tr>
 <tr class="retired"><td>506</td><td>s625</td><td>have `slicer check` print only warnings for the slice under check, or a summary count, by default</td><td></td><td>-</td><td></td><td>duplicate of slicer-go S75 (already copied/covered); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13)</td><td class="status">retired</td></tr>
 <tr class="retired"><td>507</td><td>s626</td><td>add a summary-only mode to `slicer check` (counts and errors, no per-slice warnings) so a run does not receive a 40 KB warnings list for unrelated slices</td><td></td><td>-</td><td></td><td>duplicate of slicer-go S75 (already copied/covered); Python slicer becomes a passthrough wrapper of slicer-go (owner 2026-12-13)</td><td class="status">retired</td></tr>
-<tr class="open"><td>508</td><td>s627</td><td>Wrap slicer-go: exec wrapper, platform wheel builder and a tag-triggered publish of the matching slicer-go release</td><td>M</td><td>2</td><td></td><td></td><td class="status">—</td></tr>
+<tr class="started"><td>508</td><td>s627</td><td>Wrap slicer-go: exec wrapper, platform wheel builder and a tag-triggered publish of the matching slicer-go release</td><td>M</td><td>2</td><td></td><td></td><td class="status">started</td></tr>
 <tr class="open"><td>509</td><td>s628</td><td>Delete the Python implementation and make install.sh a pip shim (after the first wrapper release)</td><td>S</td><td>1</td><td></td><td>sliver of s627</td><td class="status">—</td></tr>
 <tr class="open"><td>510</td><td>s629</td><td>when a slice adds a `check` warning, flag parity scenario fixtures that would trigger it and are not listed in Files</td><td></td><td>-</td><td></td><td></td><td class="status">—</td></tr>
 <tr class="open"><td>511</td><td>s630</td><td>state in the Implement section that a missing size is nil or empty text, since loaded items hold an empty text</td><td></td><td>-</td><td></td><td></td><td class="status">—</td></tr>

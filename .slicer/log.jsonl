@@ -3821,3 +3821,6 @@
 {"when": "2026-12-16T13:25:31Z", "item": "s628", "action": "note", "from": "", "to": "", "note": "Owner call (Jon Robbins, slicer-go session 2026-12-16): the ", "by": "Jon Robbins"}
 {"when": "2026-12-16T13:25:40Z", "item": "s628", "action": "edit", "from": "", "to": "", "note": "Check"}
 {"when": "2026-12-16T13:31:29Z", "item": "s649", "action": "note", "from": "", "to": "", "note": "repeat tool feedback (friction) from implementer in ork run ", "by": "Jon Robbins"}
+{"when": "2026-12-16T13:37:38Z", "item": "s627", "action": "ready", "from": "", "to": "", "note": "spec read against publish.yml, RELEASING.md and the v1.25.0 release assets", "by": "Claude Code"}
+{"when": "2026-12-16T13:37:38Z", "item": "s627", "action": "status", "from": "open", "to": "started", "note": "", "by": "Jon Robbins"}
+{"when": "2026-12-16T13:42:54Z", "item": "s627", "action": "note", "from": "", "to": "", "note": "Ready for review: suite passes (3672 tests); wheels built fr", "by": "Jon Robbins"}
