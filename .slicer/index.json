@@ -24683,7 +24683,7 @@
       "id": "s627",
       "title": "Wrap slicer-go: exec wrapper, platform wheel builder and a tag-triggered publish of the matching slicer-go release",
       "short_title": "Wrap slicer-go: exec wrapper, platform wheel builder and a tag-triggered publish of the matching slicer-go release",
-      "status": "review",
+      "status": "done",
       "has_slice": true,
       "depends_on": [],
       "note_records": [

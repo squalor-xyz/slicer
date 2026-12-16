@@ -3826,3 +3826,4 @@
 {"when": "2026-12-16T13:42:54Z", "item": "s627", "action": "note", "from": "", "to": "", "note": "Ready for review: suite passes (3672 tests); wheels built fr", "by": "Jon Robbins"}
 {"when": "2026-12-16T13:43:15Z", "item": "s628", "action": "set", "from": "", "to": "", "note": "parent s627→-"}
 {"when": "2026-12-16T13:43:15Z", "item": "s627", "action": "handoff", "from": "started", "to": "review", "note": "claim Jon Robbins cleared", "by": "Jon Robbins"}
+{"when": "2026-12-16T13:43:16Z", "item": "s627", "action": "status", "from": "review", "to": "done", "note": "Wrapper, wheel builder and tag-triggered publish; wheels verified from the slicer-go v1.25.0 release on Linux arm64; publish.yml not yet run", "by": "Jon Robbins"}
