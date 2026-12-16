@@ -7,6 +7,12 @@ and the release step `slicer changelog assemble` writes those entries under `[Un
 
 ## [Unreleased]
 
+## [1.26.0] - 2026-12-16
+
+### Changed
+
+- pip install squalor-slicer now installs the slicer-go binary behind a thin wrapper, and the version is slicer-go's. Wheels cover Linux and macOS 12 or later (amd64, arm64) and Windows (amd64); there is no source distribution, so other platforms stay on 1.24.0. (s627)
+
 ## [1.24.0] - 2026-12-04
 
 ### Added
