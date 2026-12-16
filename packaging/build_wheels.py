@@ -25,8 +25,9 @@ LICENSES = ("LICENSE", "THIRD_PARTY_NOTICES.md")
 PLATFORMS = {
   "linux_amd64": "manylinux_2_17_x86_64.manylinux2014_x86_64",
   "linux_arm64": "manylinux_2_17_aarch64.manylinux2014_aarch64",
-  "darwin_amd64": "macosx_10_12_x86_64",
-  "darwin_arm64": "macosx_11_0_arm64",
+  # Go 1.26 binaries need macOS 12; Go 1.27 will need 13.
+  "darwin_amd64": "macosx_12_0_x86_64",
+  "darwin_arm64": "macosx_12_0_arm64",
   "windows_amd64": "win_amd64",
 }
 METADATA = """\
