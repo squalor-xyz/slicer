@@ -2359,12 +2359,14 @@ class AiRelayRolesTests(unittest.TestCase):
     data = json.loads(repo.read(self.ROLES))
     self.assertEqual(
       [(row["role"], row["agent"]) for row in data["rows"]],
-      [("implementer", "Codex")] * 7 + [("implementer", "Claude Code")] * 5
-      + [("reviewer", "Grok"), ("reviewer", "Claude Code"), ("gate", "Grok"),
-         ("gate", "Claude Code"), ("architect", "Grok"), ("architect", "Claude Code"),
-         ("orchestrator", "Claude Code"), ("orchestrator", "Codex")],
+      [("implementer", "Claude Code"), ("implementer", "Codex"), ("implementer", "Claude Code"),
+       ("implementer", "Claude Code"), ("implementer", "Codex"), ("implementer", "Claude Code"),
+       ("implementer", "Claude Code"), ("implementer", "Codex"), ("implementer", "Claude Code"),
+       ("reviewer", "Claude Code"), ("reviewer", "Claude Code"), ("reviewer", "Claude Code"),
+       ("gate", "Claude Code"), ("architect", "Claude Code"),
+       ("orchestrator", "Claude Code"), ("orchestrator", "Codex")],
     )
-    self.assertEqual(len(data["rules"]), 9)
+    self.assertEqual(len(data["rules"]), 11)
     self.assertEqual(repo.run("check")[0], 0)
 
   def test_RelayInitRoles_FileExists_RefusesWithoutForce(self) -> None:
@@ -2381,7 +2383,7 @@ class AiRelayRolesTests(unittest.TestCase):
     self.assertEqual(repo.run("relay-roles", "remove", "r1")[0], 0)
     code, out, err = repo.run("ai", "relay", "--init-roles", "--force")
     self.assertEqual((code, err), (0, ""))
-    self.assertEqual(len(json.loads(repo.read(self.ROLES))["rows"]), 20)
+    self.assertEqual(len(json.loads(repo.read(self.ROLES))["rows"]), 16)
 
   def test_RelayInitRoles_ForceWithoutInitRoles_IsUsageError(self) -> None:
     repo = self.project()
@@ -2621,24 +2623,24 @@ class AiRelayBriefTests(unittest.TestCase):
 
   def test_AiRelayBrief_MatrixChange_UsesRecommendRows(self):
     repo = self.project()
-    repo.run("relay-roles", "set", "r9", "--model", "changed-model")
+    repo.run("relay-roles", "set", "r7", "--model", "changed-model")
     payload = self.payload(repo)
     recommended = json.loads(repo.run("relay-roles", "recommend", "S01", "--well-specified", "yes", "--split", "no", "--json")[1])
     self.assertEqual(payload["roles"], recommended["roles"])
-    for expected in ("changed-model", "no architect", "orchestrator: r10", "reviewer: r18", "gate: r19", "Claude Code", "Claude", "high"):
+    for expected in ("changed-model", "no architect", "orchestrator: r15", "reviewer: r10", "gate: r13", "Claude Code", "Claude", "high"):
       self.assertIn(expected, payload["brief"])
 
   def test_AiRelayBrief_PreferredAgent_UsesAcceptedRows(self):
     repo = self.project()
     text = self.payload(repo, "--prefer-agent", "Codex")["brief"]
-    self.assertIn("implementer: r9 | Codex | OpenAI | gpt-6.1-sol | medium", text)
-    self.assertIn("orchestrator: r11 | Codex | OpenAI | gpt-6.1-sol | high", text)
+    self.assertIn("implementer: r8 | Codex | OpenAI | gpt-6.1-terra | high", text)
+    self.assertIn("orchestrator: r16 | Codex | OpenAI | gpt-6.1-sol | high", text)
 
   def test_AiRelayBrief_SelectedRole_OverridesPreference(self):
     repo = self.project()
-    text = self.payload(repo, "--prefer-agent", "Codex", "--select", "implementer=r3", "--select", "orchestrator=r10")["brief"]
-    self.assertIn("implementer: r3 | Claude Code | Claude | sonnet | high", text)
-    self.assertIn("orchestrator: r10 | Claude Code | Claude | opus | high", text)
+    text = self.payload(repo, "--prefer-agent", "Codex", "--select", "implementer=r9", "--select", "orchestrator=r15")["brief"]
+    self.assertIn("implementer: r9 | Claude Code | Claude | sonnet | high", text)
+    self.assertIn("orchestrator: r15 | Claude Code | Claude | opus | high", text)
 
   def test_AiRelayBrief_HandoffProject_HasFinishOverride(self):
     repo = self.project()

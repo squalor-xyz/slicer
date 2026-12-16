@@ -334,15 +334,14 @@ landing, or answer the other Setup questions. The harness the owner launched the
 changes nothing by itself. Routing is unchanged: a role on the orchestrator's own harness runs
 as a native subagent, and a role on another harness runs as a headless session in the slice
 worktree with the same brief. The
-example matrix from `relay-roles init` is the owner's lineup. Its first implementer row is
-Codex sol (`r9`), which matches any item. Codex terra rows follow for small, low-effort work:
-whole slice on `--split no` and not a sliver (xhigh for size M at effort 2, high for size S or M at effort 1 or 2),
-a sliver (medium, high) and a part of a split slice on `--split yes` (medium, high). The Claude
-implementer rows come last, as the fallback: a sliver row (haiku, xhigh) that matches an item with
-a parent, whole-slice rows on `--split no` and a per-part row on `--split yes`; `recommend` infers
-the sliver from the item's parent, so there is no flag for it. Reviewer, gate and architect have
-a Grok row first and a Claude opus row after it. Every row is written whether or not its agent is
-installed, and `recommend` reads nothing from the machine; rule `u9` tells the orchestrator that a
+example matrix from `relay-roles init` is the owner's lineup, with no Grok row. Implementers
+come in three kinds: a sliver (`r1`-`r3`), a part of a split slice on `--split yes` (`r4`-`r6`) and
+a whole slice on `--split no` (`r7`-`r9`). In each kind the Claude haiku high row comes first, then
+the Codex terra high row, then the Claude sonnet high row as the fallback. For a whole slice, haiku (`r7`) comes first only when the slice is well specified; otherwise terra (`r8`) leads. `recommend` infers the
+sliver from the item's parent, so there is no flag for it. Reviewer: Claude opus medium for every
+slice (`r10`), the UI pass for a slice that touches the UI (`r11`), and the spec check on sonnet
+medium (`r12`). Gate: Claude opus medium (`r13`). Architect: Claude opus high, size L only (`r14`).
+Every row is written whether or not its agent is installed, and `recommend` reads nothing from the machine; rule `u9` tells the orchestrator that a
 row whose agent is not installed is skipped and the role takes its next matching row (the relay's
 `role_fallback` already moves a role whose agent process exits with an error to the next matching
 row). Without the file, Setup names `slicer relay-roles init` instead.
@@ -357,8 +356,8 @@ The matrix holds `orchestrator` rows from relay-roles schema 3. A schema 1 or 2
 matrix loads without a write and its orchestrator is `unmatched` until a row is added with
 `relay-roles add --role orchestrator`; the next mutation stamps schema 3, which an older slicer
 refuses (`schema_too_new`). The example matrix from `relay-roles init` has a Claude Code orchestrator
-row (`r10`, the default) and a Codex one (`r11`), so `recommend` resolves the orchestrator on a fresh
-project. Its architect rows (`r20` Grok, `r7` Claude) match size L only, so a smaller slice has no architect row.
+row (`r15`, the default) and a Codex one (`r16`), so `recommend` resolves the orchestrator on a fresh
+project. Its architect row (`r14`) matches size L only, so a smaller slice has no architect row.
 
 Companion launch tooling (ork, `squalor-xyz/ork`, not this repository; the agents repo's
 launch scripts were deleted on 2026-11-30). `relay v13` only selects rows; it

@@ -517,16 +517,16 @@ class RelayRolesDriverEndToEndTests(unittest.TestCase):
       matrix = store.load(repo.root).roles
       self.assertEqual(
         [(r.id, r.model) for r in matrix.rows[-2:]],
-        [("r21", "trunk-arch"), ("r22", "feature-gate")],
+        [("r17", "trunk-arch"), ("r18", "feature-gate")],
       )
-      self.assertEqual([r.id for r in matrix.rules[-2:]], ["u10", "u11"])
-      self.assertEqual((matrix.next_row, matrix.next_rule), (23, 12))
+      self.assertEqual([r.id for r in matrix.rules[-2:]], ["u12", "u13"])
+      self.assertEqual((matrix.next_row, matrix.next_rule), (19, 14))
       # History is not rewritten: both branches' original add entries are still there.
       log = [
         json.loads(line) for line in repo.read(".slicer/log.jsonl").splitlines()
         if line.strip()
       ]
-      adds = [e for e in log if e["item"] == "relay-roles.r21" and e["note"] == "add"]
+      adds = [e for e in log if e["item"] == "relay-roles.r17" and e["note"] == "add"]
       self.assertEqual(sorted(e["to"] for e in adds), ["architect", "gate"])
       self.assertEqual(repo.run("render")[0], 0)
       code, out, err = repo.run("check")

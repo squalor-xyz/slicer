@@ -846,20 +846,21 @@ def recommend(
 
 
 def skeleton(first_row: int = 1, first_rule: int = 1) -> RoleMatrix:
-  """The example matrix `relay-roles init` writes: the owner's lineup, vendor by vendor.
+  """The example matrix `relay-roles init` writes: the default lineup, with no Grok row.
 
-  Implementers: Codex sol (r9) first for every slice, then Codex terra rows for small,
-  low-effort work (whole slice r12-r13, sliver r14-r15, split part r16-r17), then the
-  Claude rows (r8, r1-r4) as the fallback. Reviewer, gate and architect: Grok first
-  (r18-r20), Claude opus (r5-r7) after it. The architect rows match size L only, so a
-  smaller slice has no architect. The orchestrator is Claude (r10), with Codex (r11) as
-  the alternate. Nothing here assumes a vendor is installed: every row is written, and
-  rule u9 sends a role to its next matching row when a row's agent is missing.
+  Implementers come in three kinds of row: slivers (r1-r3), parts of a split slice (r4-r6)
+  and whole slices (r7-r9). Each kind runs Claude haiku high first, then Codex terra high,
+  then Claude sonnet high as the fallback. For a whole slice, haiku (r7) runs first only when
+  the slice is well specified; otherwise terra (r8) leads. Reviewer: Claude opus medium for
+  every slice (r10), the UI pass (r11) for a slice that touches the UI, and the spec check on
+  sonnet medium (r12). Gate: Claude opus medium (r13). Architect: Claude opus high, size L only
+  (r14).
+  Orchestrator: Claude opus high (r15), with Codex sol as the alternate (r16). Nothing here
+  assumes a vendor is installed: every row is written, and rule u9 sends a role to its next
+  matching row when a row's agent is missing.
 
-  The first eleven ids (r1-r11) keep the meaning they had before the lineup grew; the rows
-  added since take r12 on and are listed where the lineup wants them, not in id order.
-  Rows and rules are numbered from `first_row` and `first_rule`, so replacing a
-  matrix that has issued ids never hands one out again.
+  Rows and rules are numbered from `first_row` and `first_rule`, so replacing a matrix that
+  has issued ids never hands one out again.
   """
   def row(
     n: int, role: str, model: str, reasoning: str, *, when: RoleWhen | None = None,
@@ -874,50 +875,33 @@ def skeleton(first_row: int = 1, first_rule: int = 1) -> RoleMatrix:
     return row(n, "implementer", "gpt-6.1-terra", reasoning, when=when, agent="Codex",
                vendor="OpenAI", note=note)
 
-  def grok(n: int, role: str, reasoning: str, note: str, when: RoleWhen | None = None) -> RoleRow:
-    return row(n, role, "grok-4.7", reasoning, when=when, agent="Grok", vendor="xAI", note=note)
-
   rows = [
-    # Codex implementers first: the first matching row wins, so sol takes every slice
-    # and the terra rows are the next choices for small, low-effort work.
-    row(9, "implementer", "gpt-6.1-sol", "medium", agent="Codex", vendor="OpenAI",
-        note="sol medium, any slice, split part or sliver: first choice; terra rows follow "
-             "and the Claude rows are the fallback"),
-    terra(12, "xhigh", RoleWhen(size=["M"], effort=[2], split=False, sliver=False),
-          "terra xhigh, size M at effort 2, ahead of terra high; Claude rows are the fallback"),
-    terra(13, "high", RoleWhen(size=["S", "M"], effort=[1, 2], split=False, sliver=False),
-          "terra high, size S or M at effort 1 or 2, after sol; Claude rows are the fallback"),
-    terra(14, "medium", RoleWhen(sliver=True),
-          "terra medium per sliver: Haiku-class Codex model; Claude rows are the fallback"),
-    terra(15, "high", RoleWhen(sliver=True),
-          "terra high per sliver: Haiku-class Codex model; Claude rows are the fallback"),
-    terra(16, "medium", RoleWhen(split=True),
-          "terra medium per part of a split slice; Claude rows are the fallback"),
-    terra(17, "high", RoleWhen(split=True),
-          "terra high per part of a split slice; Claude rows are the fallback"),
-    # Claude implementers, the fallback. Numbered last so r1-r3 keep their meaning, but
-    # the sliver row leads them: a sliver reaches it before the general rows.
-    row(8, "implementer", "haiku", "xhigh", when=RoleWhen(sliver=True),
-        note="per sliver; fallback when Codex is out"),
-    row(1, "implementer", "haiku", "xhigh",
-        when=RoleWhen(size=["S", "M"], effort=[1], well_specified=True, split=False),
-        note="fallback when Codex is out"),
-    row(2, "implementer", "haiku", "xhigh",
-        when=RoleWhen(size=["S"], effort=[2], well_specified=True, split=False),
-        note="fallback when Codex is out"),
-    row(3, "implementer", "sonnet", "high", when=RoleWhen(split=False),
-        note="anything the rows above do not match; fallback when Codex is out"),
-    row(4, "implementer", "haiku", "xhigh", when=RoleWhen(split=True),
-        note="per part of a split slice; fallback when Codex is out"),
-    grok(18, "reviewer", "medium", "Grok reviewer, first choice; Claude opus (r5) is the fallback"),
-    row(5, "reviewer", "opus", "medium", note="fallback when Grok is out"),
-    grok(19, "gate", "medium", "Grok gate, first choice; Claude opus (r6) is the fallback"),
-    row(6, "gate", "opus", "medium", note="fallback when Grok is out"),
-    grok(20, "architect", "high", "Grok architect, size L, first choice; Claude opus (r7) "
-         "is the fallback", when=RoleWhen(size=["L"])),
-    row(7, "architect", "opus", "high", when=RoleWhen(size=["L"]), note="fallback when Grok is out"),
-    row(10, "orchestrator", "opus", "high", note="default orchestrator"),
-    row(11, "orchestrator", "gpt-6.1-sol", "high", agent="Codex", vendor="OpenAI",
+    # The first matching row wins within each kind of slice, so haiku leads (a whole slice
+    # that is not well specified skips r7); terra and sonnet rows are the next choices.
+    row(1, "implementer", "haiku", "high", when=RoleWhen(sliver=True),
+        note="per sliver, first choice"),
+    terra(2, "high", RoleWhen(sliver=True), "per sliver, second choice"),
+    row(3, "implementer", "sonnet", "high", when=RoleWhen(sliver=True),
+        note="per sliver, fallback"),
+    row(4, "implementer", "haiku", "high", when=RoleWhen(split=True),
+        note="per part of a split slice, first choice"),
+    terra(5, "high", RoleWhen(split=True), "per part of a split slice, second choice"),
+    row(6, "implementer", "sonnet", "high", when=RoleWhen(split=True),
+        note="per part of a split slice, fallback"),
+    row(7, "implementer", "haiku", "high",
+        when=RoleWhen(well_specified=True, split=False, sliver=False),
+        note="well-specified whole slice, first choice"),
+    terra(8, "high", RoleWhen(split=False, sliver=False), "whole slice, second choice"),
+    row(9, "implementer", "sonnet", "high", when=RoleWhen(split=False, sliver=False),
+        note="whole slice, fallback"),
+    row(10, "reviewer", "opus", "medium", note="reviewer, every slice"),
+    row(11, "reviewer", "opus", "medium",
+        note="UI pass, only for a slice that touches the UI (u10)"),
+    row(12, "reviewer", "sonnet", "medium", note="spec check (u11); not a reviewer fallback"),
+    row(13, "gate", "opus", "medium", note="gate, every slice"),
+    row(14, "architect", "opus", "high", when=RoleWhen(size=["L"]), note="size L only"),
+    row(15, "orchestrator", "opus", "high", note="default orchestrator"),
+    row(16, "orchestrator", "gpt-6.1-sol", "high", agent="Codex", vendor="OpenAI",
         note="alternate orchestrator"),
   ]
   texts = [
@@ -934,9 +918,17 @@ def skeleton(first_row: int = 1, first_rule: int = 1) -> RoleMatrix:
     "never at effort 3.",
     "Slivers with disjoint files and their own tests may run in parallel, at most 3 at "
     "once; the rest run in order.",
-    "A sliver that fails its gate twice, or whose diff falls short of the orchestrator's "
-    "check, moves to the next model up (haiku to sonnet high).",
+    "A sliver, split part or whole slice that fails its gate twice, or whose diff falls short of "
+    "the orchestrator's check, moves to the next implementer row that matches it (haiku high, then "
+    "terra high, then sonnet high); it never moves down.",
     "A row whose agent is not installed is skipped; the role takes its next matching row.",
+    "A slice that touches the project's user interface (its UI code, its UI documentation, or the "
+    "golden views of either) also runs the UI pass row as its own role, in parallel with the "
+    "reviewer and not instead of it. The UI pass edits nothing; it sends suggested design edits to "
+    "the orchestrator for the implementer, and the gate still decides.",
+    "The spec check before a slice or a wave runs the spec-check row: one read-only pass over each "
+    "slice's spec. The UI-pass and spec-check rows are reviewer rows with notes, never a fallback of "
+    "the reviewer or the gate; u1 does not bind the spec check, which writes no code.",
   ]
   rules = [RoleRule(id=f"u{n}", text=text) for n, text in enumerate(texts, first_rule)]
   return RoleMatrix(

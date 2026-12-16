@@ -104,148 +104,71 @@ class RoleModelTests(unittest.TestCase):
 
   def test_Skeleton_FirstRowAndFirstRule_NumberTheExampleFromThere(self) -> None:
     matrix = roles.skeleton(first_row=8, first_rule=6)
-    self.assertEqual([r.id for r in matrix.rules], [f"u{n}" for n in range(6, 15)])
-    self.assertEqual((matrix.next_row, matrix.next_rule), (28, 15))
+    self.assertEqual([r.id for r in matrix.rules], [f"u{n}" for n in range(6, 17)])
+    self.assertEqual((matrix.next_row, matrix.next_rule), (24, 17))
     plain = roles.skeleton()
-    self.assertEqual(
-      [r.id for r in plain.rows],
-      ["r9", "r12", "r13", "r14", "r15", "r16", "r17", "r8", "r1", "r2", "r3", "r4",
-       "r18", "r5", "r19", "r6", "r20", "r7", "r10", "r11"],
-    )
-    self.assertEqual(
-      [r.id for r in matrix.rows],
-      ["r16", "r19", "r20", "r21", "r22", "r23", "r24", "r15", "r8", "r9", "r10", "r11",
-       "r25", "r12", "r26", "r13", "r27", "r14", "r17", "r18"],
-    )
+    self.assertEqual([r.id for r in plain.rows], [f"r{n}" for n in range(1, 17)])
+    self.assertEqual([r.id for r in matrix.rows], [f"r{n}" for n in range(8, 24)])
     self.assertEqual(
       [(r.role, r.when.to_dict()) for r in matrix.rows],
       [(r.role, r.when.to_dict()) for r in plain.rows],
     )
 
-  def test_Skeleton_HoldsTwentyStructuredRowsAndNineRules(self) -> None:
+  def test_Skeleton_HoldsSixteenStructuredRowsAndElevenRules(self) -> None:
     matrix = roles.skeleton()
     self.assertEqual(
       [(r.id, r.role) for r in matrix.rows],
-      [("r9", "implementer"), ("r12", "implementer"), ("r13", "implementer"),
-       ("r14", "implementer"), ("r15", "implementer"), ("r16", "implementer"),
-       ("r17", "implementer"), ("r8", "implementer"), ("r1", "implementer"),
-       ("r2", "implementer"), ("r3", "implementer"), ("r4", "implementer"),
-       ("r18", "reviewer"), ("r5", "reviewer"), ("r19", "gate"), ("r6", "gate"),
-       ("r20", "architect"), ("r7", "architect"),
-       ("r10", "orchestrator"), ("r11", "orchestrator")],
+      [("r1", "implementer"), ("r2", "implementer"), ("r3", "implementer"),
+       ("r4", "implementer"), ("r5", "implementer"), ("r6", "implementer"),
+       ("r7", "implementer"), ("r8", "implementer"), ("r9", "implementer"),
+       ("r10", "reviewer"), ("r11", "reviewer"), ("r12", "reviewer"),
+       ("r13", "gate"), ("r14", "architect"), ("r15", "orchestrator"), ("r16", "orchestrator")],
     )
-    by_id = {r.id: r for r in matrix.rows}
-    alternate, default, codex = by_id["r9"], by_id["r10"], by_id["r11"]
-    self.assertEqual(
-      (alternate.agent, alternate.vendor, alternate.model, alternate.reasoning),
-      ("Codex", "OpenAI", "gpt-6.1-sol", "medium"),
-    )
-    self.assertIn("first choice", alternate.note)
-    self.assertEqual(alternate.when.to_dict(), roles.RoleWhen().to_dict())
-    self.assertEqual(
-      (default.agent, default.vendor, default.model, default.reasoning, default.note),
-      ("Claude Code", "Claude", "opus", "high", "default orchestrator"),
-    )
-    self.assertEqual(default.when.to_dict(), roles.RoleWhen().to_dict())
-    self.assertEqual(
-      (codex.agent, codex.vendor, codex.model, codex.reasoning, codex.note),
-      ("Codex", "OpenAI", "gpt-6.1-sol", "high", "alternate orchestrator"),
-    )
-    self.assertEqual(codex.when.to_dict(), roles.RoleWhen().to_dict())
-    first = by_id["r1"]
-    self.assertEqual(first.when.size, ["S", "M"])
-    self.assertEqual(first.when.effort, [1])
-    self.assertIs(first.when.well_specified, True)
-    self.assertEqual(by_id["r3"].when.to_dict(), roles.RoleWhen(split=False).to_dict())
-    self.assertEqual(by_id["r7"].when.size, ["L"])  # r7 stays size L only
-    self.assertEqual(
-      [rule.text for rule in matrix.rules][2],
-      "Roles on the orchestrator's own agent run as subagents; a role on another agent "
-      "runs headless in the slice worktree with the same brief.",
-    )
-    self.assertEqual([rule.id for rule in matrix.rules], [f"u{n}" for n in range(1, 10)])
-    self.assertEqual((matrix.next_row, matrix.next_rule), (21, 10))
+    self.assertEqual([rule.id for rule in matrix.rules], [f"u{n}" for n in range(1, 12)])
+    self.assertEqual((matrix.next_row, matrix.next_rule), (17, 12))
 
-  def test_Skeleton_RowIdsKeepTheirMeaning(self) -> None:
-    by_id = {r.id: r for r in roles.skeleton().rows}
-    old = {
-      "r1": ("implementer", dict(size=["S", "M"], effort=[1], well_specified=True, split=False),
-             "Claude Code", "haiku", "xhigh"),
-      "r2": ("implementer", dict(size=["S"], effort=[2], well_specified=True, split=False),
-             "Claude Code", "haiku", "xhigh"),
-      "r3": ("implementer", dict(split=False), "Claude Code", "sonnet", "high"),
-      "r4": ("implementer", dict(split=True), "Claude Code", "haiku", "xhigh"),
-      "r5": ("reviewer", dict(), "Claude Code", "opus", "medium"),
-      "r6": ("gate", dict(), "Claude Code", "opus", "medium"),
-      "r7": ("architect", dict(size=["L"]), "Claude Code", "opus", "high"),
-      "r8": ("implementer", dict(sliver=True), "Claude Code", "haiku", "xhigh"),
-      "r9": ("implementer", dict(), "Codex", "gpt-6.1-sol", "medium"),
-      "r10": ("orchestrator", dict(), "Claude Code", "opus", "high"),
-      "r11": ("orchestrator", dict(), "Codex", "gpt-6.1-sol", "high"),
-    }
-    for row_id, (role, when, agent, model_name, reasoning) in old.items():
-      with self.subTest(row=row_id):
-        row = by_id[row_id]
-        self.assertEqual(
-          (row.role, row.when.to_dict(), row.agent, row.model, row.reasoning),
-          (role, roles.RoleWhen(**when).to_dict(), agent, model_name, reasoning),
-        )
-    matrix = roles.skeleton()
-    self.assertEqual(sorted(int(i[1:]) for i in by_id), list(range(1, 21)))
-    self.assertEqual(matrix.next_row, 21)
+  def test_Skeleton_Rows_MatchTheDocumentedTable(self) -> None:
+    # (id, role, when, agent, vendor, model, reasoning, note), in matrix order.
+    table = [
+      ("r1", "implementer", roles.RoleWhen(sliver=True), "Claude Code", "Claude", "haiku", "high",
+       "per sliver, first choice"),
+      ("r2", "implementer", roles.RoleWhen(sliver=True), "Codex", "OpenAI", "gpt-6.1-terra", "high",
+       "per sliver, second choice"),
+      ("r3", "implementer", roles.RoleWhen(sliver=True), "Claude Code", "Claude", "sonnet", "high",
+       "per sliver, fallback"),
+      ("r4", "implementer", roles.RoleWhen(split=True), "Claude Code", "Claude", "haiku", "high",
+       "per part of a split slice, first choice"),
+      ("r5", "implementer", roles.RoleWhen(split=True), "Codex", "OpenAI", "gpt-6.1-terra", "high",
+       "per part of a split slice, second choice"),
+      ("r6", "implementer", roles.RoleWhen(split=True), "Claude Code", "Claude", "sonnet", "high",
+       "per part of a split slice, fallback"),
+      ("r7", "implementer", roles.RoleWhen(well_specified=True, split=False, sliver=False), "Claude Code",
+       "Claude", "haiku", "high", "well-specified whole slice, first choice"),
+      ("r8", "implementer", roles.RoleWhen(split=False, sliver=False), "Codex", "OpenAI", "gpt-6.1-terra",
+       "high", "whole slice, second choice"),
+      ("r9", "implementer", roles.RoleWhen(split=False, sliver=False), "Claude Code", "Claude", "sonnet",
+       "high", "whole slice, fallback"),
+      ("r10", "reviewer", roles.RoleWhen(), "Claude Code", "Claude", "opus", "medium", "reviewer, every slice"),
+      ("r11", "reviewer", roles.RoleWhen(), "Claude Code", "Claude", "opus", "medium",
+       "UI pass, only for a slice that touches the UI (u10)"),
+      ("r12", "reviewer", roles.RoleWhen(), "Claude Code", "Claude", "sonnet", "medium",
+       "spec check (u11); not a reviewer fallback"),
+      ("r13", "gate", roles.RoleWhen(), "Claude Code", "Claude", "opus", "medium", "gate, every slice"),
+      ("r14", "architect", roles.RoleWhen(size=["L"]), "Claude Code", "Claude", "opus", "high", "size L only"),
+      ("r15", "orchestrator", roles.RoleWhen(), "Claude Code", "Claude", "opus", "high", "default orchestrator"),
+      ("r16", "orchestrator", roles.RoleWhen(), "Codex", "OpenAI", "gpt-6.1-sol", "high", "alternate orchestrator"),
+    ]
+    got = [
+      (r.id, r.role, r.when.to_dict(), r.agent, r.vendor, r.model, r.reasoning, r.note)
+      for r in roles.skeleton().rows
+    ]
+    self.assertEqual(got, [(i, ro, w.to_dict(), a, v, m, re, n) for i, ro, w, a, v, m, re, n in table])
 
-  def test_Skeleton_ImplementerOrder_SolThenTerraThenClaude(self) -> None:
-    implementers = [r for r in roles.skeleton().rows if r.role == "implementer"]
+  def test_Skeleton_HasNoGrokRow(self) -> None:
     self.assertEqual(
-      [(r.agent, r.model, r.reasoning, r.when.to_dict()) for r in implementers],
-      [
-        ("Codex", "gpt-6.1-sol", "medium", roles.RoleWhen().to_dict()),
-        ("Codex", "gpt-6.1-terra", "xhigh",
-         roles.RoleWhen(size=["M"], effort=[2], split=False, sliver=False).to_dict()),
-        ("Codex", "gpt-6.1-terra", "high",
-         roles.RoleWhen(size=["S", "M"], effort=[1, 2], split=False, sliver=False).to_dict()),
-        ("Codex", "gpt-6.1-terra", "medium", roles.RoleWhen(sliver=True).to_dict()),
-        ("Codex", "gpt-6.1-terra", "high", roles.RoleWhen(sliver=True).to_dict()),
-        ("Codex", "gpt-6.1-terra", "medium", roles.RoleWhen(split=True).to_dict()),
-        ("Codex", "gpt-6.1-terra", "high", roles.RoleWhen(split=True).to_dict()),
-        ("Claude Code", "haiku", "xhigh", roles.RoleWhen(sliver=True).to_dict()),
-        ("Claude Code", "haiku", "xhigh",
-         roles.RoleWhen(size=["S", "M"], effort=[1], well_specified=True, split=False).to_dict()),
-        ("Claude Code", "haiku", "xhigh",
-         roles.RoleWhen(size=["S"], effort=[2], well_specified=True, split=False).to_dict()),
-        ("Claude Code", "sonnet", "high", roles.RoleWhen(split=False).to_dict()),
-        ("Claude Code", "haiku", "xhigh", roles.RoleWhen(split=True).to_dict()),
-      ],
+      [r.id for r in roles.skeleton().rows if "grok" in f"{r.agent} {r.vendor} {r.model}".lower()],
+      [],
     )
-    self.assertEqual({r.vendor for r in implementers[:7]}, {"OpenAI"})
-    self.assertEqual({r.vendor for r in implementers[7:]}, {"Claude"})
-    self.assertIn("first choice", implementers[0].note)
-    for row in implementers[1:7]:
-      self.assertIn("terra", row.note)
-    for row in implementers[7:]:
-      self.assertIn("fallback", row.note)
-
-  def test_Skeleton_ReviewerGateArchitect_GrokFirstThenClaudeOpus(self) -> None:
-    rows = roles.skeleton().rows
-    for role, reasoning, size in (
-      ("reviewer", "medium", []), ("gate", "medium", []), ("architect", "high", ["L"]),
-    ):
-      with self.subTest(role=role):
-        mine = [r for r in rows if r.role == role]
-        self.assertEqual(len(mine), 2)
-        grok, claude = mine
-        self.assertEqual(
-          (grok.agent, grok.vendor, grok.model, grok.reasoning),
-          ("Grok", "xAI", "grok-4.7", reasoning),
-        )
-        self.assertEqual(
-          (claude.agent, claude.vendor, claude.model, claude.reasoning),
-          ("Claude Code", "Claude", "opus", reasoning),
-        )
-        self.assertEqual(grok.when.size, size)
-        self.assertEqual(claude.when.size, size)
-        self.assertIn("first choice", grok.note)
-        self.assertIn("fallback", claude.note)
 
   def test_Skeleton_Rules_U2AllowsCrossVendorRowsAndKeepsU1(self) -> None:
     rules = {r.id: r.text for r in roles.skeleton().rules}
@@ -266,15 +189,14 @@ class RoleModelTests(unittest.TestCase):
     matrix = roles.skeleton()
     self.assertEqual(
       [(r.id, r.when.split) for r in matrix.rows],
-      [("r9", None), ("r12", False), ("r13", False), ("r14", None), ("r15", None),
-       ("r16", True), ("r17", True), ("r8", None), ("r1", False), ("r2", False),
-       ("r3", False), ("r4", True), ("r18", None), ("r5", None), ("r19", None),
-       ("r6", None), ("r20", None), ("r7", None), ("r10", None), ("r11", None)],
+      [("r1", None), ("r2", None), ("r3", None), ("r4", True), ("r5", True), ("r6", True),
+       ("r7", False), ("r8", False), ("r9", False), ("r10", None), ("r11", None), ("r12", None),
+       ("r13", None), ("r14", None), ("r15", None), ("r16", None)],
     )
-    part = matrix.rows[11]
+    part = matrix.rows[3]
     self.assertEqual(
       (part.role, part.agent, part.vendor, part.model, part.reasoning),
-      ("implementer", "Claude Code", "Claude", "haiku", "xhigh"),
+      ("implementer", "Claude Code", "Claude", "haiku", "high"),
     )
     self.assertIn("per part", part.note)
     self.assertEqual(part.when.to_dict(), roles.RoleWhen(split=True).to_dict())
@@ -302,26 +224,9 @@ class RoleModelTests(unittest.TestCase):
       "well specified, whole slice, sliver, effort 1",
     )
 
-  def test_Skeleton_SliverRow_BeforeGeneralClaudeImplementers(self) -> None:
-    matrix = roles.skeleton()
-    implementers = [
-      r for r in matrix.rows if r.role == "implementer" and r.agent == "Claude Code"
-    ]
-    first = implementers[0]
-    self.assertEqual(first.id, "r8")
-    self.assertEqual(first.when.to_dict(), roles.RoleWhen(sliver=True).to_dict())
-    self.assertEqual(
-      (first.agent, first.vendor, first.model, first.reasoning, first.note),
-      ("Claude Code", "Claude", "haiku", "xhigh", "per sliver; fallback when Codex is out"),
-    )
-    # The earlier ids keep their meaning and none of them asks about slivers.
-    self.assertEqual([r.id for r in implementers[1:]], ["r1", "r2", "r3", "r4"])
-    self.assertEqual({r.when.sliver for r in implementers[1:]}, {None})
-    self.assertEqual(matrix.next_row, 21)
-
-  def test_Skeleton_SliverRules_AreAfterTheOriginalRules(self) -> None:
+  def test_Skeleton_Rules_ReplacedU8AndAddedU10AndU11(self) -> None:
     rules = {r.id: r.text for r in roles.skeleton().rules}
-    self.assertEqual(list(rules)[:8], [f"u{n}" for n in range(1, 9)])
+    self.assertEqual(list(rules), [f"u{n}" for n in range(1, 12)])
     self.assertEqual(
       rules["u6"],
       "Sliver a slice only at effort 1, or at effort 2 when every sliver is effort 1; "
@@ -334,8 +239,22 @@ class RoleModelTests(unittest.TestCase):
     )
     self.assertEqual(
       rules["u8"],
-      "A sliver that fails its gate twice, or whose diff falls short of the orchestrator's "
-      "check, moves to the next model up (haiku to sonnet high).",
+      "A sliver, split part or whole slice that fails its gate twice, or whose diff falls short of "
+      "the orchestrator's check, moves to the next implementer row that matches it (haiku high, then "
+      "terra high, then sonnet high); it never moves down.",
+    )
+    self.assertEqual(
+      rules["u10"],
+      "A slice that touches the project's user interface (its UI code, its UI documentation, or the "
+      "golden views of either) also runs the UI pass row as its own role, in parallel with the reviewer "
+      "and not instead of it. The UI pass edits nothing; it sends suggested design edits to the "
+      "orchestrator for the implementer, and the gate still decides.",
+    )
+    self.assertEqual(
+      rules["u11"],
+      "The spec check before a slice or a wave runs the spec-check row: one read-only pass over each "
+      "slice's spec. The UI-pass and spec-check rows are reviewer rows with notes, never a fallback of "
+      "the reviewer or the gate; u1 does not bind the spec check, which writes no code.",
     )
 
   def test_Skeleton_Rules_NameTheSplitRule(self) -> None:
@@ -350,14 +269,11 @@ class RoleModelTests(unittest.TestCase):
     text = roles.render_markdown(roles.skeleton())
     self.assertIn("| Role | When | Agent | Vendor | Model | Reasoning | Note |", text)
     self.assertIn("| ID | Role | When | Agent | Vendor | Model | Reasoning | Note |", text)
-    self.assertIn(
-      "| r1 | Implementer | well specified, whole slice, effort 1, size S or M | Claude Code | Claude | haiku "
-      "| xhigh |",
-      text,
-    )
-    self.assertIn("| r7 | Architect | size L | Claude Code |", text)
-    self.assertIn("| r6 | Gate | every slice | Claude Code |", text)
-    self.assertIn("| r20 | Architect | size L | Grok | xAI | grok-4.7 | high |", text)
+    self.assertIn("| r1 | Implementer | sliver | Claude Code | Claude | haiku | high |", text)
+    self.assertIn("| r7 | Implementer | well specified, whole slice, not a sliver | Claude Code | Claude | haiku | high |", text)
+    self.assertIn("| r14 | Architect | size L | Claude Code |", text)
+    self.assertIn("| r13 | Gate | every slice | Claude Code |", text)
+    self.assertNotIn("Grok", text)
     self.assertIn("\n- u1: A reviewer never wrote code in the slice it reviews.\n", text)
     self.assertEqual(roles.render_markdown(roles.skeleton()), text)
     self.assertTrue(text.endswith("\n") and not text.endswith("\n\n"))
@@ -518,16 +434,16 @@ class RoleRecommendTests(unittest.TestCase):
   def test_Recommend_SliverItem_PicksSliverRow(self) -> None:
     matrix = roles.skeleton()
     sliver = _item(size="S", effort=1, parent="s9")
-    # Sol leads every slice; the sliver rows are alternatives, ahead of the Claude general rows.
-    self.assertEqual(_ids(roles.recommend(matrix, sliver, True, False)), ["r9", "r18", "r19", None, "r10"])
+    # The sliver rows lead the implementers; the reviewer, gate and orchestrator rows match every slice.
+    self.assertEqual(_ids(roles.recommend(matrix, sliver, True, False)), ["r1", "r10", "r13", None, "r15"])
     implementer = lambda item, ws: roles.resolve(matrix, item, ws, False)[0].alternatives  # noqa: E731
-    self.assertEqual([r.id for r in implementer(sliver, True)], ["r14", "r15", "r8", "r1", "r3"])
+    self.assertEqual([r.id for r in implementer(sliver, True)], ["r2", "r3"])
     whole = _item(size="S", effort=1)
-    self.assertEqual(_ids(roles.recommend(matrix, whole, True, False)), ["r9", "r18", "r19", None, "r10"])
-    self.assertEqual([r.id for r in implementer(whole, True)], ["r13", "r1", "r3"])
+    self.assertEqual(_ids(roles.recommend(matrix, whole, True, False)), ["r7", "r10", "r13", None, "r15"])
+    self.assertEqual([r.id for r in implementer(whole, True)], ["r8", "r9"])
     # The sliver rows ask only about slivers, so an ill-specified sliver still gets them.
     ill = _item(size="M", effort=3, parent="s9")
-    self.assertEqual([r.id for r in implementer(ill, False)], ["r14", "r15", "r8", "r3"])
+    self.assertEqual([r.id for r in implementer(ill, False)], ["r2", "r3"])
 
   def test_Recommend_SliverCondition_TrueFalseAndNull(self) -> None:
     rows = [_row("r1", "gate", sliver=True), _row("r2", "gate", sliver=False)]
@@ -540,56 +456,23 @@ class RoleRecommendTests(unittest.TestCase):
   def test_Recommend_Skeleton_ProposesTheExampleRowsForSmallAndLargeSlices(self) -> None:
     matrix = roles.skeleton()
     small = roles.recommend(matrix, _item(size="S", effort=1), True, False)
-    self.assertEqual(_ids(small), ["r9", "r18", "r19", None, "r10"])
+    self.assertEqual(_ids(small), ["r7", "r10", "r13", None, "r15"])
+    # Not well specified: r7 does not match, so the terra whole-slice row leads; size L adds the architect.
     large = roles.recommend(matrix, _item(size="L", effort=3), False, False)
-    self.assertEqual(_ids(large), ["r9", "r18", "r19", "r20", "r10"])
+    self.assertEqual(_ids(large), ["r8", "r10", "r13", "r14", "r15"])
 
   def test_Recommend_Skeleton_SplitYesReturnsThePartRowAndSplitNoTheWholeSliceRows(self) -> None:
     matrix = roles.skeleton()
     item = _item(size="S", effort=1)
     picks = {p.role: p for p in roles.resolve(matrix, item, True, True)}
-    self.assertEqual(
-      [r.id for r in picks["implementer"].alternatives],
-      ["r16", "r17", "r4"],
-    )
+    self.assertEqual((picks["implementer"].row.id, [r.id for r in picks["implementer"].alternatives]),
+                     ("r4", ["r5", "r6"]))
     whole = {p.role: p for p in roles.resolve(matrix, item, True, False)}
-    self.assertEqual(
-      [r.id for r in whole["implementer"].alternatives],
-      ["r13", "r1", "r3"],
-    )
-    # A whole slice that no specific row matches still falls to the general row, never the part row.
+    self.assertEqual([r.id for r in whole["implementer"].alternatives], ["r8", "r9"])
+    # A whole slice that no specific row matches still gets the whole-slice rows, never the part rows.
     other = {p.role: p for p in roles.resolve(matrix, _item(size="M", effort=3), False, False)}
-    self.assertEqual([r.id for r in other["implementer"].alternatives], ["r3"])
-
-  def test_Recommend_Skeleton_SliverGetsTerraSliverRowsNotWholeSliceTerraRows(self) -> None:
-    matrix = roles.skeleton()
-    for size, effort in (("S", 1), ("M", 2)):
-      with self.subTest(size=size, effort=effort):
-        sliver = _item(size=size, effort=effort, parent="s9")
-        ids = [r.id for r in roles.resolve(matrix, sliver, True, False)[0].alternatives]
-        self.assertNotIn("r12", ids)
-        self.assertNotIn("r13", ids)
-        self.assertIn("r14", ids)
-        self.assertIn("r15", ids)
-
-  def test_Recommend_Skeleton_TerraOnlyForSmallLowEffort(self) -> None:
-    matrix = roles.skeleton()
-
-    def alternatives(size: str, effort: int) -> list[str]:
-      pick = roles.resolve(matrix, _item(size=size, effort=effort), True, False)[0]
-      self.assertEqual(pick.role, "implementer")
-      self.assertEqual(pick.row.id, "r9")  # sol leads; terra and Claude are the alternatives
-      return [r.id for r in pick.alternatives if r.model == "gpt-6.1-terra"]
-
-    self.assertEqual(alternatives("S", 1), ["r13"])
-    self.assertEqual(alternatives("M", 2), ["r12", "r13"])
-    self.assertEqual(alternatives("M", 1), ["r13"])
-    self.assertEqual(alternatives("S", 2), ["r13"])
-    self.assertEqual(alternatives("L", 1), [])
-    self.assertEqual(alternatives("S", 3), [])
-    self.assertEqual(alternatives("M", 3), [])
-    # Terra xhigh is size M at effort 2 only.
-    self.assertNotIn("r12", alternatives("S", 2))
+    self.assertEqual((other["implementer"].row.id, [r.id for r in other["implementer"].alternatives]),
+                     ("r8", ["r9"]))
 
 
 def _agent_row(row_id: str, role: str, agent: str, **when: object) -> roles.RoleRow:
@@ -810,12 +693,8 @@ class RelayRolesInitTests(RelayRolesCase):
     self.assertEqual(self.snapshot(repo), before)
     self.ok(repo, "relay-roles", "init", "--force")
     data = self.matrix(repo)
-    expected = roles.skeleton(first_row=21, first_rule=10).to_dict()
-    self.assertEqual(
-      [r["id"] for r in data["rows"]],
-      ["r29", "r32", "r33", "r34", "r35", "r36", "r37", "r28", "r21", "r22", "r23", "r24",
-       "r38", "r25", "r39", "r26", "r40", "r27", "r30", "r31"],
-    )
+    expected = roles.skeleton(first_row=17, first_rule=12).to_dict()
+    self.assertEqual([r["id"] for r in data["rows"]], [f"r{n}" for n in range(17, 33)])
     self.assertEqual(data, expected)
 
   def test_Init_ReplaceLegacy_WritesJsonAndRemovesMarkdown(self) -> None:
@@ -834,17 +713,13 @@ class RelayRolesInitTests(RelayRolesCase):
     self.ok(repo, "relay-roles", "rule-add", "Extra.")
     self.ok(repo, "relay-roles", "init", "--force")
     data = self.matrix(repo)
-    self.assertEqual(
-      [r["id"] for r in data["rows"]],
-      ["r30", "r33", "r34", "r35", "r36", "r37", "r38", "r29", "r22", "r23", "r24", "r25",
-       "r39", "r26", "r40", "r27", "r41", "r28", "r31", "r32"],
-    )
-    self.assertEqual([r["id"] for r in data["rules"]], [f"u{n}" for n in range(11, 20)])
-    self.assertEqual((data["next_row"], data["next_rule"]), (42, 20))
+    self.assertEqual([r["id"] for r in data["rows"]], [f"r{n}" for n in range(18, 34)])
+    self.assertEqual([r["id"] for r in data["rules"]], [f"u{n}" for n in range(13, 24)])
+    self.assertEqual((data["next_row"], data["next_rule"]), (34, 24))
     self.assertEqual([r["role"] for r in data["rows"]], [r.role for r in roles.skeleton().rows])
     row = json.loads(self.ok(repo, "relay-roles", "add", "--role", "gate", "--json"))
     rule = json.loads(self.ok(repo, "relay-roles", "rule-add", "Again.", "--json"))
-    self.assertEqual((row["id"], rule["id"]), ("r42", "u20"))
+    self.assertEqual((row["id"], rule["id"]), ("r34", "u24"))
 
   def test_Init_Force_CorruptFile_StartsFromTheSkeleton(self) -> None:
     repo = self.with_matrix()
@@ -992,7 +867,7 @@ class RelayRolesAddTests(RelayRolesCase):
       "--agent", "Codex CLI", "--vendor", "OpenAI", "--model", "m1", "--reasoning", "high",
       "--note", "second opinion", "--json",
     ))
-    self.assertEqual(row["id"], "r21")
+    self.assertEqual(row["id"], "r17")
     self.assertEqual(row["when"], {
       "size": ["S", "M"], "effort": [1], "importance": [2, 3], "urgency": [1],
       "well_specified": True, "split": False, "sliver": None,
@@ -1002,13 +877,13 @@ class RelayRolesAddTests(RelayRolesCase):
       ("reviewer", "Codex CLI", "OpenAI", "m1", "high", "second opinion"),
     )
     self.assertEqual(self.matrix(repo)["rows"][-1], row)
-    self.assertEqual(self.matrix(repo)["next_row"], 22)
+    self.assertEqual(self.matrix(repo)["next_row"], 18)
 
   def test_Add_IdIsNeverReusedAfterRemove(self) -> None:
     repo = self.with_matrix()
     self.ok(repo, "relay-roles", "remove", "r7")
     row = json.loads(self.ok(repo, "relay-roles", "add", "--role", "architect", "--json"))
-    self.assertEqual(row["id"], "r21")
+    self.assertEqual(row["id"], "r17")
 
   def test_Add_WellSpecifiedValues(self) -> None:
     repo = self.with_matrix()
@@ -1139,22 +1014,23 @@ class RelayRolesEditTests(RelayRolesCase):
   def test_RelayRolesSet_Sliver_UpdatesRow(self) -> None:
     repo = self.with_matrix()
     before = self.matrix(repo)
-    row = json.loads(self.ok(repo, "relay-roles", "set", "r3", "--sliver", "no", "--json"))
+    row = json.loads(self.ok(repo, "relay-roles", "set", "r12", "--sliver", "no", "--json"))
     self.assertIs(row["when"]["sliver"], False)
-    self.assertEqual(self.row_of(self.matrix(repo), "r3")["when"]["sliver"], False)
+    self.assertEqual(self.row_of(self.matrix(repo), "r12")["when"]["sliver"], False)
     self.assertIn("not a sliver", self.ok(repo, "relay-roles", "show"))
-    row = json.loads(self.ok(repo, "relay-roles", "set", "r3", "--sliver", "yes", "--json"))
+    row = json.loads(self.ok(repo, "relay-roles", "set", "r12", "--sliver", "yes", "--json"))
     self.assertIs(row["when"]["sliver"], True)
-    row = json.loads(self.ok(repo, "relay-roles", "set", "r3", "--sliver", "any", "--json"))
+    row = json.loads(self.ok(repo, "relay-roles", "set", "r12", "--sliver", "any", "--json"))
     self.assertIsNone(row["when"]["sliver"])
-    self.refuse(repo, "relay-roles", "set", "r3", "--sliver", "x", code=2, error="bad_role_field")
+    self.refuse(repo, "relay-roles", "set", "r12", "--sliver", "x", code=2, error="bad_role_field")
     self.assertEqual(self.matrix(repo), before)
 
   def test_Set_SameSizesInAnotherOrder_IsANoOp(self) -> None:
     repo = self.with_matrix()
+    row = json.loads(self.ok(repo, "relay-roles", "add", "--role", "gate", "--size", "S,M", "--render", "--json"))
     seen = len(self.history(repo))
     before = self.snapshot(repo)
-    self.ok(repo, "relay-roles", "set", "r1", "--size", "M,S,M")
+    self.ok(repo, "relay-roles", "set", row["id"], "--size", "M,S,M")
     self.assertEqual(self.snapshot(repo), before)
     self.assertEqual(len(self.history(repo)), seen)
 
@@ -1171,8 +1047,7 @@ class RelayRolesEditTests(RelayRolesCase):
     self.assertEqual(row["id"], "r2")
     self.assertEqual(
       [r["id"] for r in self.matrix(repo)["rows"]],
-      ["r9", "r12", "r13", "r14", "r15", "r16", "r17", "r8", "r1", "r3", "r4",
-       "r18", "r5", "r19", "r6", "r20", "r7", "r10", "r11"],
+      ["r1", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12", "r13", "r14", "r15", "r16"],
     )
 
   def test_Move_BeforeAndLast_ReorderRows(self) -> None:
@@ -1180,14 +1055,12 @@ class RelayRolesEditTests(RelayRolesCase):
     self.ok(repo, "relay-roles", "move", "r7", "--before", "r2")
     self.assertEqual(
       [r["id"] for r in self.matrix(repo)["rows"]],
-      ["r9", "r12", "r13", "r14", "r15", "r16", "r17", "r8", "r1", "r7", "r2", "r3", "r4",
-       "r18", "r5", "r19", "r6", "r20", "r10", "r11"],
+      ["r1", "r7", "r2", "r3", "r4", "r5", "r6", "r8", "r9", "r10", "r11", "r12", "r13", "r14", "r15", "r16"],
     )
     self.ok(repo, "relay-roles", "move", "r1", "--last")
     self.assertEqual(
       [r["id"] for r in self.matrix(repo)["rows"]],
-      ["r9", "r12", "r13", "r14", "r15", "r16", "r17", "r8", "r7", "r2", "r3", "r4",
-       "r18", "r5", "r19", "r6", "r20", "r10", "r11", "r1"],
+      ["r7", "r2", "r3", "r4", "r5", "r6", "r8", "r9", "r10", "r11", "r12", "r13", "r14", "r15", "r16", "r1"],
     )
 
   def test_Move_NeedsExactlyOnePlacementAndNotItself(self) -> None:
@@ -1218,10 +1091,10 @@ class RelayRolesRuleTests(RelayRolesCase):
   def test_RuleAdd_AssignsNextIdAndNeverReusesOne(self) -> None:
     repo = self.with_matrix()
     rule = json.loads(self.ok(repo, "relay-roles", "rule-add", "Keep it small.", "--json"))
-    self.assertEqual(rule, {"id": "u10", "text": "Keep it small."})
-    self.ok(repo, "relay-roles", "rule-remove", "u10")
+    self.assertEqual(rule, {"id": "u12", "text": "Keep it small."})
+    self.ok(repo, "relay-roles", "rule-remove", "u12")
     rule = json.loads(self.ok(repo, "relay-roles", "rule-add", "Again.", "--json"))
-    self.assertEqual(rule["id"], "u11")
+    self.assertEqual(rule["id"], "u13")
 
   def test_RuleEditAndRemove_ChangeOnlyThatRule(self) -> None:
     repo = self.with_matrix()
@@ -1230,7 +1103,7 @@ class RelayRolesRuleTests(RelayRolesCase):
     self.assertEqual(rule, {"id": "u2", "text": "New text."})
     self.ok(repo, "relay-roles", "rule-remove", "u1")
     after = self.matrix(repo)
-    self.assertEqual([r["id"] for r in after["rules"]], [f"u{n}" for n in range(2, 10)])
+    self.assertEqual([r["id"] for r in after["rules"]], [f"u{n}" for n in range(2, 12)])
     self.assertEqual(after["rules"][1:], before["rules"][2:])
     self.assertEqual(after["rows"], before["rows"])
 
@@ -1277,11 +1150,11 @@ class RelayRolesMutationContractTests(RelayRolesCase):
     repo = self.with_matrix()
     seen = len(self.history(repo))
     expected = (
-      ("relay-roles.r21", "add", "", "gate"),
+      ("relay-roles.r17", "add", "", "gate"),
       ("relay-roles.r1", "set", "", "model"),
       ("relay-roles.r1", "remove", "", "implementer"),
-      ("relay-roles.r2", "move", "9", "20"),
-      ("relay-roles.u10", "rule-add", "", ""),
+      ("relay-roles.r2", "move", "1", "16"),
+      ("relay-roles.u12", "rule-add", "", ""),
       ("relay-roles.u1", "rule-edit", "", ""),
       ("relay-roles.u1", "rule-remove", "", ""),
     )
@@ -1385,9 +1258,9 @@ class RelayRolesShowAndRenderTests(RelayRolesCase):
 
   def test_Show_LeanJson_KeepsRowsAndRulesWhenEmpty(self) -> None:
     repo = self.with_matrix()
-    for row_id in [f"r{n}" for n in range(1, 21)]:
+    for row_id in [f"r{n}" for n in range(1, 17)]:
       self.ok(repo, "relay-roles", "remove", row_id)
-    for rule_id in [f"u{n}" for n in range(1, 10)]:
+    for rule_id in [f"u{n}" for n in range(1, 12)]:
       self.ok(repo, "relay-roles", "rule-remove", rule_id)
     payload = json.loads(self.ok(repo, "relay-roles", "show", "--json", "--lean"))
     self.assertEqual((payload["rows"], payload["rules"]), ([], []))
@@ -1482,16 +1355,16 @@ class RelayRolesApplyTests(RelayRolesCase):
       store.State, "save_roles", autospec=True,
       side_effect=lambda state: (saves.append(1), real(state))[1],
     ):
-      result = self.applied(repo, {"ops": [self.GROK, {"op": "move", "id": "@g", "before": "r9"}]})
+      result = self.applied(repo, {"ops": [self.GROK, {"op": "move", "id": "@g", "before": "r1"}]})
     self.assertEqual(len(saves), 1)
     new_id = result["steps"][0]["id"]
-    self.assertEqual(new_id, "r21")
+    self.assertEqual(new_id, "r17")
     self.assertEqual(
       result["steps"],
-      [{"op": "add", "id": "r21", "changed": True}, {"op": "move", "id": "r21", "changed": True}],
+      [{"op": "add", "id": "r17", "changed": True}, {"op": "move", "id": "r17", "changed": True}],
     )
     rows = self.matrix(repo)["rows"]
-    self.assertEqual(rows[0]["id"], "r21")
+    self.assertEqual(rows[0]["id"], "r17")
     self.assertEqual((rows[0]["agent"], rows[0]["vendor"], rows[0]["model"]), ("Grok", "xAI", "latest"))
     self.assertEqual(result["rows"], rows)
     self.assertEqual(result["revision"], self.revision(repo))
@@ -1499,7 +1372,7 @@ class RelayRolesApplyTests(RelayRolesCase):
     self.assertTrue(result["changed"])
     new = self.history(repo)[seen:]
     self.assertEqual([(e.item, e.note) for e in new], [
-      ("relay-roles.r21", "add"), ("relay-roles.r21", "move"),
+      ("relay-roles.r17", "add"), ("relay-roles.r17", "move"),
     ])
 
   def test_RelayRolesApply_EveryOpKind_ChangesTheMatrixLikeTheSingleVerbs(self) -> None:
@@ -1516,7 +1389,7 @@ class RelayRolesApplyTests(RelayRolesCase):
     self.assertEqual(
       [(s["op"], s["id"], s["changed"]) for s in result["steps"]],
       [("set", "r1", True), ("remove", "r2", True), ("move", "r3", True),
-       ("rule-add", "u10", True), ("rule-edit", "u10", True), ("rule-remove", "u1", True),
+       ("rule-add", "u12", True), ("rule-edit", "u12", True), ("rule-remove", "u1", True),
        ("set", "r4", True)],
     )
     data = self.matrix(repo)
@@ -1526,7 +1399,7 @@ class RelayRolesApplyTests(RelayRolesCase):
                      ("x", [1, 2], True))
     self.assertNotIn("r2", [r["id"] for r in data["rows"]])
     self.assertEqual(data["rows"][-1]["id"], "r3")
-    self.assertEqual(data["rules"][-1], {"id": "u10", "text": "Edited rule."})
+    self.assertEqual(data["rules"][-1], {"id": "u12", "text": "Edited rule."})
     self.assertNotIn("u1", [r["id"] for r in data["rules"]])
     self.assertEqual(result["rules"], data["rules"])
 
@@ -1600,14 +1473,14 @@ class RelayRolesApplyTests(RelayRolesCase):
     seen = len(self.history(repo))
     before = self.snapshot(repo)
     revision = self.revision(repo)
-    change_set = {"ops": [self.GROK, {"op": "move", "id": "@g", "before": "r9"}]}
+    change_set = {"ops": [self.GROK, {"op": "move", "id": "@g", "before": "r1"}]}
     with patch.dict(os.environ, {"SLICER_LOCK_TIMEOUT": "0"}), store.project_lock(repo.root):
       result = self.applied(repo, change_set, "--dry-run")
     self.assertTrue(result["dry_run"])
     self.assertTrue(result["changed"])
     self.assertEqual(result["revision_before"], revision)
     self.assertNotEqual(result["revision"], revision)
-    self.assertEqual(result["rows"][0]["id"], "r21")
+    self.assertEqual(result["rows"][0]["id"], "r17")
     self.assertEqual(self.snapshot(repo), before)
     self.assertEqual(len(self.history(repo)), seen)
     real = self.applied(repo, change_set)
@@ -1724,11 +1597,11 @@ class RelayRolesApplyTests(RelayRolesCase):
 
   def test_RelayRolesApply_Lean_KeepsStepsRowsAndRulesWhenEmpty(self) -> None:
     repo = self.with_matrix()
-    for row_id in [f"r{n}" for n in range(1, 21)]:
+    for row_id in [f"r{n}" for n in range(1, 17)]:
       self.ok(repo, "relay-roles", "remove", row_id)
-    for rule_id in [f"u{n}" for n in range(1, 10)]:
+    for rule_id in [f"u{n}" for n in range(1, 12)]:
       self.ok(repo, "relay-roles", "rule-remove", rule_id)
-    result = self.applied(repo, {"ops": [{"op": "rule-add", "text": "x"}, {"op": "rule-remove", "id": "u10"}]}, "--lean")
+    result = self.applied(repo, {"ops": [{"op": "rule-add", "text": "x"}, {"op": "rule-remove", "id": "u12"}]}, "--lean")
     self.assertEqual(result["rows"], [])
     self.assertEqual(result["rules"], [])
     self.assertEqual(len(result["steps"]), 2)
@@ -1736,13 +1609,13 @@ class RelayRolesApplyTests(RelayRolesCase):
   def test_RelayRolesApply_Text_ListsOneLinePerStepAndTheRevision(self) -> None:
     repo = self.with_matrix()
     code, out, err = self.apply(repo, {"ops": [
-      self.GROK, {"op": "move", "id": "@g", "before": "r9"},
+      self.GROK, {"op": "move", "id": "@g", "before": "r1"},
       {"op": "set", "id": "r5", "model": "claude-reviewer-model"},
       {"op": "set", "id": "r5", "model": "claude-reviewer-model"},
     ]})
     self.assertEqual(code, 0, err)
     lines = out.splitlines()
-    self.assertEqual(lines[:4], ["added r21", "moved r21", "set r5", "r5 unchanged"])
+    self.assertEqual(lines[:4], ["added r17", "moved r17", "set r5", "r5 unchanged"])
     self.assertIn(self.revision(repo), lines[-1])
 
   def test_RelayRolesApply_Render_LikeOtherWrites(self) -> None:
@@ -1826,19 +1699,19 @@ class RelayRolesApplyTests(RelayRolesCase):
     self.assertTrue(result["changed"])
     data = self.matrix(repo)
     kept = [r["id"] for r in data["rows"]]
-    self.assertEqual(kept, [r["id"] for r in rows if r["id"] != dropped] + ["r21"])
+    self.assertEqual(kept, [r["id"] for r in rows if r["id"] != dropped] + ["r17"])
     self.assertEqual(self.row_of(data, first)["model"], "brand-new-model")
     self.assertNotIn(dropped, kept)
-    self.assertEqual(self.row_of(data, "r21")["agent"], "Grok")
-    self.assertEqual(data["next_row"], 22)
+    self.assertEqual(self.row_of(data, "r17")["agent"], "Grok")
+    self.assertEqual(data["next_row"], 18)
     self.assertEqual(
       [(s["op"], s["id"], s["changed"]) for s in result["steps"]],
-      [("remove", dropped, True), ("set", first, True), ("add", "r21", True)],
+      [("remove", dropped, True), ("set", first, True), ("add", "r17", True)],
     )
     self.assertEqual(
       self.notes(repo, seen),
       [(f"relay-roles.{dropped}", "remove"), (f"relay-roles.{first}", "set"),
-       ("relay-roles.r21", "add")],
+       ("relay-roles.r17", "add")],
     )
 
   def test_RelayRolesApply_Replace_OrdersRowsAsGiven(self) -> None:
@@ -1855,7 +1728,7 @@ class RelayRolesApplyTests(RelayRolesCase):
         case = self.with_matrix()
         seen = len(self.history(case))
         result = self.applied(case, {"replace": {"rows": given, "rules": rules}})
-        want = [r.get("id", "r21") for r in given]
+        want = [r.get("id", "r17") for r in given]
         self.assertEqual(self.ids(case), want)
         moves = [s for s in result["steps"] if s["op"] == "move"]
         self.assertTrue(moves)
@@ -1875,17 +1748,17 @@ class RelayRolesApplyTests(RelayRolesCase):
     given = [{"text": "A new first rule."}, rules[1], dict(rules[0], text="Edited u1.")] + rules[2:]
     result = self.applied(repo, {"replace": {"rows": rows, "rules": given}})
     data = self.matrix(repo)
-    self.assertEqual([r["id"] for r in data["rules"]], ["u10", "u2", "u1"] + [f"u{n}" for n in range(3, 10)])
+    self.assertEqual([r["id"] for r in data["rules"]], ["u12", "u2", "u1"] + [f"u{n}" for n in range(3, 12)])
     self.assertEqual(data["rules"][0]["text"], "A new first rule.")
     self.assertEqual(data["rules"][2]["text"], "Edited u1.")
-    self.assertEqual(data["next_rule"], 11)
+    self.assertEqual(data["next_rule"], 13)
     self.assertEqual(
       [s["op"] for s in result["steps"]], ["rule-edit", "rule-add", "rule-move", "rule-move"],
     )
     self.assertEqual(
       self.notes(repo, seen),
-      [("relay-roles.u1", "rule-edit"), ("relay-roles.u10", "rule-add"),
-       ("relay-roles.u10", "rule-move"), ("relay-roles.u2", "rule-move")],
+      [("relay-roles.u1", "rule-edit"), ("relay-roles.u12", "rule-add"),
+       ("relay-roles.u12", "rule-move"), ("relay-roles.u2", "rule-move")],
     )
     self.assertEqual(result["rules"], data["rules"])
 
@@ -1919,10 +1792,10 @@ class RelayRolesApplyTests(RelayRolesCase):
     repo = self.with_matrix()
     rows, rules, _ = self.shown(repo)
     cases = (
-      ("add: bad role", {"role": "janitor"}, ("add", "--role", "janitor"), 20),
+      ("add: bad role", {"role": "janitor"}, ("add", "--role", "janitor"), 16),
       ("set: bad role", dict(rows[0], role="janitor"), ("set", "r1", "--role", "janitor"), 0),
       ("effort of 4", dict(self.NEW_ROW, effort=[4]),
-       ("add", "--role", "gate", "--effort", "4"), 20),
+       ("add", "--role", "gate", "--effort", "4"), 16),
       ("newline in a note", dict(rows[0], note="a\nb"), ("set", "r1", "--note", "a\nb"), 0),
       ("maybe", dict(rows[0], when=dict(rows[0]["when"], well_specified="maybe")),
        ("set", "r1", "--well-specified", "maybe"), 0),
@@ -1937,7 +1810,7 @@ class RelayRolesApplyTests(RelayRolesCase):
         self.assertIn(f"replace.rows[{at}]", error["message"])
         self.assertNotIn("ops[", error["message"])
     for name, given, argv, at in (
-      ("blank rule", rules + [{"text": "  "}], ("rule-add", "  "), 9),
+      ("blank rule", rules + [{"text": "  "}], ("rule-add", "  "), 11),
       ("newline in a rule", [dict(rules[0], text="a\nb")] + rules[1:],
        ("rule-edit", "u1", "a\nb"), 0),
     ):
@@ -1994,11 +1867,11 @@ class RelayRolesApplyTests(RelayRolesCase):
     self.assertNotEqual(result["revision"], revision)
     self.assertEqual(
       [(s["op"], s["id"]) for s in result["steps"]],
-      [("remove", rows[0]["id"]), ("add", "r21"), ("move", "r21"), ("rule-remove", "u9")],  # r9 leads
+      [("remove", rows[0]["id"]), ("add", "r17"), ("move", "r17"), ("rule-remove", "u11")],
     )
-    self.assertEqual(result["rows"][0]["id"], "r21")
+    self.assertEqual(result["rows"][0]["id"], "r17")
     self.assertEqual(result["rows"][0]["agent"], "Grok")
-    self.assertEqual(len(result["rules"]), 8)
+    self.assertEqual(len(result["rules"]), 10)
     self.assertEqual(self.snapshot(repo), before)
     self.assertEqual(len(self.history(repo)), seen)
     real = self.applied(repo, change_set)
@@ -2051,9 +1924,9 @@ class RelayRolesApplyTests(RelayRolesCase):
     repo = self.with_matrix()
     result = self.applied(repo, {"replace": {"rows": [], "rules": []}})
     self.assertEqual((result["rows"], result["rules"]), ([], []))
-    self.assertEqual(len(result["steps"]), 29)
+    self.assertEqual(len(result["steps"]), 27)
     data = self.matrix(repo)
-    self.assertEqual((data["next_row"], data["next_rule"]), (21, 10))
+    self.assertEqual((data["next_row"], data["next_rule"]), (17, 12))
     again = self.applied(repo, {"replace": {"rows": [], "rules": []}})
     self.assertFalse(again["changed"])
 
@@ -2086,7 +1959,7 @@ class RelayRolesApplyTests(RelayRolesCase):
         result = self.applied(case, {"replace": {"rows": rows + [row], "rules": rules}})
         added = result["rows"][-1]
         self.assertEqual(added["when"], with_when["when"])
-        self.assertEqual((added["id"], added["role"], added["model"]), ("r21", "gate", "m"))
+        self.assertEqual((added["id"], added["role"], added["model"]), ("r17", "gate", "m"))
 
   def test_RelayRolesApply_Replace_FromAnotherProject(self) -> None:
     source = self.with_matrix()
@@ -2105,9 +1978,9 @@ class RelayRolesApplyTests(RelayRolesCase):
     data = self.matrix(target)
     self.assertEqual(self.bare(data["rows"]), self.bare(rows))
     self.assertEqual(self.bare(data["rules"]), self.bare(rules))
-    self.assertEqual([r["id"] for r in data["rows"]], [f"r{n}" for n in range(21, 21 + len(rows))])
-    self.assertEqual([r["id"] for r in data["rules"]], [f"u{n}" for n in range(10, 10 + len(rules))])
-    self.assertEqual((data["next_row"], data["next_rule"]), (21 + len(rows), 10 + len(rules)))
+    self.assertEqual([r["id"] for r in data["rows"]], [f"r{n}" for n in range(17, 17 + len(rows))])
+    self.assertEqual([r["id"] for r in data["rules"]], [f"u{n}" for n in range(12, 12 + len(rules))])
+    self.assertEqual((data["next_row"], data["next_rule"]), (17 + len(rows), 12 + len(rules)))
     # The source project is untouched by being read.
     self.assertEqual(self.shown(source)[:2], (rows, rules))
 
@@ -2120,7 +1993,7 @@ class RelayRolesApplyTests(RelayRolesCase):
     }})
     self.assertEqual(code, 0, err)
     lines = out.splitlines()
-    self.assertEqual(lines[:4], ["replace: 3 steps", "set r9", "added r21", "moved u2"])
+    self.assertEqual(lines[:4], ["replace: 3 steps", "set r1", "added r17", "moved u2"])
     self.assertIn(self.revision(repo), lines[-1])
     rows, rules, _ = self.shown(repo)
     code, out, err = self.apply(repo, {"replace": {"rows": rows, "rules": rules}})
@@ -2138,7 +2011,7 @@ class RelayRolesApplyTests(RelayRolesCase):
     self.assertEqual(self.snapshot(repo), before)
     code, out, err = self.apply(repo, change_set, "--render", "--strict")
     self.assertEqual(code, 0, err)
-    self.assertEqual(self.ids(repo)[0], "r21")  # the failed run did not use the id
+    self.assertEqual(self.ids(repo)[0], "r17")  # the failed run did not use the id
 
 
 class RelayRolesLegacyTests(RelayRolesCase):
@@ -2212,7 +2085,7 @@ class RelayRolesLegacyTests(RelayRolesCase):
 
 class RelayRolesRecommendTests(RelayRolesCase):
   def remove_implementers(self, repo: support.TempRepo) -> None:
-    for row_id in ("r1", "r2", "r3", "r4", "r8", "r9", "r12", "r13", "r14", "r15", "r16", "r17"):
+    for row_id in ("r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9"):
       self.ok(repo, "relay-roles", "remove", row_id)
 
   def item(self, repo: support.TempRepo, *flags: str) -> str:
@@ -2235,7 +2108,7 @@ class RelayRolesRecommendTests(RelayRolesCase):
   def test_Recommend_Json_ReturnsRoleOrderedRowsAndUnmatched(self) -> None:
     repo = self.with_matrix()
     item = self.item(repo, "--size", "S", "--effort", "1")
-    self.ok(repo, "relay-roles", "remove", "r7")
+    self.ok(repo, "relay-roles", "remove", "r14")
     payload = self.recommend(repo, item)
     self.assertEqual(
       list(payload), ["id", "well_specified", "split", "sliver", "roles", "unmatched"],
@@ -2245,9 +2118,9 @@ class RelayRolesRecommendTests(RelayRolesCase):
     self.assertEqual([r["role"] for r in payload["roles"]], list(roles.ROLE_NAMES))
     self.assertEqual(list(payload["roles"][0]), ["role", "row", "alternatives", "selected_by"])
     rows = {r["id"]: r for r in self.matrix(repo)["rows"]}
-    self.assertEqual(payload["roles"][0]["row"], rows["r9"])
-    self.assertEqual(payload["roles"][1]["row"], rows["r18"])
-    self.assertEqual(payload["roles"][2]["row"], rows["r19"])
+    self.assertEqual(payload["roles"][0]["row"], rows["r7"])
+    self.assertEqual(payload["roles"][1]["row"], rows["r10"])
+    self.assertEqual(payload["roles"][2]["row"], rows["r13"])
     self.assertIsNone(payload["roles"][3]["row"])
     self.assertEqual(payload["unmatched"], ["architect"])
 
@@ -2257,14 +2130,14 @@ class RelayRolesRecommendTests(RelayRolesCase):
     sliver = self.item(repo, "--size", "S", "--effort", "1", "--parent", parent)
     got = self.recommend(repo, sliver)
     self.assertIs(got["sliver"], True)
-    self.assertEqual(got["roles"][0]["row"]["id"], "r9")  # sol leads every slice
+    self.assertEqual(got["roles"][0]["row"]["id"], "r1")  # the sliver row leads a sliver
     alternatives = {r["id"]: r for r in got["roles"][0]["alternatives"]}
-    self.assertEqual(list(alternatives), ["r14", "r15", "r8", "r1", "r3"])
-    self.assertEqual(alternatives["r8"]["note"], "per sliver; fallback when Codex is out")
+    self.assertEqual(list(alternatives), ["r2", "r3"])
+    self.assertEqual(alternatives["r2"]["note"], "per sliver, second choice")
     whole = self.recommend(repo, parent)
     self.assertIs(whole["sliver"], False)
-    self.assertEqual(whole["roles"][0]["row"]["id"], "r9")
-    self.assertEqual([r["id"] for r in whole["roles"][0]["alternatives"]], ["r13", "r1", "r3"])
+    self.assertEqual(whole["roles"][0]["row"]["id"], "r7")
+    self.assertEqual([r["id"] for r in whole["roles"][0]["alternatives"]], ["r8", "r9"])
 
   def test_Recommend_Json_NothingUnmatched_ListsNone(self) -> None:
     repo = self.with_matrix()
@@ -2272,14 +2145,13 @@ class RelayRolesRecommendTests(RelayRolesCase):
     item = self.item(repo, "--size", "L")
     payload = self.recommend(repo, item, ws="no")
     self.assertEqual(payload["unmatched"], [])
-    self.assertEqual(payload["roles"][0]["row"]["id"], "r9")
-    self.assertEqual(payload["roles"][3]["row"]["id"], "r20")
+    self.assertEqual(payload["roles"][0]["row"]["id"], "r8")
+    self.assertEqual(payload["roles"][3]["row"]["id"], "r14")
 
   def test_Recommend_Lean_KeepsTheShapeWhenRolesAreUnmatched(self) -> None:
     repo = self.with_matrix()
     # Leave only the sliver and split-part rows, which an ordinary whole slice never matches.
-    for row_id in ("r1", "r2", "r3", "r4", "r5", "r6", "r7", "r9", "r10", "r11", "r12", "r13",
-                   "r18", "r19", "r20"):
+    for row_id in ("r7", "r8", "r9", "r10", "r11", "r12", "r13", "r14", "r15", "r16"):
       self.ok(repo, "relay-roles", "remove", row_id)
     item = self.item(repo)
     payload = json.loads(self.ok(
@@ -2306,19 +2178,19 @@ class RelayRolesRecommendTests(RelayRolesCase):
       repo, "relay-roles", "recommend", item, "--well-specified", "yes", "--split", "no",
     ).splitlines()
     self.assertEqual(lines[:8], [
-      "implementer  r9  Codex  OpenAI  gpt-6.1-sol  medium  [matrix_order]",
-      "  alternative  r13  Codex  OpenAI  gpt-6.1-terra  high",
-      "  alternative  r1  Claude Code  Claude  haiku  xhigh",
-      "  alternative  r3  Claude Code  Claude  sonnet  high",
-      "reviewer  r18  Grok  xAI  grok-4.7  medium  [matrix_order]",
-      "  alternative  r5  Claude Code  Claude  opus  medium",
-      "gate  r19  Grok  xAI  grok-4.7  medium  [matrix_order]",
-      "  alternative  r6  Claude Code  Claude  opus  medium",
+      "implementer  r7  Claude Code  Claude  haiku  high  [matrix_order]",
+      "  alternative  r8  Codex  OpenAI  gpt-6.1-terra  high",
+      "  alternative  r9  Claude Code  Claude  sonnet  high",
+      "reviewer  r10  Claude Code  Claude  opus  medium  [matrix_order]",
+      "  alternative  r11  Claude Code  Claude  opus  medium",
+      "  alternative  r12  Claude Code  Claude  sonnet  medium",
+      "gate  r13  Claude Code  Claude  opus  medium  [matrix_order]",
+      "architect  (no matching row)",
     ])
     self.assertEqual(lines[-3:], [
       "architect  (no matching row)",
-      "orchestrator  r10  Claude Code  Claude  opus  high  [matrix_order]",
-      "  alternative  r11  Codex  OpenAI  gpt-6.1-sol  high",
+      "orchestrator  r15  Claude Code  Claude  opus  high  [matrix_order]",
+      "  alternative  r16  Codex  OpenAI  gpt-6.1-sol  high",
     ])
     self.assertEqual(len([line for line in lines if not line.startswith(" ")]), 5)
 
@@ -2330,7 +2202,7 @@ class RelayRolesRecommendTests(RelayRolesCase):
     line = self.ok(
       repo, "relay-roles", "recommend", item, "--well-specified", "yes", "--split", "no",
     ).splitlines()[0]
-    self.assertEqual(line, "implementer  r21  -  -  whole  -  [matrix_order]")
+    self.assertEqual(line, "implementer  r17  -  -  whole  -  [matrix_order]")
 
   def test_Recommend_FlagsMissing_AreUsageErrors(self) -> None:
     repo = self.with_matrix()
@@ -2412,20 +2284,20 @@ class RelayRolesRecommendTests(RelayRolesCase):
     self.assertIs(part["roles"][0]["row"]["when"]["split"], True)
     whole = self.recommend(repo, item, split="no")
     self.assertEqual(whole["roles"][0]["row"]["model"], "whole")
-    self.ok(repo, "relay-roles", "remove", "r22")
+    self.ok(repo, "relay-roles", "remove", "r18")
     self.assertEqual(self.recommend(repo, item, split="yes")["roles"][0]["row"], None)
 
   def test_Recommend_ItemScores_SelectRowsByImportanceAndUrgency(self) -> None:
     repo = self.with_matrix()
     self.ok(repo, "relay-roles", "add", "--role", "gate", "--importance", "3", "--urgency", "3", "--model", "hot")
-    self.ok(repo, "relay-roles", "move", "r21", "--before", "r19")
+    self.ok(repo, "relay-roles", "move", "r17", "--before", "r13")
     hot = self.item(repo, "--importance", "3", "--urgency", "3")
     calm = self.item(repo, "--importance", "3", "--urgency", "1")
     self.assertEqual(self.recommend(repo, hot)["roles"][2]["row"]["model"], "hot")
-    self.assertEqual(self.recommend(repo, calm)["roles"][2]["row"]["id"], "r19")
+    self.assertEqual(self.recommend(repo, calm)["roles"][2]["row"]["id"], "r13")
 
   def lineup(self) -> tuple[support.TempRepo, str]:
-    """The fresh example: Codex sol, Grok reviewer and gate, the Claude orchestrator (r10)."""
+    """The fresh example: haiku implementers, Claude reviewer, gate and orchestrator (r15)."""
     repo = self.with_matrix()
     return repo, self.item(repo, "--size", "S", "--effort", "1")
 
@@ -2442,44 +2314,44 @@ class RelayRolesRecommendTests(RelayRolesCase):
     repo, item = self.lineup()
     payload = self.lineup_cli(repo, item)
     self.assertEqual(self.picks(payload), {
-      "implementer": ("r9", "matrix_order"), "reviewer": ("r18", "matrix_order"),
-      "gate": ("r19", "matrix_order"), "architect": (None, "unmatched"),
-      "orchestrator": ("r10", "matrix_order"),
+      "implementer": ("r7", "matrix_order"), "reviewer": ("r10", "matrix_order"),
+      "gate": ("r13", "matrix_order"), "architect": (None, "unmatched"),
+      "orchestrator": ("r15", "matrix_order"),
     })
     self.assertEqual([r["role"] for r in payload["roles"]], list(roles.ROLE_NAMES))
     self.assertEqual(payload["unmatched"], ["architect"])
     rows = {r["id"]: r for r in self.matrix(repo)["rows"]}
     implementer = payload["roles"][0]
-    self.assertEqual([r["id"] for r in implementer["alternatives"]], ["r13", "r1", "r3"])
-    self.assertEqual(implementer["alternatives"][1], rows["r1"])  # full row objects
-    self.assertEqual([r["id"] for r in payload["roles"][4]["alternatives"]], ["r11"])
+    self.assertEqual([r["id"] for r in implementer["alternatives"]], ["r8", "r9"])
+    self.assertEqual(implementer["alternatives"][1], rows["r9"])  # full row objects
+    self.assertEqual([r["id"] for r in payload["roles"][4]["alternatives"]], ["r16"])
     self.assertEqual(payload["roles"][3]["alternatives"], [])
-    self.assertEqual([r["id"] for r in payload["roles"][1]["alternatives"]], ["r5"])
-    self.assertEqual([r["id"] for r in payload["roles"][2]["alternatives"]], ["r6"])
+    self.assertEqual([r["id"] for r in payload["roles"][1]["alternatives"]], ["r11", "r12"])
+    self.assertEqual([r["id"] for r in payload["roles"][2]["alternatives"]], [])
 
   def test_Recommend_PreferAgent_SelectsThatAgentsRowsAndKeepsOtherRolesInOrder(self) -> None:
     repo, item = self.lineup()
     payload = self.lineup_cli(repo, item, "--prefer-agent", " codex ")
     self.assertEqual(self.picks(payload), {
-      "implementer": ("r9", "preferred_agent"), "reviewer": ("r18", "matrix_order"),
-      "gate": ("r19", "matrix_order"), "architect": (None, "unmatched"),
-      "orchestrator": ("r11", "preferred_agent"),
+      "implementer": ("r8", "preferred_agent"), "reviewer": ("r10", "matrix_order"),
+      "gate": ("r13", "matrix_order"), "architect": (None, "unmatched"),
+      "orchestrator": ("r16", "preferred_agent"),
     })
-    self.assertEqual(payload["roles"][0]["row"]["model"], "gpt-6.1-sol")
-    self.assertEqual(payload["roles"][0]["row"]["reasoning"], "medium")
-    self.assertEqual([r["id"] for r in payload["roles"][0]["alternatives"]], ["r13", "r1", "r3"])
+    self.assertEqual(payload["roles"][0]["row"]["model"], "gpt-6.1-terra")
+    self.assertEqual(payload["roles"][0]["row"]["reasoning"], "high")
+    self.assertEqual([r["id"] for r in payload["roles"][0]["alternatives"]], ["r7", "r9"])
     self.assertEqual(payload["roles"][0]["row"]["agent"], "Codex")  # the row's own text
 
   def test_Recommend_Select_WinsOverPreferenceAndRepeatsPerRole(self) -> None:
     repo, item = self.lineup()
     payload = self.lineup_cli(
-      repo, item, "--prefer-agent", "Codex", "--select", "implementer=r3", "--select", "orchestrator=r10",
+      repo, item, "--prefer-agent", "Codex", "--select", "implementer=r9", "--select", "orchestrator=r15",
     )
     got = self.picks(payload)
-    self.assertEqual(got["implementer"], ("r3", "override"))
-    self.assertEqual(got["orchestrator"], ("r10", "override"))
-    self.assertEqual(got["reviewer"], ("r18", "matrix_order"))
-    self.assertEqual([r["id"] for r in payload["roles"][0]["alternatives"]], ["r9", "r13", "r1"])
+    self.assertEqual(got["implementer"], ("r9", "override"))
+    self.assertEqual(got["orchestrator"], ("r15", "override"))
+    self.assertEqual(got["reviewer"], ("r10", "matrix_order"))
+    self.assertEqual([r["id"] for r in payload["roles"][0]["alternatives"]], ["r7", "r8"])
     self.assertEqual(self.picks(self.lineup_cli(repo, item, "--select", "implementer=r9"))["implementer"],
                      ("r9", "override"))
 
@@ -2493,8 +2365,8 @@ class RelayRolesRecommendTests(RelayRolesCase):
       (("--select", "planner=r1"), "bad_role_field", "orchestrator"),
       (("--select", "implementer=r1", "--select", "implementer=r3"), "bad_role_field", "implementer"),
       (("--select", "implementer=r99"), "unknown_role_row", "r99"),
-      (("--select", "implementer=r5"), "bad_role_field", "reviewer"),
-      (("--select", "implementer=r2"), "bad_role_field", "r9, r13, r1, r3"),  # S, effort 2 row
+      (("--select", "implementer=r10"), "bad_role_field", "reviewer"),
+      (("--select", "implementer=r2"), "bad_role_field", "r7, r8, r9"),  # a sliver row
       (("--select", "gate=r1"), "bad_role_field", "gate"),
       (("--prefer-agent", "  "), "bad_role_field", "prefer-agent"),
     )
@@ -2514,12 +2386,12 @@ class RelayRolesRecommendTests(RelayRolesCase):
     payload = json.loads(out)
     architect = payload["roles"][3]
     self.assertEqual(architect, {"role": "architect", "row": None, "alternatives": [], "selected_by": "unmatched"})
-    self.assertEqual([r["id"] for r in payload["roles"][1]["alternatives"]], ["r5"])
+    self.assertEqual([r["id"] for r in payload["roles"][1]["alternatives"]], ["r11", "r12"])
     self.assertEqual(payload["unmatched"], ["architect"])
 
   def test_Recommend_SameInputs_GiveByteIdenticalOutput(self) -> None:
     repo, item = self.lineup()
-    for flags in ((), ("--prefer-agent", "Codex", "--select", "gate=r6")):
+    for flags in ((), ("--prefer-agent", "Codex", "--select", "gate=r13")):
       for extra in ((), ("--json",), ("--json", "--lean")):
         argv = ("relay-roles", "recommend", item, "--well-specified", "yes", "--split", "no", *extra, *flags)
         with self.subTest(argv=argv):
@@ -2536,20 +2408,19 @@ class RelayRolesRecommendTests(RelayRolesCase):
     repo, item = self.lineup()
     lines = self.ok(
       repo, "relay-roles", "recommend", item, "--well-specified", "yes", "--split", "no",
-      "--prefer-agent", "Codex", "--select", "reviewer=r5",
+      "--prefer-agent", "Codex", "--select", "reviewer=r11",
     ).splitlines()
     self.assertEqual(lines, [
-      "implementer  r9  Codex  OpenAI  gpt-6.1-sol  medium  [preferred_agent]",
-      "  alternative  r13  Codex  OpenAI  gpt-6.1-terra  high",
-      "  alternative  r1  Claude Code  Claude  haiku  xhigh",
-      "  alternative  r3  Claude Code  Claude  sonnet  high",
-      "reviewer  r5  Claude Code  Claude  opus  medium  [override]",
-      "  alternative  r18  Grok  xAI  grok-4.7  medium",
-      "gate  r19  Grok  xAI  grok-4.7  medium  [matrix_order]",
-      "  alternative  r6  Claude Code  Claude  opus  medium",
+      "implementer  r8  Codex  OpenAI  gpt-6.1-terra  high  [preferred_agent]",
+      "  alternative  r7  Claude Code  Claude  haiku  high",
+      "  alternative  r9  Claude Code  Claude  sonnet  high",
+      "reviewer  r11  Claude Code  Claude  opus  medium  [override]",
+      "  alternative  r10  Claude Code  Claude  opus  medium",
+      "  alternative  r12  Claude Code  Claude  sonnet  medium",
+      "gate  r13  Claude Code  Claude  opus  medium  [matrix_order]",
       "architect  (no matching row)",
-      "orchestrator  r11  Codex  OpenAI  gpt-6.1-sol  high  [preferred_agent]",
-      "  alternative  r10  Claude Code  Claude  opus  high",
+      "orchestrator  r16  Codex  OpenAI  gpt-6.1-sol  high  [preferred_agent]",
+      "  alternative  r15  Claude Code  Claude  opus  high",
     ])
 
   def test_Recommend_WithFlags_WritesNoStateAndNoHistory(self) -> None:
@@ -2557,7 +2428,7 @@ class RelayRolesRecommendTests(RelayRolesCase):
     before = self.snapshot(repo)
     history = len(repo.state().history())
     with patch("slicer.store.project_lock", side_effect=AssertionError("lock")):
-      self.lineup_cli(repo, item, "--prefer-agent", "Codex", "--select", "implementer=r3")
+      self.lineup_cli(repo, item, "--prefer-agent", "Codex", "--select", "implementer=r9")
       self.ok(repo, "relay-roles", "recommend", item, "--well-specified", "yes", "--split", "no",
               "--prefer-agent", "Codex")
     self.assertEqual(self.snapshot(repo), before)
@@ -2567,12 +2438,12 @@ class RelayRolesRecommendTests(RelayRolesCase):
     repo = self.with_matrix()
     item = self.item(repo, "--size", "S", "--effort", "1")
     current = self.matrix(repo)
-    # A schema 2 file predates the orchestrator rows, so it holds none; the counter stays at 21.
+    # A schema 2 file predates the orchestrator rows, so it holds none; the counter stays at 17.
     v2_rows = [r for r in current["rows"] if r["role"] != "orchestrator"]
     repo.write(JSON, jsonio.dumps(current | {"version": 2, "rows": v2_rows}))
     before = self.snapshot(repo)
     payload = self.recommend(repo, item)
-    self.assertEqual(self.picks(payload)["implementer"], ("r9", "matrix_order"))
+    self.assertEqual(self.picks(payload)["implementer"], ("r7", "matrix_order"))
     self.assertEqual(self.picks(payload)["orchestrator"], (None, "unmatched"))
     self.ok(repo, "relay-roles", "show")
     self.assertEqual(self.snapshot(repo), before)
@@ -2581,9 +2452,7 @@ class RelayRolesRecommendTests(RelayRolesCase):
     after = self.matrix(repo)
     self.assertEqual(after["version"], 3)
     self.assertEqual(
-      [r["id"] for r in after["rows"]],
-      ["r9", "r12", "r13", "r14", "r15", "r16", "r17", "r8", "r1", "r2", "r3", "r4",
-       "r18", "r5", "r19", "r6", "r20", "r7", "r21"],
+      [r["id"] for r in after["rows"]], [f"r{n}" for n in range(1, 15)] + ["r17"],
     )
 
   def test_Recommend_FutureVersionMatrix_IsRefused(self) -> None:
@@ -2601,20 +2470,20 @@ class RelayRolesRecommendTests(RelayRolesCase):
       repo, "relay-roles", "add", "--role", "orchestrator", "--agent", "Claude Code",
       "--vendor", "Claude", "--model", "opus", "--reasoning", "high", "--size", "M", "--json", "--render",
     ))
-    self.assertEqual((added["id"], added["role"]), ("r21", "orchestrator"))
+    self.assertEqual((added["id"], added["role"]), ("r17", "orchestrator"))
     self.ok(repo, "relay-roles", "set", added["id"], "--model", "sonnet", "--reasoning", "xhigh", "--render")
     shown = json.loads(self.ok(repo, "relay-roles", "show", "--json"))
-    row = next(r for r in shown["rows"] if r["id"] == "r21")
+    row = next(r for r in shown["rows"] if r["id"] == "r17")
     self.assertEqual((row["role"], row["model"], row["reasoning"], row["when"]["size"]),
                      ("orchestrator", "sonnet", "xhigh", ["M"]))
-    self.assertIn("| r21 | Orchestrator | size M | Claude Code | Claude | sonnet | xhigh | - |",
+    self.assertIn("| r17 | Orchestrator | size M | Claude Code | Claude | sonnet | xhigh | - |",
                   self.ok(repo, "relay-roles", "show"))
     # Matrix order: moved above the default orchestrator, the M-only row is the first match for an M slice.
-    self.ok(repo, "relay-roles", "move", added["id"], "--before", "r10")
+    self.ok(repo, "relay-roles", "move", added["id"], "--before", "r15")
     item = self.item(repo, "--size", "M")
-    self.assertEqual(self.picks(self.recommend(repo, item))["orchestrator"], ("r21", "matrix_order"))
+    self.assertEqual(self.picks(self.recommend(repo, item))["orchestrator"], ("r17", "matrix_order"))
     small = self.item(repo, "--size", "S", "--effort", "1")
-    self.assertEqual(self.picks(self.recommend(repo, small))["orchestrator"], ("r10", "matrix_order"))
+    self.assertEqual(self.picks(self.recommend(repo, small))["orchestrator"], ("r15", "matrix_order"))
     self.ok(repo, "relay-roles", "set", "r1", "--role", "orchestrator", "--render")
     self.assertEqual(self.row_of(self.matrix(repo), "r1")["role"], "orchestrator")
     self.ok(repo, "relay-roles", "set", "r1", "--role", "implementer", "--render")
@@ -2630,14 +2499,14 @@ class RelayRolesRecommendTests(RelayRolesCase):
     payload = self.recommend(repo, item)
     self.assertEqual(payload["unmatched"], ["architect"])
     self.assertEqual(self.picks(payload), {
-      "implementer": ("r9", "matrix_order"), "reviewer": ("r18", "matrix_order"),
-      "gate": ("r19", "matrix_order"), "architect": (None, "unmatched"),
-      "orchestrator": ("r10", "matrix_order"),
+      "implementer": ("r7", "matrix_order"), "reviewer": ("r10", "matrix_order"),
+      "gate": ("r13", "matrix_order"), "architect": (None, "unmatched"),
+      "orchestrator": ("r15", "matrix_order"),
     })
     picked = [r["row"] for r in payload["roles"] if r["row"]]
-    self.assertEqual([row["agent"] for row in picked], ["Codex", "Grok", "Grok", "Claude Code"])
-    self.assertEqual([r["id"] for r in payload["roles"][0]["alternatives"]], ["r13", "r1", "r3"])
-    self.assertEqual([r["id"] for r in payload["roles"][4]["alternatives"]], ["r11"])
+    self.assertEqual([row["agent"] for row in picked], ["Claude Code"] * 4)
+    self.assertEqual([r["id"] for r in payload["roles"][0]["alternatives"]], ["r8", "r9"])
+    self.assertEqual([r["id"] for r in payload["roles"][4]["alternatives"]], ["r16"])
 
   def test_RelayRolesRecommend_FreshExampleSizeL_ResolvesEveryRole(self) -> None:
     repo = self.with_matrix()
@@ -2645,26 +2514,24 @@ class RelayRolesRecommendTests(RelayRolesCase):
     payload = self.recommend(repo, item)
     self.assertEqual(payload["unmatched"], [])
     self.assertEqual(self.picks(payload), {
-      "implementer": ("r9", "matrix_order"), "reviewer": ("r18", "matrix_order"),
-      "gate": ("r19", "matrix_order"), "architect": ("r20", "matrix_order"),
-      "orchestrator": ("r10", "matrix_order"),
+      "implementer": ("r7", "matrix_order"), "reviewer": ("r10", "matrix_order"),
+      "gate": ("r13", "matrix_order"), "architect": ("r14", "matrix_order"),
+      "orchestrator": ("r15", "matrix_order"),
     })
     picked = [r["row"] for r in payload["roles"]]
-    self.assertEqual(
-      [row["agent"] for row in picked], ["Codex", "Grok", "Grok", "Grok", "Claude Code"],
-    )
+    self.assertEqual([row["agent"] for row in picked], ["Claude Code"] * 5)
 
   def test_RelayRolesRecommend_FreshExamplePreferCodex_PicksCodexRows(self) -> None:
     repo = self.with_matrix()
     item = self.item(repo, "--size", "L", "--effort", "1")
     payload = self.lineup_cli(repo, item, "--prefer-agent", "Codex")
     self.assertEqual(self.picks(payload), {
-      "implementer": ("r9", "preferred_agent"), "reviewer": ("r18", "matrix_order"),
-      "gate": ("r19", "matrix_order"), "architect": ("r20", "matrix_order"),
-      "orchestrator": ("r11", "preferred_agent"),
+      "implementer": ("r8", "preferred_agent"), "reviewer": ("r10", "matrix_order"),
+      "gate": ("r13", "matrix_order"), "architect": ("r14", "matrix_order"),
+      "orchestrator": ("r16", "preferred_agent"),
     })
-    self.assertEqual([r["id"] for r in payload["roles"][0]["alternatives"]], ["r3"])
-    self.assertEqual([r["id"] for r in payload["roles"][4]["alternatives"]], ["r10"])
+    self.assertEqual([r["id"] for r in payload["roles"][0]["alternatives"]], ["r7", "r9"])
+    self.assertEqual([r["id"] for r in payload["roles"][4]["alternatives"]], ["r15"])
 
 
 class AiRelayJsonTests(RelayRolesCase):
