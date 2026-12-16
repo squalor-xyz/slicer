@@ -1,0 +1,39 @@
+{
+  "id": "s633",
+  "title": "have the Files resolution report the golden path that the Go helper reads",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261214-050842-058a2d5f, project ork, item S1876:\n\nhave the Files resolution report the golden path that the Go helper reads\n\nEvidence: Files lists internal/tui/testdata/golden/ as missing; internal/tui/golden_test.go:150 reads ../../testdata/golden, which is the repo root testdata/golden/."
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

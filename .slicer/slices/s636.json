@@ -1,0 +1,39 @@
+{
+  "id": "s636",
+  "title": "warn when a slice Check `-run` pattern matches no test that the slice names or changes",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The reviewer reported this as tool feedback (deterministic-check) on slicer in ork run ork-20261214-050448-4afdecee, project ork, item S1898:\n\nwarn when a slice Check `-run` pattern matches no test that the slice names or changes\n\nEvidence: the pattern 'TestAutoPass|TestSpecAhead|TestProjectSet' misses every TestProjectsSet* test; the cli package ran in 0.006s"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

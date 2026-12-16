@@ -1,0 +1,39 @@
+{
+  "id": "s638",
+  "title": "skip proto/Cargo.toml and [HUMAN CHECK] warnings for slices that do not own them",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261215-045149-a39eeec9, project ainal, item S12:\n\nskip proto/Cargo.toml and [HUMAN CHECK] warnings for slices that do not own them\n\nEvidence: slicer check warnings for S17, S18, S14, S15, S22, S24, S25 flagged Check lines that reference files or text not in the tree"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

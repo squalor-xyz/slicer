@@ -1,0 +1,39 @@
+{
+  "id": "s656",
+  "title": "have `slicer refs` not report a correct line anchor as moved or gone because a nearby backticked name is absent from the cited lines",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The spec-check reported this as tool feedback (friction) on slicer in spec check of S27, project ainal, item S27:\n\nhave `slicer refs` not report a correct line anchor as moved or gone because a nearby backticked name is absent from the cited lines\n\nEvidence: it reported S27 `proto/GRAMMAR.md:184-187` as moved to 135-138, but Grep shows E0017, E0018 and E0020 at lines 184, 185 and 187; it also reported `:120` as symbol_gone, but line 120 holds the cited `get` rule"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

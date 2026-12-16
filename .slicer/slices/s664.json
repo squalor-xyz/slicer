@@ -1,0 +1,39 @@
+{
+  "id": "s664",
+  "title": "slicer check could print only warnings for the slice under work, or a count, instead of about 50KB of warnings for other slices",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261216-040328-50f936d8, project ork, item S1963:\n\nslicer check could print only warnings for the slice under work, or a count, instead of about 50KB of warnings for other slices\n\nEvidence: slicer check output for S1963 was 49.8KB in round 2, nearly all warn lines for unrelated slices"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

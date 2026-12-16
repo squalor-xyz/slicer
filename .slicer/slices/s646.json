@@ -1,0 +1,39 @@
+{
+  "id": "s646",
+  "title": "add a summary-only or filtered mode to slicer check, which printed 49.7KB of warnings for other slices",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261215-151848-3472f524, project ork, item S1801:\n\nadd a summary-only or filtered mode to slicer check, which printed 49.7KB of warnings for other slices\n\nEvidence: slicer check output exceeded the tool output limit and was saved to a file outside the worktree; the slice's own result was not visible in the preview"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

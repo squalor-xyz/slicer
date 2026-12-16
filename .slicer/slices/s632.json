@@ -1,0 +1,39 @@
+{
+  "id": "s632",
+  "title": "either add a `slicer changelog check ID` subcommand or stop spec templates from listing it as a Check line",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The reviewer reported this as tool feedback (friction) on slicer in ork run ork-20261213-204843-fed64f52, project ork, item S1880:\n\neither add a `slicer changelog check ID` subcommand or stop spec templates from listing it as a Check line\n\nEvidence: S1880 Check lists `slicer changelog check S1880`; the implementer got `invalid choice: 'check' (choose from 'add', 'assemble', 'import')`"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

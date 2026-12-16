@@ -3727,3 +3727,97 @@
 {"when": "2026-12-13T06:23:26Z", "item": "s628", "action": "edit", "from": "", "to": "", "note": "Failing tests"}
 {"when": "2026-12-13T06:23:41Z", "item": "s628", "action": "note", "from": "", "to": "", "note": "Land only after slicer-go S123 (retire parity harness) lands", "by": "Jon Robbins"}
 {"when": "2026-12-13T06:37:56Z", "item": "s628", "action": "edit", "from": "", "to": "", "note": "Files"}
+{"when": "2026-12-13T15:36:57Z", "item": "s629", "action": "add", "from": "", "to": "open", "note": "when a slice adds a `check` warning, flag parity scenario fixtures that would trigger it and are not listed in Files"}
+{"when": "2026-12-13T15:36:57Z", "item": "s629", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-13T17:19:00Z", "item": "s630", "action": "add", "from": "", "to": "open", "note": "state in the Implement section that a missing size is nil or empty text, since loaded items hold an empty text"}
+{"when": "2026-12-13T17:19:00Z", "item": "s630", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-13T18:07:46Z", "item": "s631", "action": "add", "from": "", "to": "open", "note": "warn when a Check line's go test -run pattern matches no test in the tree and none named in the slice"}
+{"when": "2026-12-13T18:07:46Z", "item": "s631", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-13T21:27:54Z", "item": "s632", "action": "add", "from": "", "to": "open", "note": "either add a `slicer changelog check ID` subcommand or stop spec templates from listing it as a Check line"}
+{"when": "2026-12-13T21:27:54Z", "item": "s632", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-14T05:16:55Z", "item": "s633", "action": "add", "from": "", "to": "open", "note": "have the Files resolution report the golden path that the Go helper reads"}
+{"when": "2026-12-14T05:16:56Z", "item": "s633", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-14T05:37:58Z", "item": "s634", "action": "add", "from": "", "to": "open", "note": "warn at slicer check when a slice Files path names a directory that does not exist in the tree"}
+{"when": "2026-12-14T05:37:58Z", "item": "s634", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-14T05:53:16Z", "item": "s635", "action": "add", "from": "", "to": "open", "note": "the slice Check line names `slicer changelog check`, which does not exist here (changelog subcommands are add, assemble, import); name a real command or drop the line"}
+{"when": "2026-12-14T05:53:16Z", "item": "s635", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-14T05:58:34Z", "item": "s636", "action": "add", "from": "", "to": "open", "note": "warn when a slice Check `-run` pattern matches no test that the slice names or changes"}
+{"when": "2026-12-14T05:58:34Z", "item": "s636", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-14T05:58:34Z", "item": "s636", "action": "note", "from": "", "to": "", "note": "possible duplicate of s631", "by": "Jon Robbins"}
+{"when": "2026-12-15T04:46:27Z", "item": "s637", "action": "add", "from": "", "to": "open", "note": "`slicer start` regenerates render files and rewrites `.slicer/index.json` and `.slicer/log.jsonl` in the worktree; report those as expected tracking changes in the diff stat"}
+{"when": "2026-12-15T04:46:27Z", "item": "s637", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-15T04:55:34Z", "item": "s638", "action": "add", "from": "", "to": "open", "note": "skip proto/Cargo.toml and [HUMAN CHECK] warnings for slices that do not own them"}
+{"when": "2026-12-15T04:55:34Z", "item": "s638", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-15T12:27:10Z", "item": "s639", "action": "add", "from": "", "to": "open", "note": "skip lines under a Check heading that are marked [HUMAN CHECK] when checking commands, or accept them as manual checks"}
+{"when": "2026-12-15T12:27:10Z", "item": "s639", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-15T12:30:39Z", "item": "s640", "action": "add", "from": "", "to": "open", "note": "Check a slice's Failing tests names against the current renderViews before the slice reaches an implementer"}
+{"when": "2026-12-15T12:30:39Z", "item": "s640", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-15T12:56:11Z", "item": "s641", "action": "add", "from": "", "to": "open", "note": "let `[HUMAN CHECK]` lines in a Check section be skipped by the command-shape warning"}
+{"when": "2026-12-15T12:56:11Z", "item": "s641", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-15T13:45:09Z", "item": "s642", "action": "add", "from": "", "to": "open", "note": "slicer check prints a summary line with its exit status and lists only warnings that touch the slice being checked"}
+{"when": "2026-12-15T13:45:09Z", "item": "s642", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-15T13:51:14Z", "item": "s643", "action": "add", "from": "", "to": "open", "note": "slicer check could print only the warnings for the named item, or a count of warnings for other items"}
+{"when": "2026-12-15T13:51:14Z", "item": "s643", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-15T14:43:23Z", "item": "s644", "action": "add", "from": "", "to": "open", "note": "end `slicer check` output with a summary line (error count, warning count, exit status) so the result reads without scanning every warning"}
+{"when": "2026-12-15T14:43:23Z", "item": "s644", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-15T14:51:34Z", "item": "s645", "action": "add", "from": "", "to": "open", "note": "let `slicer check` take a slice id and print only that slice's warnings, plus a count of the rest"}
+{"when": "2026-12-15T14:51:34Z", "item": "s645", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-15T15:27:04Z", "item": "s646", "action": "add", "from": "", "to": "open", "note": "add a summary-only or filtered mode to slicer check, which printed 49.7KB of warnings for other slices"}
+{"when": "2026-12-15T15:27:05Z", "item": "s646", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-15T16:25:52Z", "item": "s647", "action": "add", "from": "", "to": "open", "note": "give slicer check a per-slice filter or a summary-only mode"}
+{"when": "2026-12-15T16:25:52Z", "item": "s647", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-15T16:29:21Z", "item": "s648", "action": "add", "from": "", "to": "open", "note": "add a --slice ID filter to slicer check output, or cap its warning list"}
+{"when": "2026-12-15T16:29:21Z", "item": "s648", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-15T16:57:17Z", "item": "s649", "action": "add", "from": "", "to": "open", "note": "add a filter to slicer check that prints only the problems and warnings for one item"}
+{"when": "2026-12-15T16:57:17Z", "item": "s649", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-15T17:08:49Z", "item": "s650", "action": "add", "from": "", "to": "open", "note": "make `slicer check` print only the summary and errors by default, with warnings behind a flag"}
+{"when": "2026-12-15T17:08:49Z", "item": "s650", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-15T17:31:07Z", "item": "s651", "action": "add", "from": "", "to": "open", "note": "give slicer check a filter or a per-slice summary so one slice's warnings can be read without a pipe"}
+{"when": "2026-12-15T17:31:08Z", "item": "s651", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-15T17:31:08Z", "item": "s651", "action": "note", "from": "", "to": "", "note": "possible duplicate of s647", "by": "Jon Robbins"}
+{"when": "2026-12-15T18:07:21Z", "item": "s652", "action": "add", "from": "", "to": "open", "note": "slicer check could print only errors and a warning count, or summarise warnings per slice"}
+{"when": "2026-12-15T18:07:21Z", "item": "s652", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-15T18:45:28Z", "item": "s653", "action": "add", "from": "", "to": "open", "note": "have `slicer check` accept a slice filter, or print only the findings for the named slice plus a final exit status"}
+{"when": "2026-12-15T18:45:28Z", "item": "s653", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-15T18:52:50Z", "item": "s654", "action": "add", "from": "", "to": "open", "note": "`slicer start` should not regenerate unrelated render files such as slices/S27.md, or should list them in its output"}
+{"when": "2026-12-15T18:52:50Z", "item": "s654", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-15T19:20:26Z", "item": "s655", "action": "add", "from": "", "to": "open", "note": "slicer check lists warnings for every item (about 50 KB here); scope the warnings to the checked slice or cap them"}
+{"when": "2026-12-15T19:20:26Z", "item": "s655", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-15T19:40:13Z", "item": "s656", "action": "add", "from": "", "to": "open", "note": "have `slicer refs` not report a correct line anchor as moved or gone because a nearby backticked name is absent from the cited lines"}
+{"when": "2026-12-15T19:40:13Z", "item": "s656", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-15T19:51:56Z", "item": "s657", "action": "add", "from": "", "to": "open", "note": "have `slicer refs` resolve `../REPO/PATH` file references, or report them as outside the project rather than missing"}
+{"when": "2026-12-15T19:51:56Z", "item": "s657", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-15T20:04:36Z", "item": "s658", "action": "add", "from": "", "to": "open", "note": "`slicer refs` should not bind a nearby backticked name to a file anchor when the text does not say the name is in that file"}
+{"when": "2026-12-15T20:04:36Z", "item": "s658", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-15T20:22:14Z", "item": "s659", "action": "add", "from": "", "to": "open", "note": "have `slicer refs` resolve a file reference in a cross-repo step against the sibling repo named in Files, or mark it as not checked"}
+{"when": "2026-12-15T20:22:15Z", "item": "s659", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-15T21:03:45Z", "item": "s660", "action": "add", "from": "", "to": "open", "note": "have `slicer refs` resolve `../REPO/PATH` references, or report them as outside the root instead of `missing_file`"}
+{"when": "2026-12-15T21:03:46Z", "item": "s660", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-15T21:03:46Z", "item": "s660", "action": "note", "from": "", "to": "", "note": "possible duplicate of s657", "by": "Jon Robbins"}
+{"when": "2026-12-15T21:19:09Z", "item": "s661", "action": "add", "from": "", "to": "open", "note": "in `slicer refs`, do not report an anchor as moved only because nearby backticked text also appears elsewhere in the file"}
+{"when": "2026-12-15T21:19:09Z", "item": "s661", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-15T21:32:40Z", "item": "s662", "action": "add", "from": "", "to": "open", "note": "let slicer check --json name only the warnings of the slice under check"}
+{"when": "2026-12-15T21:32:41Z", "item": "s662", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-15T22:08:10Z", "item": "s657", "action": "note", "from": "", "to": "", "note": "repeat tool feedback (friction) from spec-check in spec chec", "by": "Jon Robbins"}
+{"when": "2026-12-16T04:03:26Z", "item": "s663", "action": "add", "from": "", "to": "open", "note": "in `slicer refs`, do not report a line anchor as moved to a struct field just because a nearby backticked word matches its JSON tag"}
+{"when": "2026-12-16T04:03:26Z", "item": "s663", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-16T04:13:55Z", "item": "s643", "action": "note", "from": "", "to": "", "note": "repeat tool feedback (friction) from implementer in ork run ", "by": "Jon Robbins"}
+{"when": "2026-12-16T04:29:48Z", "item": "s664", "action": "add", "from": "", "to": "open", "note": "slicer check could print only warnings for the slice under work, or a count, instead of about 50KB of warnings for other slices"}
+{"when": "2026-12-16T04:29:48Z", "item": "s664", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-16T05:16:36Z", "item": "s660", "action": "note", "from": "", "to": "", "note": "repeat tool feedback (friction) from spec-check in spec chec", "by": "Jon Robbins"}
+{"when": "2026-12-16T06:21:42Z", "item": "s645", "action": "note", "from": "", "to": "", "note": "repeat tool feedback (friction) from implementer in ork run ", "by": "Jon Robbins"}
+{"when": "2026-12-16T07:07:49Z", "item": "s660", "action": "note", "from": "", "to": "", "note": "repeat tool feedback (friction) from spec-check in spec chec", "by": "Jon Robbins"}
+{"when": "2026-12-16T13:03:32Z", "item": "s665", "action": "add", "from": "", "to": "open", "note": "give `slicer check` an item filter or an errors-only flag"}
+{"when": "2026-12-16T13:03:32Z", "item": "s665", "action": "promote", "from": "", "to": "", "note": ""}
+{"when": "2026-12-16T13:25:29Z", "item": "s627", "action": "edit", "from": "", "to": "", "note": "Why"}
+{"when": "2026-12-16T13:25:30Z", "item": "s627", "action": "edit", "from": "", "to": "", "note": "Implement"}
+{"when": "2026-12-16T13:25:30Z", "item": "s627", "action": "edit", "from": "", "to": "", "note": "Check"}
+{"when": "2026-12-16T13:25:30Z", "item": "s627", "action": "edit", "from": "", "to": "", "note": "Git"}
+{"when": "2026-12-16T13:25:30Z", "item": "s628", "action": "edit", "from": "", "to": "", "note": "Implement"}
+{"when": "2026-12-16T13:25:30Z", "item": "s628", "action": "edit", "from": "", "to": "", "note": "Check"}
+{"when": "2026-12-16T13:25:30Z", "item": "s627", "action": "edit", "from": "", "to": "", "note": "boundary"}
+{"when": "2026-12-16T13:25:31Z", "item": "s627", "action": "set", "from": "", "to": "", "note": "title Wrap slicer-go: exec wrapper, platform wheel builder and a publish workflow triggered by slicer-go's release dispatch→Wrap slicer-go: exec wrapper, platform wheel builder and a tag-triggered publish of the matching slicer-go release; short_title Wrap slicer-go: exec wrapper, platform wheel builder and a publish workflow triggered by slicer-go's release dispatch→Wrap slicer-go: exec wrapper, platform wheel builder and a tag-triggered publish of the matching slicer-go release"}
+{"when": "2026-12-16T13:25:31Z", "item": "s627", "action": "note", "from": "", "to": "", "note": "Owner call (Jon Robbins, slicer-go session 2026-12-16): the ", "by": "Jon Robbins"}
+{"when": "2026-12-16T13:25:31Z", "item": "s628", "action": "note", "from": "", "to": "", "note": "Owner call (Jon Robbins, slicer-go session 2026-12-16): the ", "by": "Jon Robbins"}
+{"when": "2026-12-16T13:25:40Z", "item": "s628", "action": "edit", "from": "", "to": "", "note": "Check"}
+{"when": "2026-12-16T13:31:29Z", "item": "s649", "action": "note", "from": "", "to": "", "note": "repeat tool feedback (friction) from implementer in ork run ", "by": "Jon Robbins"}

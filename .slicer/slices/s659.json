@@ -1,0 +1,39 @@
+{
+  "id": "s659",
+  "title": "have `slicer refs` resolve a file reference in a cross-repo step against the sibling repo named in Files, or mark it as not checked",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The spec-check reported this as tool feedback (friction) on slicer in spec check of S134, project slicer-go, item S134:\n\nhave `slicer refs` resolve a file reference in a cross-repo step against the sibling repo named in Files, or mark it as not checked\n\nEvidence: `slicer refs S134` reported `docs/agents.md:340-362 out_of_range` for a step about the Python repo, and `missing_file` for the `../slicer/...` entries"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

@@ -1,6 +1,6 @@
 {
   "id": "s627",
-  "title": "Wrap slicer-go: exec wrapper, platform wheel builder and a publish workflow triggered by slicer-go's release dispatch",
+  "title": "Wrap slicer-go: exec wrapper, platform wheel builder and a tag-triggered publish of the matching slicer-go release",
   "lead": [],
   "depends_note": null,
   "findings_note": "",
@@ -8,11 +8,11 @@
   "flags": [],
   "trees_note": "",
   "trees_plural": false,
-  "boundary": "Not in this slice: deleting the Python implementation and the install.sh pip shim (child slice); the slicer-go dispatch (slicer-go S122).",
+  "boundary": "Not in this slice: deleting the Python implementation and the install.sh pip shim (child slice).",
   "sections": [
     {
       "heading": "Why",
-      "body": "Owner 2026-12-13 (Jon): the Python slicer becomes a straight passthrough wrapper of slicer-go. Owner call (Jon Robbins, ork session 2026-12-13): a slicer-go release sends a repository_dispatch (event_type slicer-go-release, client_payload version X.Y.Z; slicer-go S122) and this repo then publishes squalor-slicer automatically. The wrapper source and the wheel build live here, superseding the earlier call that they live in slicer-go. The PyPI name stays squalor-slicer, publishing keeps the existing trusted publisher (`.github/workflows/publish.yml`, environment pypi). slicer-go's release archives are slicer_OS_ARCH.tar.gz (zip on Windows) plus SHA256SUMS, attached by hand to its GitHub Release.\n\nSplit: this slice adds the wrapper, the wheel builder and the dispatch-triggered publish. The child slice deletes the Python implementation and makes install.sh a pip shim, after the first wrapper release."
+      "body": "Owner 2026-12-13 (Jon): the Python slicer becomes a straight passthrough wrapper of slicer-go. Owner call 2026-12-16 (Jon Robbins, slicer-go session): this repo tags and deploys the wrapper through its existing release flow; a pushed `v*` tag is the only trigger. This replaces the 2026-12-13 repository_dispatch plan, and slicer-go no longer sends one. The wrapper source and the wheel build live here, superseding the earlier call that they live in slicer-go. The PyPI name stays squalor-slicer, publishing keeps the existing trusted publisher (`.github/workflows/publish.yml`, environment pypi). slicer-go's release archives are slicer_OS_ARCH.tar.gz (zip on Windows) plus SHA256SUMS, attached by hand to its GitHub Release.\n\nSplit: this slice adds the wrapper, the wheel builder and the tag-triggered wrapper publish. The child slice deletes the Python implementation and makes install.sh a pip shim, after the first wrapper release."
     },
     {
       "heading": "Files",
@@ -24,15 +24,15 @@
     },
     {
       "heading": "Implement",
-      "body": "- Python standard library only (zipfile, tarfile, hashlib, base64, csv); no build backend, no new dependency.\n- Wrapper `__main__.py`: main() finds bin/slicer (slicer.exe on Windows) next to the module and calls os.execv(bin, [bin, *sys.argv[1:]]); on Windows subprocess.run and sys.exit with its return code. No argument parsing. `__init__.py` holds only __version__, written by the builder.\n- build_wheels.py with flags version, archives directory and dist directory: verify each slicer_OS_ARCH archive against SHA256SUMS, extract the binary, and write one wheel per Go target with deterministic zip entries (fixed timestamps, sorted names), METADATA (name squalor-slicer, the given version, Requires-Python >=3.11, Apache-2.0), WHEEL (Root-Is-Purelib false, the tag), entry_points.txt, the slicer-go LICENSE and THIRD_PARTY_NOTICES.md from the archive, and RECORD.\n- publish.yml: add the trigger repository_dispatch with type slicer-go-release. On that event: check client_payload version is X.Y.Z, run gh release download vX.Y.Z from squalor-xyz/slicer-go (archives and SHA256SUMS), run the builder, install the linux/amd64 wheel in a venv and check slicer --version prints slicer X.Y.Z, publish dist with pypa/gh-action-pypi-publish in environment pypi, then create GitHub Release vX.Y.Z in this repo with notes linking the slicer-go release. The tag-push path is unchanged until the child slice.\n- RELEASING.md: a slicer-go release now publishes squalor-slicer; describe the dispatch path and the manual token prerequisite on the slicer-go side (S122)."
+      "body": "- Python standard library only (zipfile, tarfile, hashlib, base64, csv); no build backend, no new dependency.\n- Wrapper `__main__.py`: main() finds bin/slicer (slicer.exe on Windows) next to the module and calls os.execv(bin, [bin, *sys.argv[1:]]); on Windows subprocess.run and sys.exit with its return code. No argument parsing. `__init__.py` holds only __version__, written by the builder.\n- build_wheels.py with flags version, archives directory and dist directory: verify each slicer_OS_ARCH archive against SHA256SUMS, extract the binary, and write one wheel per Go target with deterministic zip entries (fixed timestamps, sorted names), METADATA (name squalor-slicer, the given version, Requires-Python >=3.11, Apache-2.0), WHEEL (Root-Is-Purelib false, the tag), entry_points.txt, the slicer-go LICENSE and THIRD_PARTY_NOTICES.md from the archive, and RECORD.\n- publish.yml: keep the `v*` tag push as the only trigger, and keep the test job, the trusted publish and the GitHub Release job with its changelog notes. In the publish job, replace the packaged-version check and `python -m build`: take X.Y.Z from the tag and refuse any other form, run gh release download vX.Y.Z from squalor-xyz/slicer-go (archives and SHA256SUMS; fail if that release does not exist), run the builder, install the linux/amd64 wheel in a venv and check slicer --version prints slicer X.Y.Z, then publish dist with pypa/gh-action-pypi-publish in environment pypi. `src/slicer/__init__.py` stays at 1.24.0 (the parity pin) and no longer sets the released version.\n- RELEASING.md: publish the slicer-go release first, then tag this repo with the same version; the tag must match an existing slicer-go release with its archives and SHA256SUMS attached. Keep the changelog step; drop the step that sets `__version__`. No token is needed."
     },
     {
       "heading": "Check",
-      "body": "Acceptance criteria: a slicer-go-release dispatch with version X.Y.Z builds one checksum-verified platform wheel per Go target at version X.Y.Z, publishes them as squalor-slicer through the trusted publisher, and creates GitHub Release vX.Y.Z; the installed slicer command passes every argument and the exit code through to the bundled binary; no new dependency.\n\n- `python3 -m unittest tests.test_wrapper` exits 0.\n- `python3 -m unittest discover -s tests -t tests` exits 0.\n- `grep -n \"slicer-go-release\" .github/workflows/publish.yml` prints the trigger.\n- `PYTHONPATH=src python3 -m slicer check` passes."
+      "body": "Acceptance criteria: pushing tag vX.Y.Z in this repo builds one checksum-verified platform wheel per Go target at version X.Y.Z, publishes them as squalor-slicer through the trusted publisher, and creates GitHub Release vX.Y.Z; a tag with no matching slicer-go release fails before publishing; the installed slicer command passes every argument and the exit code through to the bundled binary; no new dependency.\n\n- `python3 -m unittest tests.test_wrapper` exits 0.\n- `python3 -m unittest discover -s tests -t tests` exits 0.\n- `grep -n \"repository_dispatch\" .github/workflows/publish.yml` prints nothing.\n- `grep -n \"python -m build\" .github/workflows/publish.yml` prints nothing.\n- `PYTHONPATH=src python3 -m slicer check` passes."
     },
     {
       "heading": "Git",
-      "body": "One commit: `s627: wheel builder, exec wrapper and dispatch-triggered publish`."
+      "body": "One commit: `s627: wheel builder, exec wrapper and tag-triggered publish`."
     }
   ],
   "notes": []

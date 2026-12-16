@@ -1,0 +1,39 @@
+{
+  "id": "s631",
+  "title": "warn when a Check line's go test -run pattern matches no test in the tree and none named in the slice",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The spec-check reported this as tool feedback (deterministic-check) on slicer in spec check of S132, project slicer-go, item S132:\n\nwarn when a Check line's go test -run pattern matches no test in the tree and none named in the slice\n\nEvidence: S132 Check has -run TestPySrc, while the only matching function is TestHarness_PySrc at parity/e2e_test.go:102"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

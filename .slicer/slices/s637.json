@@ -1,0 +1,39 @@
+{
+  "id": "s637",
+  "title": "`slicer start` regenerates render files and rewrites `.slicer/index.json` and `.slicer/log.jsonl` in the worktree; report those as expected tracking changes in the diff stat",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261215-044143-85470e80, project ork, item S1886:\n\n`slicer start` regenerates render files and rewrites `.slicer/index.json` and `.slicer/log.jsonl` in the worktree; report those as expected tracking changes in the diff stat\n\nEvidence: `slicer start S1886 --render --strict` printed \"regenerated stale render files before this write: slices/S1886.md\" and `git status` then listed `.slicer/index.json`, `.slicer/log.jsonl`, `.slicer/render/*`"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

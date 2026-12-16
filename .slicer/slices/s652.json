@@ -1,0 +1,39 @@
+{
+  "id": "s652",
+  "title": "slicer check could print only errors and a warning count, or summarise warnings per slice",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261215-175040-dc19fafb, project ork, item S1808:\n\nslicer check could print only errors and a warning count, or summarise warnings per slice\n\nEvidence: `slicer check --json --lean` printed about 48 KB, most of it one warning per other slice, which made it hard to find any warning on this slice."
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

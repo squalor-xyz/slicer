@@ -1,0 +1,39 @@
+{
+  "id": "s655",
+  "title": "slicer check lists warnings for every item (about 50 KB here); scope the warnings to the checked slice or cap them",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261215-190118-3f7050d9, project ork, item S1816:\n\nslicer check lists warnings for every item (about 50 KB here); scope the warnings to the checked slice or cap them\n\nEvidence: `slicer check --json --root` on the S1816 worktree replied with a 50 KB warning list for other items, which was persisted instead of shown"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

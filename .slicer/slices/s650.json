@@ -1,0 +1,39 @@
+{
+  "id": "s650",
+  "title": "make `slicer check` print only the summary and errors by default, with warnings behind a flag",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261215-170001-24986ed8, project ork, item S1810:\n\nmake `slicer check` print only the summary and errors by default, with warnings behind a flag\n\nEvidence: output of plain `slicer check` ran to about 49.5 KB of per-slice warnings, so the result is hard to read in a run"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

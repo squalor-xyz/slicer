@@ -1,0 +1,39 @@
+{
+  "id": "s643",
+  "title": "slicer check could print only the warnings for the named item, or a count of warnings for other items",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261215-133835-24ba688b, project ork, item S1797:\n\nslicer check could print only the warnings for the named item, or a count of warnings for other items\n\nEvidence: slicer check output on S1797 was about 49.6 KB, mostly warn lines for other slices, so the exit status and any S1797 problem were hard to see"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

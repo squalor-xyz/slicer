@@ -1,0 +1,39 @@
+{
+  "id": "s648",
+  "title": "add a --slice ID filter to slicer check output, or cap its warning list",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261215-162336-2b73b8f4, project ork, item S1807:\n\nadd a --slice ID filter to slicer check output, or cap its warning list\n\nEvidence: `slicer check --json --lean` returned about 48 KB of warnings for other slices and I could not narrow it to S1807"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

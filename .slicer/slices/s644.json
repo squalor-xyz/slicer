@@ -1,0 +1,39 @@
+{
+  "id": "s644",
+  "title": "end `slicer check` output with a summary line (error count, warning count, exit status) so the result reads without scanning every warning",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261215-142241-ea90070b, project ork, item S1798:\n\nend `slicer check` output with a summary line (error count, warning count, exit status) so the result reads without scanning every warning\n\nEvidence: slicer check printed about 50 KB of warn lines for other slices with no summary line and no visible exit status"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

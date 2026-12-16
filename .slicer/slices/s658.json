@@ -1,0 +1,39 @@
+{
+  "id": "s658",
+  "title": "`slicer refs` should not bind a nearby backticked name to a file anchor when the text does not say the name is in that file",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The spec-check reported this as tool feedback (friction) on slicer in spec check of S27, project ainal, item S27:\n\n`slicer refs` should not bind a nearby backticked name to a file anchor when the text does not say the name is in that file\n\nEvidence: `slicer refs S27` reported `run::runtime_error_json` as symbol_gone at proto/GRAMMAR.md:120 and said 184-187 moved to 135-138; lines 120 and 184-187 hold the text S27 describes"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

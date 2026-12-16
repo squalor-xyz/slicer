@@ -1,0 +1,39 @@
+{
+  "id": "s649",
+  "title": "add a filter to slicer check that prints only the problems and warnings for one item",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261215-164558-af9237be, project ork, item S1809:\n\nadd a filter to slicer check that prints only the problems and warnings for one item\n\nEvidence: slicer check --json --lean returned about 48 KB of warnings for other items, so the summary for this slice could not be read in one call"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

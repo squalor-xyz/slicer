@@ -1,0 +1,39 @@
+{
+  "id": "s647",
+  "title": "give slicer check a per-slice filter or a summary-only mode",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261215-161316-5d190d82, project ork, item S1805:\n\ngive slicer check a per-slice filter or a summary-only mode\n\nEvidence: slicer check printed about 49 KB of warnings for other slices, so the S1805 result was not readable from the output"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

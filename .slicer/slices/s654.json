@@ -1,0 +1,39 @@
+{
+  "id": "s654",
+  "title": "`slicer start` should not regenerate unrelated render files such as slices/S27.md, or should list them in its output",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261215-185020-928f4090, project ainal, item S26:\n\n`slicer start` should not regenerate unrelated render files such as slices/S27.md, or should list them in its output\n\nEvidence: `slicer start S26` printed \"regenerated stale render files before this write: slices/S27.md\" and S27.md changed in the working tree."
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

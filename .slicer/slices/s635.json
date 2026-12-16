@@ -1,0 +1,39 @@
+{
+  "id": "s635",
+  "title": "the slice Check line names `slicer changelog check`, which does not exist here (changelog subcommands are add, assemble, import); name a real command or drop the line",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261214-050448-4afdecee, project ork, item S1898:\n\nthe slice Check line names `slicer changelog check`, which does not exist here (changelog subcommands are add, assemble, import); name a real command or drop the line\n\nEvidence: `slicer changelog check S1898` exits 2 with \"invalid choice: 'check'\""
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

@@ -1,0 +1,39 @@
+{
+  "id": "s665",
+  "title": "give `slicer check` an item filter or an errors-only flag",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261216-124729-01caf13e, project ork, item S1933:\n\ngive `slicer check` an item filter or an errors-only flag\n\nEvidence: the output is about 50KB of warnings for all items, and the item I changed cannot be checked without reading the whole output."
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

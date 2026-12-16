@@ -1,0 +1,39 @@
+{
+  "id": "s642",
+  "title": "slicer check prints a summary line with its exit status and lists only warnings that touch the slice being checked",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261215-133852-24ada3d5, project ork, item S1922:\n\nslicer check prints a summary line with its exit status and lists only warnings that touch the slice being checked\n\nEvidence: slicer check --root output was 49.6KB and was persisted outside the worktree, so the status line could not be read directly"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

@@ -1,0 +1,39 @@
+{
+  "id": "s653",
+  "title": "have `slicer check` accept a slice filter, or print only the findings for the named slice plus a final exit status",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261215-184225-dab2cbd8, project ork, item S1814:\n\nhave `slicer check` accept a slice filter, or print only the findings for the named slice plus a final exit status\n\nEvidence: `slicer check --root` printed 49.5 KB of warn lines for other slices, and the inline preview cut the output before any line for S1814"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}

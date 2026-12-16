@@ -1,0 +1,39 @@
+{
+  "id": "s662",
+  "title": "let slicer check --json name only the warnings of the slice under check",
+  "lead": [],
+  "depends_note": null,
+  "findings_note": "",
+  "size": "",
+  "flags": [],
+  "trees_note": "",
+  "trees_plural": false,
+  "boundary": "**Not in this slice:**",
+  "sections": [
+    {
+      "heading": "Why",
+      "body": "The implementer reported this as tool feedback (friction) on slicer in ork run ork-20261215-211449-cd22696e, project ork, item S1822:\n\nlet slicer check --json name only the warnings of the slice under check\n\nEvidence: slicer check --json --lean printed 48.1KB of warnings for other slices, and with no pipe there was no way to see whether one of them names S1822"
+    },
+    {
+      "heading": "Files",
+      "body": ""
+    },
+    {
+      "heading": "Failing tests",
+      "body": ""
+    },
+    {
+      "heading": "Implement",
+      "body": ""
+    },
+    {
+      "heading": "Check",
+      "body": ""
+    },
+    {
+      "heading": "Git",
+      "body": ""
+    }
+  ],
+  "notes": []
+}
