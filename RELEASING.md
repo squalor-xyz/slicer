@@ -1,13 +1,23 @@
 # Releasing
 
-A version tag on `main` publishes `squalor-slicer` to PyPI. The tag must be `v`
-plus `slicer.__version__` from `src/slicer/__init__.py`. `.github/workflows/publish.yml`
-runs the tests, refuses any other tag, builds the package, and uploads it.
+`squalor-slicer` on PyPI is a wrapper around the
+[slicer-go](https://github.com/squalor-xyz/slicer-go) binary, and takes its version.
+A version tag `vX.Y.Z` on `main` publishes the binaries of the slicer-go release
+`vX.Y.Z`, so publish that release first, with its archives and `SHA256SUMS` attached.
+
+`.github/workflows/publish.yml` runs the tests, refuses a tag that is not `vX.Y.Z`,
+downloads the slicer-go release (and fails if there is none), checks every archive
+against `SHA256SUMS`, builds one wheel per platform with `packaging/build_wheels.py`,
+checks that the installed Linux wheel reports the version, and uploads the wheels.
+There is no source distribution: on a platform without a wheel, pip keeps to the last
+version that has one, 1.24.0.
+
 After publishing succeeds, it creates a GitHub Release using the version's dated
 changelog section. The release job uses GitHub's automatic token; no local GitHub
 CLI authentication is needed. A failed release job can be rerun without republishing
 the package, and an existing GitHub Release is left unchanged.
-There is no API token. Later releases reuse the same publisher.
+There is no API token, and slicer-go needs none to this repository. Later releases
+reuse the same publisher.
 
 Pushing the tag is a separate step. Do it from the commit the release should be,
 after the GitHub environment below exists.
@@ -40,15 +50,15 @@ PYTHONPATH=src python3 -m slicer verify
 Move the `[Unreleased]` notes in `CHANGELOG.md` into a section for the version
 you are releasing, and leave `[Unreleased]` empty.
 
-Set `__version__` in `src/slicer/__init__.py` to that version. `pyproject.toml`
-reads the attribute. Do not write a static version there.
+Leave `__version__` in `src/slicer/__init__.py` alone: it is the version of the Python
+implementation, which slicer-go's parity checks pin, and it does not set the released
+version.
 
-Commit. Then tag and push the tag for the version you just set:
+Commit. Then tag and push the tag for the slicer-go version you are releasing:
 
 ```sh
-VERSION=$(PYTHONPATH=src python3 -c 'import slicer; print(slicer.__version__)')
-git tag "v$VERSION"
-git push origin "v$VERSION"
+git tag vX.Y.Z
+git push origin vX.Y.Z
 ```
 
 Watch the Publish workflow, including its GitHub Release job. When it is green, the package is at
