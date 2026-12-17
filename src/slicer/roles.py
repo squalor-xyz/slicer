@@ -862,6 +862,10 @@ def skeleton(first_row: int = 1, first_rule: int = 1) -> RoleMatrix:
   Rows and rules are numbered from `first_row` and `first_rule`, so replacing a matrix that
   has issued ids never hands one out again.
   """
+  def rule_id(i: int) -> str:
+    # The id of the rule at index i of texts, as the rules loop below numbers it.
+    return f"u{first_rule + i}"
+
   def row(
     n: int, role: str, model: str, reasoning: str, *, when: RoleWhen | None = None,
     note: str = "", agent: str = "Claude Code", vendor: str = "Claude",
@@ -896,8 +900,8 @@ def skeleton(first_row: int = 1, first_rule: int = 1) -> RoleMatrix:
         note="whole slice, fallback"),
     row(10, "reviewer", "opus", "medium", note="reviewer, every slice"),
     row(11, "reviewer", "opus", "medium",
-        note="UI pass, only for a slice that touches the UI (u10)"),
-    row(12, "reviewer", "sonnet", "medium", note="spec check (u11); not a reviewer fallback"),
+        note=f"UI pass, only for a slice that touches the UI ({rule_id(9)})"),
+    row(12, "reviewer", "sonnet", "medium", note=f"spec check ({rule_id(10)}); not a reviewer fallback"),
     row(13, "gate", "opus", "medium", note="gate, every slice"),
     row(14, "architect", "opus", "high", when=RoleWhen(size=["L"]), note="size L only"),
     row(15, "orchestrator", "opus", "high", note="default orchestrator"),
@@ -907,7 +911,7 @@ def skeleton(first_row: int = 1, first_rule: int = 1) -> RoleMatrix:
   texts = [
     "A reviewer never wrote code in the slice it reviews.",
     "Rows for any role may be selected across vendors, automatically or by the owner; "
-    "u1 still holds, so nobody who wrote code in a slice reviews or gates it.",
+    f"{rule_id(0)} still holds, so nobody who wrote code in a slice reviews or gates it.",
     "Roles on the orchestrator's own agent run as subagents; a role on another agent "
     "runs headless in the slice worktree with the same brief.",
     "\"well specified\" means the slice names its files, failing tests, implementation "
@@ -928,7 +932,7 @@ def skeleton(first_row: int = 1, first_rule: int = 1) -> RoleMatrix:
     "the orchestrator for the implementer, and the gate still decides.",
     "The spec check before a slice or a wave runs the spec-check row: one read-only pass over each "
     "slice's spec. The UI-pass and spec-check rows are reviewer rows with notes, never a fallback of "
-    "the reviewer or the gate; u1 does not bind the spec check, which writes no code.",
+    f"the reviewer or the gate; {rule_id(0)} does not bind the spec check, which writes no code.",
   ]
   rules = [RoleRule(id=f"u{n}", text=text) for n, text in enumerate(texts, first_rule)]
   return RoleMatrix(

@@ -337,11 +337,14 @@ worktree with the same brief. The
 example matrix from `relay-roles init` is the owner's lineup, with no Grok row. Implementers
 come in three kinds: a sliver (`r1`-`r3`), a part of a split slice on `--split yes` (`r4`-`r6`) and
 a whole slice on `--split no` (`r7`-`r9`). In each kind the Claude haiku high row comes first, then
-the Codex terra high row, then the Claude sonnet high row as the fallback. For a whole slice, haiku (`r7`) comes first only when the slice is well specified; otherwise terra (`r8`) leads. `recommend` infers the
+the Codex terra high row, then the Claude sonnet high row as the fallback. For a whole slice, haiku
+(`r7`) comes first only when the slice is well specified; otherwise terra (`r8`) leads.
+`recommend` infers the
 sliver from the item's parent, so there is no flag for it. Reviewer: Claude opus medium for every
 slice (`r10`), the UI pass for a slice that touches the UI (`r11`), and the spec check on sonnet
 medium (`r12`). Gate: Claude opus medium (`r13`). Architect: Claude opus high, size L only (`r14`).
-Every row is written whether or not its agent is installed, and `recommend` reads nothing from the machine; rule `u9` tells the orchestrator that a
+Every row is written whether or not its agent is installed, and `recommend` reads nothing from the
+machine; rule `u9` tells the orchestrator that a
 row whose agent is not installed is skipped and the role takes its next matching row (the relay's
 `role_fallback` already moves a role whose agent process exits with an error to the next matching
 row). Without the file, Setup names `slicer relay-roles init` instead.

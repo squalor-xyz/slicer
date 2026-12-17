@@ -801,7 +801,7 @@ the owner accepts the lineup as a whole or overrides rows. The launching harness
 effect, nothing is launched, and nothing is written.
 
 ```sh
-slicer relay-roles recommend s259 --well-specified yes --split no --prefer-agent Codex --select reviewer=r4
+slicer relay-roles recommend s259 --well-specified yes --split no --prefer-agent Codex --select reviewer=r11
 ```
 
 ### Change sets
