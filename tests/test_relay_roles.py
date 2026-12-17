@@ -110,6 +110,8 @@ class RoleModelTests(unittest.TestCase):
     self.assertEqual(matrix.rows[11].note, "spec check (u16); not a reviewer fallback")
     self.assertIn("u6 still holds", matrix.rules[1].text)
     self.assertIn("u6 does not bind", matrix.rules[10].text)
+    self.assertEqual(matrix.rules[9].id, "u15")
+    self.assertIn("runs the UI pass row", matrix.rules[9].text)
     plain = roles.skeleton()
     self.assertEqual([r.id for r in plain.rows], [f"r{n}" for n in range(1, 17)])
     self.assertEqual([r.id for r in matrix.rows], [f"r{n}" for n in range(8, 24)])

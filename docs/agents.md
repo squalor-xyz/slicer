@@ -317,43 +317,39 @@ must treat a payload without `pinned` as unenforced and refuse or check the vers
 slicer cannot do it for an older build.
 
 The role matrix is `.slicer/relay-roles.json`, versioned state that only `slicer relay-roles`
-changes (see [commands.md](commands.md#relay-roles)); agents and people never open the JSON
-or its render. `slicer ai relay` adds a `## Roles matrix` section after Setup that holds the
-matrix as Markdown, and Setup gets one line proposing each role's agent, vendor, model and
-reasoning effort from it and names
-`slicer relay-roles recommend ID --well-specified yes|no --split yes|no`, which does the
-matching; it tells the orchestrator to pass `--split yes` for a part of a split slice.
-Contract v5 makes that command the resolver of the whole lineup, the orchestrator included:
-it returns each role's selected row, why it was selected (`selected_by`) and the other
-matching rows as `alternatives`. The matrix order decides unless the owner names a preferred
-agent (`--prefer-agent AGENT`) or a row for a role (`--select ROLE=ROW_ID`, once per role).
-The outer session shows the resolved lineup once, and the owner accepts it as a whole or
-overrides individual rows; accepting it settles only the agent, vendor, model and reasoning
-effort of each role, and does not by itself authorize starting paid sessions, committing or
-landing, or answer the other Setup questions. The harness the owner launched the relay from
-changes nothing by itself. Routing is unchanged: a role on the orchestrator's own harness runs
-as a native subagent, and a role on another harness runs as a headless session in the slice
-worktree with the same brief. The
-example matrix from `relay-roles init` is the owner's lineup, with no Grok row. Implementers
-come in three kinds: a sliver (`r1`-`r3`), a part of a split slice on `--split yes` (`r4`-`r6`) and
-a whole slice on `--split no` (`r7`-`r9`). In each kind the Claude haiku high row comes first, then
-the Codex terra high row, then the Claude sonnet high row as the fallback. For a whole slice, haiku
-(`r7`) comes first only when the slice is well specified; otherwise terra (`r8`) leads.
-`recommend` infers the
-sliver from the item's parent, so there is no flag for it. Reviewer: Claude opus medium for every
-slice (`r10`), the UI pass for a slice that touches the UI (`r11`), and the spec check on sonnet
-medium (`r12`). Gate: Claude opus medium (`r13`). Architect: Claude opus high, size L only (`r14`).
-Every row is written whether or not its agent is installed, and `recommend` reads nothing from the
-machine; rule `u9` tells the orchestrator that a
-row whose agent is not installed is skipped and the role takes its next matching row (the relay's
-`role_fallback` already moves a role whose agent process exits with an error to the next matching
-row). Without the file, Setup names `slicer relay-roles init` instead.
+changes (see [commands.md](commands.md#relay-roles)); agents and people never open the JSON or its
+render. `slicer ai relay` adds a `## Roles matrix` section after Setup that holds the matrix as
+Markdown, and Setup gets one line proposing each role's agent, vendor, model and reasoning effort
+from it and names `slicer relay-roles recommend ID --well-specified yes|no --split yes|no`, which
+does the matching; it tells the orchestrator to pass `--split yes` for a part of a split slice.
+Contract v5 makes that command the resolver of the whole lineup, the orchestrator included: it
+returns each role's selected row, why it was selected (`selected_by`) and the other matching rows as
+`alternatives`. The matrix order decides unless the owner names a preferred agent (`--prefer-agent
+AGENT`) or a row for a role (`--select ROLE=ROW_ID`, once per role). The outer session shows the
+resolved lineup once, and the owner accepts it as a whole or overrides individual rows; accepting it
+settles only the agent, vendor, model and reasoning effort of each role, and does not by itself
+authorize starting paid sessions, committing or landing, or answer the other Setup questions. The
+harness the owner launched the relay from changes nothing by itself. Routing is unchanged: a role on
+the orchestrator's own harness runs as a native subagent, and a role on another harness runs as a
+headless session in the slice worktree with the same brief. The example matrix from `relay-roles
+init` is the owner's lineup, with no Grok row. Implementers come in three kinds: a sliver
+(`r1`-`r3`), a part of a split slice on `--split yes` (`r4`-`r6`) and a whole slice on `--split no`
+(`r7`-`r9`). In each kind the Claude haiku high row comes first, then the Codex terra high row, then
+the Claude sonnet high row as the fallback. For a whole slice, haiku (`r7`) comes first only when
+the slice is well specified; otherwise terra (`r8`) leads. `recommend` infers the sliver from the
+item's parent, so there is no flag for it. Reviewer: Claude opus medium for every slice (`r10`), the
+UI pass for a slice that touches the UI (`r11`), and the spec check on sonnet medium (`r12`). Gate:
+Claude opus medium (`r13`). Architect: Claude opus high, size L only (`r14`). Every row is written
+whether or not its agent is installed, and `recommend` reads nothing from the machine; rule `u9`
+tells the orchestrator that a row whose agent is not installed is skipped and the role takes its
+next matching row (the relay's `role_fallback` already moves a role whose agent process exits with
+an error to the next matching row). Without the file, Setup names `slicer relay-roles init` instead.
 `slicer ai relay-roles` is `slicer relay-roles show`; `--json` returns the Markdown under
 `relay_roles` and the structured `rows` and `rules`. A missing file is exit 2 with code
-`no_relay_roles`; a malformed one is `corrupt` and one from a newer slicer is
-`schema_too_new` (exit 3). A leftover hand-edited `.slicer/relay-roles.md` is ignored: `ai relay`
-warns on stderr and `check` adds the `legacy_relay_roles` warning. When the config or index
-cannot be read, the relay is the generic text and the matrix is not read.
+`no_relay_roles`; a malformed one is `corrupt` and one from a newer slicer is `schema_too_new` (exit
+3). A leftover hand-edited `.slicer/relay-roles.md` is ignored: `ai relay` warns on stderr and
+`check` adds the `legacy_relay_roles` warning. When the config or index cannot be read, the relay is
+the generic text and the matrix is not read.
 
 The matrix holds `orchestrator` rows from relay-roles schema 3. A schema 1 or 2
 matrix loads without a write and its orchestrator is `unmatched` until a row is added with
